@@ -7,6 +7,8 @@
   "use strict";
 
   const {
+    ATHLETIC_300M,
+    FREE_WEIGHT_PLATES,
     EQUIPMENT_LIST,
     ACCENT_THEMES,
     ROUTINES,
@@ -318,6 +320,71 @@
     if (hideToggle) {
       hideToggle.checked = !!config.hideUnavailable;
     }
+
+    const specStrip = document.getElementById("equipment-spec-strip");
+    if (specStrip && ATHLETIC_300M && FREE_WEIGHT_PLATES) {
+      const discsText = FREE_WEIGHT_PLATES.items.map((d) => `${d.count}×${d.kg} kg`).join(" · ");
+      specStrip.innerHTML = `
+        <div><strong>${escapeHtml(ATHLETIC_300M.model)}</strong> · ${ATHLETIC_300M.totalKg} kg (${ATHLETIC_300M.plates} placas de ${ATHLETIC_300M.stepKg} kg: 5 → 55 kg)</div>
+        <div><strong>Pesos libres:</strong> Mancuernas ajustables + Barra Z curva · Discos: ${escapeHtml(discsText)} (${FREE_WEIGHT_PLATES.totalKg} kg total)</div>
+      `;
+    }
+  }
+
+  /* Regla de placas para Athletic Advanced 300M (5 a 55 kg en múltiplos de 5 kg) */
+  function getPlateInfo(rawVal) {
+    if (rawVal === undefined || rawVal === null || String(rawVal).trim() === "") return null;
+    const kg = parseFloat(String(rawVal).replace(",", "."));
+    if (!Number.isFinite(kg) || kg <= 0) return null;
+
+    const step = (ATHLETIC_300M && ATHLETIC_300M.stepKg) || 5;
+    const maxKg = (ATHLETIC_300M && ATHLETIC_300M.totalKg) || 55;
+    const maxPlates = (ATHLETIC_300M && ATHLETIC_300M.plates) || 11;
+
+    if (kg >= maxKg) {
+      const extra = Number((kg - maxKg).toFixed(1));
+      return {
+        plate: maxPlates,
+        kg,
+        isMaxed: true,
+        isMicro: extra > 0,
+        label: extra > 0
+          ? `Placa ${maxPlates} (${maxKg} kg) + ${extra} kg microcarga · TOPE`
+          : `Placa ${maxPlates} = ${maxKg} kg · TOPE`
+      };
+    }
+
+    const basePlate = Math.max(1, Math.floor(kg / step));
+    const baseKg = basePlate * step;
+    const rem = Number((kg - baseKg).toFixed(1));
+
+    if (kg < step) {
+      return {
+        plate: 0,
+        kg,
+        isMaxed: false,
+        isMicro: true,
+        label: `Menor a Placa 1 (5 kg) · usa mancuernas/discos`
+      };
+    }
+
+    if (rem === 0) {
+      return {
+        plate: basePlate,
+        kg,
+        isMaxed: false,
+        isMicro: false,
+        label: `Placa ${basePlate} = ${baseKg} kg`
+      };
+    }
+
+    return {
+      plate: basePlate,
+      kg,
+      isMaxed: false,
+      isMicro: true,
+      label: `Placa ${basePlate} (${baseKg} kg) + ${rem} kg microcarga`
+    };
   }
 
   document.getElementById("btn-toggle-equipment").addEventListener("click", () => {
@@ -433,6 +500,29 @@
            </div>`
         : "";
 
+      const isMF = !!ex.isMultifuerza && !resolved.unavailable;
+      const activeWeightVal = draftVal !== "" ? draftVal : prevVal;
+      const plateInfo = isMF ? getPlateInfo(activeWeightVal) : null;
+      const isMaxed = !!(plateInfo && plateInfo.isMaxed);
+
+      let progressionTip = "";
+      if (isMF && isMaxed) {
+        progressionTip = `<div class="overload-tip maxed"><strong>Tope 55 kg (Placa 11):</strong> cambia a variante <b>unilateral</b> (1 brazo/pierna), añade <b>pausa isométrica de 2–3 s</b> o usa tempo lento <b>4-1-1</b> para seguir progresando.</div>`;
+      } else if (isMF && ex.isIsolation) {
+        progressionTip = `<div class="overload-tip"><strong>Aislamiento (salto 5 kg):</strong> sube primero <b>reps/tempo</b> o agrega microcarga (<b>disco 1.5 o 2.5 kg</b>) sobre el bloque superior / pin.</div>`;
+      }
+
+      const prevText = (() => {
+        if (prevVal === undefined || prevVal === "") return "Anterior: —";
+        if (isMF) {
+          const p = getPlateInfo(prevVal);
+          return p && p.plate > 0 && !p.isMicro
+            ? `Anterior: Placa ${p.plate} (${prevVal} kg)`
+            : `Anterior: ${prevVal} kg`;
+        }
+        return `Anterior: ${escapeHtml(prevVal)} kg`;
+      })();
+
       return `
         <article class="exercise-card ${isDone ? "done" : ""} ${resolved.unavailable ? "unavailable" : ""}" data-ex-id="${ex.id}">
           <div class="ex-top">
@@ -440,6 +530,7 @@
               <h3 class="ex-name">${escapeHtml(resolved.name)}</h3>
               <div class="ex-badges">
                 ${eqBadges}
+                ${isMF ? `<span class="badge badge-accent">5–55 kg · Placas 5 kg</span>` : ""}
                 ${resolved.unavailable ? `<span class="badge badge-amber">Equipo no disponible</span>` : ""}
               </div>
             </div>
@@ -472,17 +563,23 @@
           </div>
 
           <p class="ex-note">${escapeHtml(resolved.note)}</p>
+          ${progressionTip}
 
           <div class="ex-controls">
             <div class="weight-field">
               <div class="weight-field-head">
-                <label class="field-label" style="margin:0;">Peso levantado</label>
-                <span class="prev-val tabular">${prevVal !== undefined && prevVal !== "" ? `Anterior: ${escapeHtml(prevVal)} kg` : "Anterior: —"}</span>
+                <label class="field-label" style="margin:0;">${isMF ? "Peso (placas 300M)" : "Peso levantado"}</label>
+                <span class="prev-val tabular">${prevText}</span>
               </div>
-              <div class="weight-input-wrap">
-                <input type="text" inputmode="decimal" placeholder="${prevVal !== undefined && prevVal !== "" ? escapeHtml(prevVal) : "0"}" value="${escapeHtml(draftVal)}" data-weight-key="${escapeHtml(resolved.resolvedKey)}" />
-                <span class="weight-unit">kg</span>
+              <div class="${isMF ? "plate-row" : ""}">
+                ${isMF ? `<button type="button" class="plate-stepper tabular" data-action="plate-step" data-delta="-5" data-weight-key="${escapeHtml(resolved.resolvedKey)}" aria-label="Bajar 1 placa (−5 kg)">−5</button>` : ""}
+                <div class="weight-input-wrap" style="flex:1;min-width:0;">
+                  <input type="text" inputmode="decimal" placeholder="${prevVal !== undefined && prevVal !== "" ? escapeHtml(prevVal) : (isMF ? "5" : "0")}" value="${escapeHtml(draftVal)}" data-weight-key="${escapeHtml(resolved.resolvedKey)}" data-is-mf="${isMF ? "1" : "0"}" />
+                  <span class="weight-unit">kg</span>
+                </div>
+                ${isMF ? `<button type="button" class="plate-stepper tabular" data-action="plate-step" data-delta="5" data-weight-key="${escapeHtml(resolved.resolvedKey)}" aria-label="Subir 1 placa (+5 kg)">+5</button>` : ""}
               </div>
+              ${isMF ? `<div class="plate-info tabular ${plateInfo && plateInfo.isMicro ? "micro" : ""}" data-plate-label="${escapeHtml(resolved.resolvedKey)}">${plateInfo ? escapeHtml(plateInfo.label) : "Niveles: Placa 1 (5 kg) a Placa 11 (55 kg)"}</div>` : ""}
             </div>
 
             <div class="rest-quick-row">
@@ -520,8 +617,33 @@
     list.querySelectorAll("input[data-weight-key]").forEach((input) => {
       input.addEventListener("input", () => {
         const key = input.dataset.weightKey;
-        rutinasLog.draftWeights[key] = input.value.replace(",", ".").trim();
+        const val = input.value.replace(",", ".").trim();
+        rutinasLog.draftWeights[key] = val;
         saveRutinas();
+        if (input.dataset.isMf === "1") {
+          const infoEl = list.querySelector(`[data-plate-label="${key}"]`);
+          const p = getPlateInfo(val);
+          if (infoEl) {
+            infoEl.textContent = p ? p.label : "Niveles: Placa 1 (5 kg) a Placa 11 (55 kg)";
+            infoEl.className = "plate-info tabular" + (p && p.isMicro ? " micro" : "");
+          }
+        }
+      });
+    });
+
+    list.querySelectorAll('[data-action="plate-step"]').forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.weightKey;
+        const delta = parseInt(btn.dataset.delta, 10) || 0;
+        const raw = rutinasLog.draftWeights[key] ?? rutinasLog.previousWeights[key] ?? "";
+        let current = parseFloat(String(raw).replace(",", "."));
+        if (!Number.isFinite(current) || current <= 0) current = 0;
+        // Ajustar al múltiplo de 5 kg más cercano entre 5 y 55 kg (Placa 1 a 11)
+        const base = Math.round(current / 5) * 5;
+        const next = Math.max(5, Math.min(55, (current === 0 && delta > 0) ? 5 : base + delta));
+        rutinasLog.draftWeights[key] = String(next);
+        saveRutinas();
+        renderWorkoutExercises();
       });
     });
 

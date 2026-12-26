@@ -1,5 +1,5 @@
 /* BuffApp Service Worker - 100% Offline App Shell */
-const CACHE_NAME = "buffapp-v2.3.0";
+const CACHE_NAME = "buffapp-v2.4.0";
 const APP_SHELL = [
   "./",
   "./index.html",

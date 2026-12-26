@@ -6,17 +6,52 @@
 (function (global) {
   "use strict";
 
+  /* Especificación exacta del Multigimnasio Athletic Advanced 300M */
+  const ATHLETIC_300M = {
+    model: "Multigimnasio Athletic Advanced 300M",
+    totalKg: 55,
+    plates: 11,
+    stepKg: 5,
+    levels: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55],
+    note: "1 bloque selector superior (5 kg) + 10 placas inferiores (5 kg c/u)",
+    stations: [
+      { id: "multifuerza_alta", label: "Polea alta (jalones al pecho, cerrados, tríceps, face pulls)" },
+      { id: "multifuerza_pecdeck", label: "Press de pecho sentado y mariposa / pec-deck" },
+      { id: "multifuerza_baja", label: "Polea baja (remo sentado, curl bíceps, elevaciones, patada glúteo)" },
+      { id: "multifuerza_pierna", label: "Módulo piernas (extensión cuádriceps / curl femoral) + predicador Scott" }
+    ]
+  };
+
+  /* Inventario de discos compartidos (Barra Z curva y Mancuernas ajustables) */
+  const FREE_WEIGHT_PLATES = {
+    items: [
+      { kg: 5, count: 2 },
+      { kg: 2.5, count: 4 },
+      { kg: 1.5, count: 4 }
+    ],
+    totalKg: 26,
+    microLoadsKg: [1.5, 2.5]
+  };
+
   const EQUIPMENT_IDS = [
     "multifuerza_alta",
+    "multifuerza_pecdeck",
     "multifuerza_baja",
+    "multifuerza_pierna",
+    "mancuernas_ajustables",
+    "barra_z",
     "barra_puerta",
     "ab_riel_curvo",
     "caminadora"
   ];
 
   const EQUIPMENT_LIST = [
-    { id: "multifuerza_alta", name: "Multifuerza Polea Alta" },
-    { id: "multifuerza_baja", name: "Multifuerza Polea Baja" },
+    { id: "multifuerza_alta", name: "300M · Polea Alta" },
+    { id: "multifuerza_pecdeck", name: "300M · Press Pecho / Pec-Deck" },
+    { id: "multifuerza_baja", name: "300M · Polea Baja" },
+    { id: "multifuerza_pierna", name: "300M · Piernas / Banco Scott" },
+    { id: "mancuernas_ajustables", name: "Mancuernas Ajustables" },
+    { id: "barra_z", name: "Barra Z (Curva) Ajustable" },
     { id: "barra_puerta", name: "Barra de Dominadas (Puerta)" },
     { id: "ab_riel_curvo", name: "Máquina Abdominal Riel Curvo" },
     { id: "caminadora", name: "Caminadora" }
@@ -44,6 +79,7 @@
           id: "d1_jalon_pecho",
           name: "Jalón al pecho polea alta",
           eq: ["multifuerza_alta"],
+          isMultifuerza: true,
           sets: 4,
           reps: "8–12",
           rest: 90,
@@ -58,6 +94,7 @@
           id: "d1_remo_sentado",
           name: "Remo sentado polea baja",
           eq: ["multifuerza_baja"],
+          isMultifuerza: true,
           sets: 4,
           reps: "10–12",
           rest: 90,
@@ -70,13 +107,15 @@
         },
         {
           id: "d1_press_pecho",
-          name: "Press pecho en multifuerza/polea",
-          eq: ["multifuerza_alta"],
+          name: "Press pecho sentado / Pec-Deck (300M)",
+          eq: ["multifuerza_pecdeck"],
+          isMultifuerza: true,
           sets: 4,
           reps: "10–12",
           rest: 120,
-          note: "Estabiliza el core y junta suavemente los brazos al frente.",
+          note: "Usa brazos articulados frontales. Alterna entre press sentado y mariposa/pec-deck.",
           alternatives: [
+            { name: "Press con mancuernas ajustables (suelo/banco)", eq: ["mancuernas_ajustables"], note: "Codos a ~45° y pausa de 1 s abajo." },
             { name: "Press inclinado de pecho en polea baja", eq: ["multifuerza_baja"], note: "Sube los cables al frente apretando pectoral." },
             { name: "Flexiones controladas con pausa", eq: [], note: "2 s de bajada, 1 s de pausa abajo." }
           ]
@@ -85,11 +124,14 @@
           id: "d1_ext_triceps",
           name: "Extensiones tríceps polea alta",
           eq: ["multifuerza_alta"],
+          isMultifuerza: true,
+          isIsolation: true,
           sets: 3,
           reps: "12–15",
           rest: 60,
           note: "Codos pegados a los costados durante todo el recorrido.",
           alternatives: [
+            { name: "Press francés con Barra Z (curva)", eq: ["barra_z"], note: "Agarre neutro/curvo cómodo para muñecas." },
             { name: "Extensión tríceps sobre cabeza polea baja", eq: ["multifuerza_baja"], note: "Mayor estiramiento en la cabeza larga." },
             { name: "Flexiones diamante lentas", eq: [], note: "Mantén codos cerca del torso." }
           ]
@@ -129,13 +171,16 @@
         },
         {
           id: "d2_curl_femoral",
-          name: "Curl femoral acostado/polea baja",
-          eq: ["multifuerza_baja"],
+          name: "Curl femoral de pie / Extensión cuádriceps (300M)",
+          eq: ["multifuerza_pierna"],
+          isMultifuerza: true,
+          isIsolation: true,
           sets: 3,
           reps: "12–15",
           rest: 90,
-          note: "Usa tobillera o agarre seguro; controla la fase excéntrica.",
+          note: "Módulo inferior 300M: alterna curl femoral de pie y extensión de cuádriceps sentado.",
           alternatives: [
+            { name: "Curl femoral en polea baja (tobillera)", eq: ["multifuerza_baja"], note: "Controla la fase excéntrica en 3 s." },
             { name: "Puente de glúteo unilateral (isquios)", eq: [], note: "Talón ligeramente adelantado para enfatizar femoral." }
           ]
         },
@@ -143,11 +188,14 @@
           id: "d2_gluteo_polea",
           name: "Abducción/patada glúteo polea baja",
           eq: ["multifuerza_baja"],
+          isMultifuerza: true,
+          isIsolation: true,
           sets: 3,
           reps: "12–15 c/pierna",
           rest: 60,
           note: "Contrae el glúteo arriba sin arquear la zona lumbar.",
           alternatives: [
+            { name: "Puente de glúteo con disco o barra Z", eq: ["barra_z"], note: "Pausa de 2 s arriba en máxima contracción." },
             { name: "Patada de glúteo y abducción lateral en suelo", eq: [], note: "Pausa de 2 s en máxima contracción." }
           ]
         },
@@ -204,26 +252,32 @@
           id: "d3_facepull",
           name: "Remo al mentón/facepull polea alta",
           eq: ["multifuerza_alta"],
+          isMultifuerza: true,
+          isIsolation: true,
           sets: 3,
           reps: "12–15",
           rest: 60,
           note: "Codos altos y rotación externa al final para salud de hombro.",
           alternatives: [
+            { name: "Remo al mentón agarre curvo con Barra Z", eq: ["barra_z"], note: "Subida controlada hasta el pecho alto." },
             { name: "Remo al mentón en polea baja", eq: ["multifuerza_baja"], note: "Agarre cómodo y subida controlada." },
             { name: "Elevaciones Y-T-W en suelo", eq: [], note: "Fortalece deltoide posterior sin carga." }
           ]
         },
         {
           id: "d3_curl_biceps",
-          name: "Curl bíceps polea baja",
+          name: "Curl bíceps (Polea baja / Banco Scott 300M)",
           eq: ["multifuerza_baja"],
+          isMultifuerza: true,
+          isIsolation: true,
           sets: 4,
           reps: "10–14",
           rest: 60,
-          note: "Tensión constante en toda la curva; sin impulso lumbar.",
+          note: "Puedes montar el predicador (banco Scott) 300M o usar Barra Z curva para aislar bíceps.",
           alternatives: [
+            { name: "Curl predicador con Barra Z (curva)", eq: ["barra_z", "multifuerza_pierna"], note: "Excelente ángulo para muñecas y pico de bíceps." },
+            { name: "Curl alterno con mancuernas ajustables", eq: ["mancuernas_ajustables"], note: "Controla la bajada en 3 s sin balancear." },
             { name: "Curl doble bíceps en polea alta", eq: ["multifuerza_alta"], note: "Codos elevados a la altura del hombro." },
-            { name: "Dominadas supinas parciales (foco bíceps)", eq: ["barra_puerta"], note: "Control total al descender." },
             { name: "Curl isométrico con toalla", eq: [], note: "Mantén 6–8 s de máxima tensión." }
           ]
         },
@@ -231,11 +285,14 @@
           id: "d3_elev_lat",
           name: "Elevaciones laterales polea baja",
           eq: ["multifuerza_baja"],
+          isMultifuerza: true,
+          isIsolation: true,
           sets: 4,
           reps: "12–16",
           rest: 60,
           note: "El codo lidera el movimiento; sin encoger trapecios.",
           alternatives: [
+            { name: "Elevaciones laterales con mancuernas ajustables", eq: ["mancuernas_ajustables"], note: "Microcargas cómodas usando discos de 1.5 / 2.5 kg." },
             { name: "Apertura posterior / lateral en polea alta", eq: ["multifuerza_alta"], note: "Control lento en el regreso." },
             { name: "Pike push-up suave (hombros)", eq: [], note: "Controla la bajada para estimular deltoides." }
           ]
@@ -279,6 +336,7 @@
           id: "d4_jalon_trasnuca",
           name: "Jalón trasnuca/pecho polea alta",
           eq: ["multifuerza_alta"],
+          isMultifuerza: true,
           sets: 3,
           reps: "10–12",
           rest: 90,
@@ -293,11 +351,13 @@
           id: "d4_press_hombro",
           name: "Press hombro polea baja",
           eq: ["multifuerza_baja"],
+          isMultifuerza: true,
           sets: 3,
           reps: "10–12",
           rest: 90,
           note: "Abdomen firme, evita hiperextender la espalda baja.",
           alternatives: [
+            { name: "Press militar sentado con mancuernas ajustables", eq: ["mancuernas_ajustables"], note: "Subida controlada y pausa de 1 s abajo." },
             { name: "Empuje diagonal en polea alta", eq: ["multifuerza_alta"], note: "Control escapular continuo." },
             { name: "Pike push-up controlado", eq: [], note: "Alternativa con peso corporal para deltoides." }
           ]
@@ -306,11 +366,13 @@
           id: "d4_pmr",
           name: "Peso muerto rumano en polea baja",
           eq: ["multifuerza_baja"],
+          isMultifuerza: true,
           sets: 4,
           reps: "10–12",
           rest: 90,
           note: "Bisagra de cadera profunda, espalda neutra y empuje de glúteo.",
           alternatives: [
+            { name: "Peso muerto rumano con Barra Z o mancuernas", eq: ["barra_z"], note: "Mantén la barra pegada a las piernas." },
             { name: "Buenos días tempo lento (peso corporal)", eq: [], note: "Enfoca estiramiento en isquiotibiales." }
           ]
         },
@@ -493,6 +555,8 @@
   ];
 
   global.BuffData = {
+    ATHLETIC_300M,
+    FREE_WEIGHT_PLATES,
     EQUIPMENT_IDS,
     EQUIPMENT_LIST,
     ACCENT_THEMES,
