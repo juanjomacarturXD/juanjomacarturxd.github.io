@@ -1,5 +1,5 @@
-/* BuffApp Service Worker - 100% Offline App Shell */
-const CACHE_NAME = "buffapp-v2.5.0";
+/* BuffApp Service Worker - Offline-First with Network-First Code Updates */
+const CACHE_NAME = "buffapp-v2.6.0";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -45,26 +45,40 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Navigation requests: serve cached index.html (ignoring query params from iOS Shortcuts)
+  // Navigation requests: network-first so updates show immediately, offline fallback to cached index.html
   if (req.mode === "navigate") {
     event.respondWith(
-      caches.match(req, { ignoreSearch: true }).then((cached) => {
-        if (cached) return cached;
-        return fetch(req)
-          .then((res) => {
-            if (res && res.ok) {
-              const copy = res.clone();
-              caches.open(CACHE_NAME).then((cache) => cache.put("./index.html", copy));
-            }
-            return res;
-          })
-          .catch(() => caches.match("./index.html"));
-      })
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put("./index.html", copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req, { ignoreSearch: true }).then((c) => c || caches.match("./index.html")))
     );
     return;
   }
 
-  // Cache-first for app assets with safe network fallback
+  // Network-first for JS/CSS/JSON/HTML so GitHub Pages updates apply right away when online
+  const isCodeAsset = /\.(js|css|json|html)$/i.test(url.pathname);
+  if (isCodeAsset) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req, { ignoreSearch: true }))
+    );
+    return;
+  }
+
+  // Cache-first for static media/icons
   event.respondWith(
     caches.match(req, { ignoreSearch: true }).then((cached) => {
       if (cached) return cached;

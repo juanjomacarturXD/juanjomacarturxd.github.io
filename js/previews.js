@@ -402,24 +402,23 @@
     `,
 
     seated_row: () => `
-      <!-- Polea baja -->
-      <rect x="52" y="96" width="9" height="70" rx="3" fill="${EQUIP}"/>
-      <circle cx="66" cy="122" r="7" fill="${EQUIP_DARK}" stroke="${EQUIP}" stroke-width="2"/>
-      <!-- Apoyo pies y banco -->
-      <line x1="92" y1="166" x2="92" y2="128" stroke="${EQUIP}" stroke-width="5" stroke-linecap="round"/>
-      <rect x="160" y="132" width="66" height="9" rx="4" fill="${EQUIP}"/>
-      <rect x="188" y="141" width="8" height="25" fill="${EQUIP}"/>
-      <!-- Persona -->
-      <circle cx="192" cy="70" r="10" fill="${EQUIP_DARK}" stroke="${BODY}" stroke-width="2.5"/>
-      <path d="M192,82 L190,130 L138,136 L96,136" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <!-- Cable y tirón -->
+      <!-- Athletic Advanced 300M: Respaldo vertical y asiento (usuario sentado al revés) -->
+      <rect x="86" y="48" width="12" height="90" rx="4" fill="${EQUIP}"/>
+      <rect x="86" y="132" width="64" height="10" rx="4" fill="${EQUIP}"/>
+      <rect x="108" y="142" width="8" height="24" fill="${EQUIP}"/>
+      <!-- Brazos pivote del Pec-Deck / Press -->
+      <rect x="52" y="34" width="10" height="132" rx="3" fill="${EQUIP_DARK}" stroke="${EQUIP}" stroke-width="1.8"/>
+      <!-- Persona con el pecho apoyado contra el respaldo -->
+      <circle cx="112" cy="54" r="10" fill="${EQUIP_DARK}" stroke="${BODY}" stroke-width="2.5"/>
+      <path d="M110,66 L108,128 L142,130 L152,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Brazo del Pec-Deck y tirón horizontal hacia atrás -->
       <g class="anim-move" style="${GLOW}">
-        <line x1="73" y1="122" x2="126" y2="112" stroke="${ACC}" stroke-width="1.6" stroke-dasharray="3 2" opacity="0.75"/>
-        <line x1="126" y1="103" x2="126" y2="121" stroke="${ACC}" stroke-width="4" stroke-linecap="round"/>
-        <path d="M190,90 L160,104 L126,112" fill="none" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <animateTransform attributeName="transform" type="translate" values="0,0;28,0;0,0" dur="2.9s" repeatCount="indefinite"/>
+        <line x1="60" y1="62" x2="108" y2="82" stroke="${ACC}" stroke-width="3" stroke-linecap="round"/>
+        <line x1="108" y1="73" x2="108" y2="91" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M112,78 L144,86 L166,82" fill="none" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <animateTransform attributeName="transform" type="translate" values="-16,0;20,0;-16,0" dur="2.9s" repeatCount="indefinite"/>
       </g>
-      ${arrowRight(116, 162, 74)}
+      ${arrowRight(140, 206, 62)}
     `,
 
     chest_press: () => `
