@@ -3,50 +3,50 @@
    ========================================================================== */
 
 :root {
-  /* Core Windows 11 Dark surfaces */
-  --bg-base: #0b0e14;
-  --bg-elevated: #10141c;
-  --bg-card: linear-gradient(180deg, rgba(24, 29, 40, 0.96) 0%, rgba(21, 25, 34, 0.99) 100%);
-  --bg-card-solid: #151922;
-  --bg-input: #0b0e14;
-  --border: #232936;
-  --border-strong: #2f3748;
-  --border-highlight: rgba(255, 255, 255, 0.055);
+  /* Core Matte Dark surfaces */
+  --bg-base: #0b0d12;
+  --bg-elevated: #0f1219;
+  --bg-card: linear-gradient(180deg, rgba(22, 27, 37, 0.94) 0%, rgba(19, 23, 32, 0.99) 100%);
+  --bg-card-solid: #131720;
+  --bg-input: #0b0d12;
+  --border: #202634;
+  --border-strong: #2c3547;
+  --border-highlight: rgba(255, 255, 255, 0.045);
 
   /* Typography */
-  --text-primary: #f1f5f9;
-  --text-secondary: #9aa4b8;
-  --text-muted: #667085;
+  --text-primary: #f0f4f8;
+  --text-secondary: #98a3b8;
+  --text-muted: #647084;
 
-  /* Default Accent: Leaf Green */
-  --accent: #4ade80;
-  --accent-strong: #22c55e;
-  --accent-deep: #15803d;
-  --accent-contrast: #06210f;
-  --accent-soft: rgba(74, 222, 128, 0.13);
-  --accent-border: rgba(74, 222, 128, 0.34);
-  --accent-glow: rgba(74, 222, 128, 0.28);
-  --accent-rgb: 74, 222, 128;
+  /* Default Accent: Refined Athletic Leaf Green */
+  --accent: #34c76f;
+  --accent-strong: #28a85c;
+  --accent-deep: #1c7c43;
+  --accent-contrast: #051d0e;
+  --accent-soft: rgba(52, 199, 111, 0.11);
+  --accent-border: rgba(52, 199, 111, 0.28);
+  --accent-glow: rgba(52, 199, 111, 0.15);
+  --accent-rgb: 52, 199, 111;
 
   /* Semantic tokens */
-  --amber: #f59e0b;
-  --amber-soft: rgba(245, 158, 11, 0.12);
-  --amber-border: rgba(245, 158, 11, 0.32);
+  --amber: #e5a324;
+  --amber-soft: rgba(229, 163, 36, 0.1);
+  --amber-border: rgba(229, 163, 36, 0.28);
   --sky: #38bdf8;
-  --sky-soft: rgba(56, 189, 248, 0.12);
-  --sky-border: rgba(56, 189, 248, 0.3);
-  --rose: #fb7185;
-  --rose-soft: rgba(251, 113, 133, 0.12);
-  --rose-border: rgba(251, 113, 133, 0.32);
-  --danger: #ef4444;
-  --danger-soft: rgba(239, 68, 68, 0.12);
+  --sky-soft: rgba(56, 189, 248, 0.1);
+  --sky-border: rgba(56, 189, 248, 0.26);
+  --rose: #f26d82;
+  --rose-soft: rgba(242, 109, 130, 0.1);
+  --rose-border: rgba(242, 109, 130, 0.26);
+  --danger: #e5484d;
+  --danger-soft: rgba(229, 72, 77, 0.1);
 
   /* Layout & Shadows */
-  --radius-lg: 18px;
-  --radius-md: 13px;
-  --radius-sm: 9px;
-  --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 1px 0 var(--border-highlight) inset;
-  --shadow-float: 0 18px 42px rgba(0, 0, 0, 0.68);
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --shadow-card: 0 8px 20px -6px rgba(0, 0, 0, 0.52), 0 1px 0 var(--border-highlight) inset;
+  --shadow-float: 0 18px 42px rgba(0, 0, 0, 0.72);
   --nav-height: 70px;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -58,9 +58,9 @@
   --accent-strong: #10b981;
   --accent-deep: #047857;
   --accent-contrast: #042117;
-  --accent-soft: rgba(16, 185, 129, 0.14);
-  --accent-border: rgba(52, 211, 153, 0.36);
-  --accent-glow: rgba(16, 185, 129, 0.28);
+  --accent-soft: rgba(16, 185, 129, 0.11);
+  --accent-border: rgba(52, 211, 153, 0.28);
+  --accent-glow: rgba(16, 185, 129, 0.15);
   --accent-rgb: 52, 211, 153;
 }
 
@@ -69,9 +69,9 @@
   --accent-strong: #84cc16;
   --accent-deep: #4d7c0f;
   --accent-contrast: #132104;
-  --accent-soft: rgba(163, 230, 53, 0.13);
-  --accent-border: rgba(163, 230, 53, 0.36);
-  --accent-glow: rgba(132, 204, 22, 0.26);
+  --accent-soft: rgba(163, 230, 53, 0.11);
+  --accent-border: rgba(163, 230, 53, 0.28);
+  --accent-glow: rgba(132, 204, 22, 0.14);
   --accent-rgb: 163, 230, 53;
 }
 
@@ -80,9 +80,9 @@
   --accent-strong: #14b8a6;
   --accent-deep: #0f766e;
   --accent-contrast: #04211e;
-  --accent-soft: rgba(45, 212, 191, 0.13);
-  --accent-border: rgba(45, 212, 191, 0.36);
-  --accent-glow: rgba(20, 184, 166, 0.26);
+  --accent-soft: rgba(45, 212, 191, 0.11);
+  --accent-border: rgba(45, 212, 191, 0.28);
+  --accent-glow: rgba(20, 184, 166, 0.14);
   --accent-rgb: 45, 212, 191;
 }
 
@@ -91,9 +91,9 @@
   --accent-strong: #0ea5e9;
   --accent-deep: #0369a1;
   --accent-contrast: #041d29;
-  --accent-soft: rgba(56, 189, 248, 0.13);
-  --accent-border: rgba(56, 189, 248, 0.36);
-  --accent-glow: rgba(14, 165, 233, 0.26);
+  --accent-soft: rgba(56, 189, 248, 0.11);
+  --accent-border: rgba(56, 189, 248, 0.28);
+  --accent-glow: rgba(14, 165, 233, 0.14);
   --accent-rgb: 56, 189, 248;
 }
 
@@ -102,9 +102,9 @@
   --accent-strong: #f59e0b;
   --accent-deep: #b45309;
   --accent-contrast: #241502;
-  --accent-soft: rgba(251, 191, 36, 0.13);
-  --accent-border: rgba(251, 191, 36, 0.36);
-  --accent-glow: rgba(245, 158, 11, 0.26);
+  --accent-soft: rgba(251, 191, 36, 0.11);
+  --accent-border: rgba(251, 191, 36, 0.28);
+  --accent-glow: rgba(245, 158, 11, 0.14);
   --accent-rgb: 251, 191, 36;
 }
 
@@ -127,16 +127,16 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Ambient Windows 11 Mica-like glow */
+/* Restrained ambient depth (matte hardware feel, no neon wash) */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(640px 400px at 10% -6%, rgba(var(--accent-rgb), 0.12), transparent 70%),
-    radial-gradient(500px 320px at 94% 4%, rgba(var(--accent-rgb), 0.065), transparent 68%),
-    radial-gradient(720px 460px at 50% 108%, rgba(var(--accent-rgb), 0.05), transparent 70%);
+    radial-gradient(640px 360px at 8% -8%, rgba(var(--accent-rgb), 0.055), transparent 72%),
+    radial-gradient(480px 300px at 94% 2%, rgba(var(--accent-rgb), 0.025), transparent 70%),
+    radial-gradient(720px 420px at 50% 108%, rgba(var(--accent-rgb), 0.015), transparent 72%);
   z-index: 0;
 }
 
@@ -156,7 +156,7 @@ body::before {
   gap: 12px;
   padding: 10px 14px;
   margin-bottom: 16px;
-  background: rgba(21, 25, 34, 0.8);
+  background: rgba(19, 23, 32, 0.84);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--border);
@@ -175,22 +175,22 @@ body::before {
 }
 
 .brand-logo {
-  width: 39px;
-  height: 39px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 100%);
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: linear-gradient(145deg, var(--accent) 0%, var(--accent-deep) 100%);
   display: grid;
   place-items: center;
   color: var(--accent-contrast);
-  box-shadow: 0 6px 18px var(--accent-glow), 0 1px 0 rgba(255, 255, 255, 0.35) inset;
+  box-shadow: 0 4px 12px var(--accent-glow), 0 1px 0 rgba(255, 255, 255, 0.25) inset;
   flex-shrink: 0;
 }
 
 .brand-text h1 {
   margin: 0;
-  font-size: 16.5px;
+  font-size: 16px;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.028em;
   line-height: 1.2;
   display: flex;
   align-items: center;
@@ -289,9 +289,9 @@ body::before {
 
 .card-title {
   margin: 0;
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.018em;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -302,6 +302,7 @@ body::before {
   font-size: 12px;
   color: var(--text-secondary);
   margin: 2px 0 0;
+  line-height: 1.38;
 }
 
 /* Badges */
@@ -309,13 +310,13 @@ body::before {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 3px 8.5px;
+  padding: 2.5px 8px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 600;
-  letter-spacing: 0.01em;
-  border: 1px solid var(--border-strong);
-  background: rgba(255, 255, 255, 0.04);
+  letter-spacing: 0.02em;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
   color: var(--text-secondary);
   white-space: nowrap;
 }
@@ -372,9 +373,9 @@ body::before {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
+  background: linear-gradient(180deg, var(--accent) 0%, var(--accent-strong) 100%);
   color: var(--accent-contrast);
-  box-shadow: 0 6px 20px var(--accent-glow), 0 1px 0 rgba(255, 255, 255, 0.32) inset;
+  box-shadow: 0 3px 10px var(--accent-glow), 0 1px 0 rgba(255, 255, 255, 0.24) inset;
 }
 
 .btn-primary:hover {
@@ -515,7 +516,7 @@ label.field-label {
   gap: 10px;
   padding: 10px 12px;
   border-radius: 12px;
-  background: rgba(11, 14, 20, 0.72);
+  background: rgba(11, 13, 18, 0.72);
   border: 1px solid var(--border);
   cursor: pointer;
   transition: border-color 0.16s ease, background 0.16s ease;
@@ -538,7 +539,7 @@ label.field-label {
   height: 19px;
   border-radius: 6px;
   border: 1.5px solid #404859;
-  background: #0b0e14;
+  background: #0b0d12;
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -597,24 +598,26 @@ label.field-label {
 
 .day-pill .dp-kicker {
   display: block;
-  font-size: 10.5px;
+  font-size: 10px;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  opacity: 0.85;
+  letter-spacing: 0.08em;
+  opacity: 0.78;
 }
 
 .day-pill .dp-name {
   display: block;
   font-size: 13px;
   font-weight: 700;
+  letter-spacing: -0.015em;
   margin-top: 2px;
   color: var(--text-primary);
 }
 
 .day-pill.active {
-  background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.18) 0%, rgba(var(--accent-rgb), 0.06) 100%);
+  background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.14) 0%, rgba(var(--accent-rgb), 0.045) 100%);
   border-color: var(--accent-border);
-  box-shadow: 0 8px 20px -6px rgba(var(--accent-rgb), 0.25);
+  box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(var(--accent-rgb), 0.18) inset;
 }
 
 .day-pill.active .dp-kicker {
@@ -677,12 +680,12 @@ label.field-label {
 
 .exercise-card.done {
   border-color: var(--accent-border);
-  background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.09) 0%, rgba(21, 25, 34, 0.99) 100%);
+  background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.065) 0%, rgba(19, 23, 32, 0.99) 100%);
 }
 
 .exercise-card.unavailable {
-  border-color: rgba(245, 158, 11, 0.34);
-  background: linear-gradient(180deg, rgba(245, 158, 11, 0.06) 0%, rgba(21, 25, 34, 0.99) 100%);
+  border-color: rgba(229, 163, 36, 0.28);
+  background: linear-gradient(180deg, rgba(229, 163, 36, 0.045) 0%, rgba(19, 23, 32, 0.99) 100%);
 }
 
 .ex-top {
@@ -725,7 +728,7 @@ label.field-label {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--accent-contrast);
-  box-shadow: 0 0 14px var(--accent-glow);
+  box-shadow: 0 2px 8px var(--accent-glow);
 }
 
 .ex-metrics {
@@ -734,7 +737,7 @@ label.field-label {
   gap: 7px;
   padding: 9px 10px;
   border-radius: 12px;
-  background: rgba(11, 14, 20, 0.65);
+  background: rgba(11, 13, 18, 0.65);
   border: 1px solid rgba(255, 255, 255, 0.04);
   text-align: center;
 }
@@ -830,7 +833,7 @@ label.field-label {
   padding: 0 9px;
   border-radius: 8px;
   border: 1px solid var(--border-strong);
-  background: rgba(11, 14, 20, 0.72);
+  background: rgba(11, 13, 18, 0.72);
   color: var(--text-secondary);
   font-family: inherit;
   font-size: 11.5px;
@@ -865,17 +868,14 @@ label.field-label {
   border-radius: 999px;
   background: linear-gradient(90deg, var(--accent-strong) 0%, var(--accent) 100%);
   transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  box-shadow: 0 0 12px var(--accent-glow);
 }
 
 .progress-fill.sky {
-  background: linear-gradient(90deg, #0ea5e9 0%, #38bdf8 100%);
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+  background: linear-gradient(90deg, #0284c7 0%, #38bdf8 100%);
 }
 
 .progress-fill.amber {
-  background: linear-gradient(90deg, #f59e0b 0%, #fbbf24 100%);
-  box-shadow: 0 0 12px rgba(245, 158, 11, 0.35);
+  background: linear-gradient(90deg, #d97706 0%, #e5a324 100%);
 }
 
 /* Nutrition */
@@ -895,7 +895,7 @@ label.field-label {
 .macro-box {
   padding: 12px;
   border-radius: 13px;
-  background: rgba(11, 14, 20, 0.65);
+  background: rgba(11, 13, 18, 0.65);
   border: 1px solid rgba(255, 255, 255, 0.045);
 }
 
@@ -929,7 +929,7 @@ label.field-label {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  background: rgba(11, 14, 20, 0.65);
+  background: rgba(11, 13, 18, 0.65);
   border: 1px solid var(--border);
   padding: 6px 8px;
   border-radius: 13px;
@@ -958,7 +958,7 @@ label.field-label {
 
 .meal-card.completed {
   border-color: var(--accent-border);
-  background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.085) 0%, rgba(21, 25, 34, 0.99) 100%);
+  background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.06) 0%, rgba(19, 23, 32, 0.99) 100%);
 }
 
 .meal-head {
@@ -1055,7 +1055,7 @@ label.field-label {
   flex-wrap: wrap;
   padding: 11px 13px;
   border-radius: 14px;
-  background: rgba(11, 14, 20, 0.72);
+  background: rgba(11, 13, 18, 0.72);
   border: 1px dashed var(--accent-border);
   margin-top: 12px;
 }
@@ -1069,7 +1069,7 @@ label.field-label {
   margin-top: 8px;
   padding: 11px 13px;
   border-radius: 11px;
-  background: rgba(21, 25, 34, 0.9);
+  background: rgba(19, 23, 32, 0.9);
   border: 1px solid var(--border);
   font-size: 12.5px;
   color: var(--text-primary);
@@ -1130,7 +1130,7 @@ label.field-label {
 .goal-progress-card {
   padding: 13px 15px;
   border-radius: 14px;
-  background: rgba(11, 14, 20, 0.65);
+  background: rgba(11, 13, 18, 0.65);
   border: 1px solid var(--border);
   margin-bottom: 12px;
 }
@@ -1195,7 +1195,7 @@ label.field-label {
 .watch-stat {
   padding: 9px 10px;
   border-radius: 11px;
-  background: rgba(11, 14, 20, 0.68);
+  background: rgba(11, 13, 18, 0.68);
   border: 1px solid rgba(255, 255, 255, 0.045);
 }
 
@@ -1223,7 +1223,7 @@ label.field-label {
   height: 255px;
   margin-top: 8px;
   border-radius: 14px;
-  background: rgba(11, 14, 20, 0.78);
+  background: rgba(11, 13, 18, 0.78);
   border: 1px solid rgba(255, 255, 255, 0.05);
   overflow: hidden;
 }
@@ -1238,7 +1238,7 @@ canvas#weightChart {
 .chart-tooltip {
   position: absolute;
   pointer-events: none;
-  background: rgba(21, 25, 34, 0.96);
+  background: rgba(19, 23, 32, 0.96);
   border: 1px solid var(--accent-border);
   border-radius: 10px;
   padding: 7px 10px;
@@ -1326,7 +1326,7 @@ canvas#weightChart {
   gap: 10px;
   padding: 10px 12px;
   border-radius: 12px;
-  background: rgba(11, 14, 20, 0.65);
+  background: rgba(11, 13, 18, 0.65);
   border: 1px solid rgba(255, 255, 255, 0.045);
 }
 
@@ -1373,13 +1373,13 @@ canvas#weightChart {
   bottom: calc(var(--nav-height) + var(--safe-bottom) + 12px);
   width: calc(100% - 24px);
   max-width: 460px;
-  background: rgba(21, 25, 34, 0.96);
+  background: rgba(19, 23, 32, 0.96);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--accent-border);
   border-radius: 16px;
   padding: 10px 13px;
-  box-shadow: var(--shadow-float), 0 0 28px var(--accent-glow);
+  box-shadow: var(--shadow-float), 0 0 0 1px rgba(var(--accent-rgb), 0.12);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1430,7 +1430,7 @@ canvas#weightChart {
   right: 0;
   bottom: 0;
   padding: 7px 12px calc(var(--safe-bottom) + 8px);
-  background: rgba(11, 14, 20, 0.9);
+  background: rgba(11, 13, 18, 0.92);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
   border-top: 1px solid var(--border);
@@ -1591,7 +1591,7 @@ canvas#weightChart {
 
 .seg-toggle {
   display: inline-flex;
-  background: #0b0e14;
+  background: #0b0d12;
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 2px;
@@ -1627,7 +1627,7 @@ canvas#weightChart {
 
 .sync-dot.online {
   background: var(--accent);
-  box-shadow: 0 0 8px var(--accent-glow);
+  box-shadow: 0 0 6px rgba(var(--accent-rgb), 0.45);
 }
 
 .sync-dot.error {
@@ -1637,7 +1637,7 @@ canvas#weightChart {
 .sync-box {
   padding: 12px;
   border-radius: 13px;
-  background: rgba(11, 14, 20, 0.72);
+  background: rgba(11, 13, 18, 0.72);
   border: 1px solid var(--border);
 }
 
@@ -1664,7 +1664,7 @@ canvas#weightChart {
   margin-top: 12px;
   padding: 10px 12px;
   border-radius: 13px;
-  background: rgba(11, 14, 20, 0.65);
+  background: rgba(11, 13, 18, 0.65);
   border: 1px solid rgba(56, 189, 248, 0.22);
 }
 
@@ -1681,7 +1681,7 @@ canvas#weightChart {
   padding: 0 8px;
   border-radius: 999px;
   border: 1px solid var(--border-strong);
-  background: rgba(11, 14, 20, 0.72);
+  background: rgba(11, 13, 18, 0.72);
   color: var(--text-secondary);
   font-family: inherit;
   font-size: 11px;
@@ -1707,7 +1707,7 @@ canvas#weightChart {
   border-radius: 14px;
   overflow: hidden;
   border: 1px solid var(--border);
-  background: #0b0e14;
+  background: #0b0d12;
   margin-bottom: 12px;
   display: grid;
   place-items: center;
@@ -1744,7 +1744,7 @@ canvas#weightChart {
 .streak-item {
   padding: 10px 11px;
   border-radius: 12px;
-  background: rgba(11, 14, 20, 0.65);
+  background: rgba(11, 13, 18, 0.65);
   border: 1px solid rgba(255, 255, 255, 0.045);
 }
 
@@ -1797,7 +1797,7 @@ canvas#weightChart {
 .vitals-trend-box {
   padding: 8px 10px;
   border-radius: 11px;
-  background: rgba(11, 14, 20, 0.65);
+  background: rgba(11, 13, 18, 0.65);
   border: 1px solid rgba(255, 255, 255, 0.045);
 }
 
@@ -1829,7 +1829,7 @@ canvas#weightChart {
   gap: 8px;
   padding: 9px 11px;
   border-radius: 12px;
-  background: rgba(11, 14, 20, 0.65);
+  background: rgba(11, 13, 18, 0.65);
   border: 1px solid rgba(255, 255, 255, 0.045);
 }
 
@@ -1847,11 +1847,96 @@ canvas#weightChart {
 }
 
 /* Weekly Shopping List */
+.store-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 11px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.store-tab {
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.store-tab:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.store-tab.active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.store-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 4px 5px;
+  margin-top: 6px;
+  border-bottom: 1px solid var(--border);
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.store-group-header:first-child {
+  margin-top: 0;
+}
+
+.store-badge-d1,
+.store-badge-jumbo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.store-badge-d1 {
+  background: rgba(229, 72, 77, 0.12);
+  border: 1px solid rgba(229, 72, 77, 0.3);
+  color: #f8989c;
+}
+
+.store-badge-jumbo {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+}
+
 .shopping-list {
   display: grid;
   gap: 7px;
-  max-height: 290px;
+  max-height: 310px;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .shopping-item {
@@ -1859,10 +1944,11 @@ canvas#weightChart {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  min-height: 38px;
   padding: 8px 11px;
   border-radius: 10px;
-  background: rgba(11, 14, 20, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.045);
+  background: rgba(11, 13, 18, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.04);
   font-size: 12.5px;
 }
 
@@ -1872,6 +1958,7 @@ canvas#weightChart {
   gap: 8px;
   cursor: pointer;
   color: var(--text-primary);
+  min-height: 24px;
 }
 
 /* Athletic Advanced 300M Plate & Progression UI */
@@ -1879,7 +1966,7 @@ canvas#weightChart {
   margin-top: 10px;
   padding: 9px 11px;
   border-radius: 12px;
-  background: rgba(11, 14, 20, 0.72);
+  background: rgba(11, 13, 18, 0.72);
   border: 1px solid var(--border);
   font-size: 11.5px;
   color: var(--text-secondary);
@@ -1902,7 +1989,7 @@ canvas#weightChart {
   width: 38px;
   border-radius: 11px;
   border: 1px solid var(--border-strong);
-  background: rgba(11, 14, 20, 0.8);
+  background: rgba(11, 13, 18, 0.8);
   color: var(--text-primary);
   font-family: inherit;
   font-size: 13px;

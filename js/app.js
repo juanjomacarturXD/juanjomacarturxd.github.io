@@ -13,6 +13,7 @@
     ACCENT_THEMES,
     ROUTINES,
     ALLOWED_FOODS,
+    INGREDIENT_STORE_MAP,
     SALMON_LABEL,
     MEAL_SLOTS
   } = window.BuffData;
@@ -893,9 +894,12 @@
   function renderAllowedFoods() {
     const wrap = document.getElementById("allowed-foods-strip");
     if (!wrap) return;
-    wrap.innerHTML = ALLOWED_FOODS.map((f) =>
-      `<span class="badge ${f.highlight ? "badge-amber" : ""}">${escapeHtml(f.name)}</span>`
-    ).join("");
+    wrap.innerHTML = ALLOWED_FOODS.map((f) => {
+      const storeTag = f.store
+        ? ` <span style="opacity:0.72;font-weight:500;">· ${escapeHtml(f.store)}</span>`
+        : "";
+      return `<span class="badge ${f.highlight ? "badge-amber" : ""}">${escapeHtml(f.name)}${storeTag}</span>`;
+    }).join("");
   }
 
   function renderMealsModule() {
@@ -1038,8 +1042,20 @@
   if (btnWaterPlus) btnWaterPlus.addEventListener("click", () => adjustWater(250));
   if (btnWaterMinus) btnWaterMinus.addEventListener("click", () => adjustWater(-250));
 
-  /* Lista de compras semanal (7 días) */
+  /* Lista de compras semanal (7 días) agrupada por D1 y Jumbo (Bogotá) */
   const shoppingModal = document.getElementById("shopping-modal");
+  let activeStoreFilter = "all";
+
+  function getIngredientStore(name) {
+    const list = Array.isArray(INGREDIENT_STORE_MAP) ? INGREDIENT_STORE_MAP : [];
+    for (const rule of list) {
+      if (rule && rule.pattern instanceof RegExp && rule.pattern.test(name)) {
+        return rule.store || "Jumbo";
+      }
+    }
+    return "Jumbo";
+  }
+
   function buildWeeklyShoppingItems() {
     const dayLog = ensureMealDay(currentMealDate);
     const counts = new Map();
@@ -1050,24 +1066,69 @@
         counts.set(ing, (counts.get(ing) || 0) + 7);
       });
     });
-    return Array.from(counts.entries()).map(([name, times]) => ({ name, times }));
+    return Array.from(counts.entries()).map(([name, times]) => ({
+      name,
+      times,
+      store: getIngredientStore(name)
+    }));
+  }
+
+  function renderShoppingList() {
+    const listEl = document.getElementById("shopping-list");
+    if (!listEl) return;
+    const allItems = buildWeeklyShoppingItems();
+    const filtered = activeStoreFilter === "all"
+      ? allItems
+      : allItems.filter((it) => it.store === activeStoreFilter);
+
+    const groups = activeStoreFilter === "all"
+      ? ["D1", "Jumbo"]
+      : [activeStoreFilter];
+
+    const html = groups.map((store) => {
+      const items = filtered.filter((it) => it.store === store);
+      if (!items.length) return "";
+      const badgeClass = store === "D1" ? "store-badge-d1" : "store-badge-jumbo";
+      return `
+        <div class="store-group-header">
+          <span class="badge ${badgeClass}">${store}</span>
+          <span class="tabular" style="font-size:11px;color:var(--text-muted);">${items.length} ${items.length === 1 ? "producto" : "productos"}</span>
+        </div>
+        ${items.map((it) => `
+          <div class="shopping-item">
+            <label>
+              <input type="checkbox" style="accent-color:var(--accent);width:15px;height:15px;" />
+              <span>${escapeHtml(it.name)}</span>
+            </label>
+            <span class="badge tabular">${it.times}× / sem</span>
+          </div>
+        `).join("")}
+      `;
+    }).join("");
+
+    listEl.innerHTML = html || `<div class="empty-state" style="padding:14px;">Sin ingredientes para ${escapeHtml(activeStoreFilter)} en el menú actual.</div>`;
   }
 
   function openShoppingModal() {
     if (!shoppingModal) return;
-    const items = buildWeeklyShoppingItems();
-    const listEl = document.getElementById("shopping-list");
-    listEl.innerHTML = items.map((it) => `
-      <div class="shopping-item">
-        <label>
-          <input type="checkbox" style="accent-color:var(--accent);width:15px;height:15px;" />
-          <span>${escapeHtml(it.name)}</span>
-        </label>
-        <span class="badge tabular">${it.times}× / sem</span>
-      </div>
-    `).join("");
+    activeStoreFilter = "all";
+    document.querySelectorAll("#store-tabs .store-tab").forEach((b) => {
+      b.classList.toggle("active", b.dataset.store === "all");
+    });
+    renderShoppingList();
     shoppingModal.classList.add("open");
   }
+
+  document.querySelectorAll("#store-tabs .store-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      activeStoreFilter = tab.dataset.store || "all";
+      document.querySelectorAll("#store-tabs .store-tab").forEach((b) => {
+        b.classList.toggle("active", b === tab);
+      });
+      renderShoppingList();
+    });
+  });
+
   const btnOpenShopping = document.getElementById("btn-open-shopping");
   const btnCloseShopping = document.getElementById("btn-close-shopping");
   const btnCopyShopping = document.getElementById("btn-copy-shopping");
@@ -1080,11 +1141,16 @@
   }
   if (btnCopyShopping) {
     btnCopyShopping.addEventListener("click", async () => {
-      const text = "Lista de compras semanal (BuffApp):\n" +
-        buildWeeklyShoppingItems().map((it) => `- ${it.name} (${it.times}x)`).join("\n");
+      const items = buildWeeklyShoppingItems();
+      const d1 = items.filter((i) => i.store === "D1");
+      const jumbo = items.filter((i) => i.store === "Jumbo");
+      const sections = [];
+      if (d1.length) sections.push("D1:\n" + d1.map((it) => `- ${it.name} (${it.times}x)`).join("\n"));
+      if (jumbo.length) sections.push("Jumbo:\n" + jumbo.map((it) => `- ${it.name} (${it.times}x)`).join("\n"));
+      const text = "Lista de compras semanal (BuffApp · Bogotá):\n\n" + sections.join("\n\n");
       try {
         await navigator.clipboard.writeText(text);
-        showToast("Lista copiada al portapapeles");
+        showToast("Lista D1 y Jumbo copiada");
       } catch (_) {
         showToast("No se pudo copiar automáticamente", "error");
       }

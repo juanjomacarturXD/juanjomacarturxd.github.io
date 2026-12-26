@@ -1,22 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="BuffApp">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#151922"/>
-      <stop offset="100%" stop-color="#0b0e14"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#141821"/>
+      <stop offset="100%" stop-color="#0b0d12"/>
     </linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#4ade80"/>
-      <stop offset="55%" stop-color="#22c55e"/>
-      <stop offset="100%" stop-color="#15803d"/>
+    <linearGradient id="plate-green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#34c759"/>
+      <stop offset="100%" stop-color="#2ea043"/>
+    </linearGradient>
+    <linearGradient id="plate-white" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5f8fb"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
     </linearGradient>
   </defs>
+
+  <!-- Matte deep slate base -->
   <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-  <rect x="28" y="28" width="456" height="456" rx="92" fill="url(#accent)" opacity="0.16"/>
-  <rect x="28" y="28" width="456" height="456" rx="92" fill="none" stroke="url(#accent)" stroke-width="10" opacity="0.55"/>
-  <!-- Stylized dumbbell + pulse emblem -->
-  <rect x="108" y="196" width="44" height="120" rx="16" fill="url(#accent)"/>
-  <rect x="158" y="164" width="38" height="184" rx="14" fill="url(#accent)"/>
-  <rect x="316" y="164" width="38" height="184" rx="14" fill="url(#accent)"/>
-  <rect x="360" y="196" width="44" height="120" rx="16" fill="url(#accent)"/>
-  <path d="M196 256h28l18-52 28 104 20-52h26" fill="none" stroke="#f0fdf4" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Subtle architectural inner hairline -->
+  <rect x="26" y="26" width="460" height="460" rx="88" fill="none" stroke="#252d3c" stroke-width="4.5"/>
+
+  <!-- Geometric stacked weight-plate "B" monogram -->
+  <!-- Upper plate lobe (leaf green) -->
+  <path fill="url(#plate-green)" fill-rule="evenodd"
+    d="M144 116 H294 A66 66 0 0 1 294 248 H144 A12 12 0 0 1 132 236 V128 A12 12 0 0 1 144 116 Z
+       M226 156 H290 A26 26 0 0 1 290 208 H226 A26 26 0 0 1 226 156 Z"/>
+
+  <!-- Lower plate lobe (crisp off-white) -->
+  <path fill="url(#plate-white)" fill-rule="evenodd"
+    d="M144 264 H314 A66 66 0 0 1 314 396 H144 A12 12 0 0 1 132 384 V276 A12 12 0 0 1 144 264 Z
+       M226 304 H310 A26 26 0 0 1 310 356 H226 A26 26 0 0 1 226 304 Z"/>
 </svg>

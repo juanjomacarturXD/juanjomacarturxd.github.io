@@ -161,11 +161,11 @@
       secondary: ["Braquial", "Antebrazos"],
       tempo: "3-1-1",
       steps: [
-        "Párate estable con ligera tensión inicial en el cable y codos al costado.",
-        "Flexiona llevando las manos hacia los hombros sin adelantar codos.",
-        "Pausa de 1 s arriba y desciende en 3 s manteniendo tensión continua."
+        "Ajusta el banco Scott 300M y apoya ambos tríceps firmes sobre el cojín inclinado.",
+        "Sujeta la Barra Z curva en agarre cómodo y flexiona sin despegar los codos.",
+        "Pausa de 1 s arriba y desciende en 3 s manteniendo tensión continua en el bíceps."
       ],
-      avoid: "Impulsarte con la espalda baja para completar la repetición.",
+      avoid: "Dejar caer la Barra Z al final o despegar los codos del banco Scott.",
       svgType: "bicep_curl"
     },
     d3_elev_lat: {
@@ -173,11 +173,11 @@
       secondary: ["Trapecio superior", "Estabilizadores de hombro"],
       tempo: "3-1-1",
       steps: [
-        "Cruza levemente el torso o párate de lado a la polea baja.",
-        "Eleva el brazo guiando con el codo hasta la altura del hombro.",
-        "Regresa lento deteniéndote justo antes de que se descargue la polea."
+        "Toma las mancuernas ajustables (microcargas de 1.5 / 2.5 kg) con postura erguida.",
+        "Eleva ambos brazos hacia los lados guiando con el codo hasta la altura del hombro.",
+        "Pausa breve arriba y desciende en 3 s sin golpear los muslos ni usar impulso."
       ],
-      avoid: "Encoger los trapecios o subir la mano por encima del codo.",
+      avoid: "Encoger los trapecios o balancear la espalda para subir las mancuernas.",
       svgType: "lateral_raise"
     },
     d3_oblicuos_riel: {
@@ -208,14 +208,14 @@
     },
     d4_jalon_trasnuca: {
       primary: "Dorsal ancho",
-      secondary: ["Trapecio medio", "Bíceps", "Deltoide posterior"],
+      secondary: ["Romboides", "Bíceps", "Deltoide posterior"],
       tempo: "3-1-1",
       steps: [
-        "Prioriza jalón al pecho si sientes rigidez o molestia en el hombro.",
-        "Mantén el pecho elevado y desciende la barra de forma vertical.",
-        "Controla la subida sintiendo el estiramiento escapular completo."
+        "Usa agarre neutro o cerrado en la polea alta 300M y fija los muslos bajo el rodillo.",
+        "Desciende escápulas primero y tira el agarre directo hacia la parte alta del pecho.",
+        "Pausa de 1 s abajo apretando dorsales y sube controlando el estiramiento en 3 s."
       ],
-      avoid: "Forzar la cabeza hacia adelante en el recorrido trasnuca.",
+      avoid: "Tirar la barra detrás de la nuca o balancear el torso hacia atrás.",
       svgType: "lat_pulldown"
     },
     d4_press_hombro: {
@@ -223,11 +223,11 @@
       secondary: ["Tríceps", "Trapecio superior", "Core"],
       tempo: "3-0-1",
       steps: [
-        "Activa glúteos y abdomen para proteger la curvatura lumbar.",
-        "Empuja los agarres hacia arriba alineando muñecas sobre los codos.",
-        "Baja controlado hasta la altura de la barbilla u orejas."
+        "Siéntate con espalda firme y lleva las mancuernas ajustables a la altura de las orejas.",
+        "Empuja verticalmente alineando muñecas sobre los codos sin bloquear de golpe.",
+        "Desciende en 3 s manteniendo el abdomen activo y sin arquear la lumbar."
       ],
-      avoid: "Arquear en exceso la espalda baja al empujar sobre la cabeza.",
+      avoid: "Hiperextender la espalda baja o abrir demasiado los codos hacia atrás.",
       svgType: "shoulder_press"
     },
     d4_pmr: {
@@ -235,11 +235,11 @@
       secondary: ["Erectores espinales", "Core", "Antebrazos"],
       tempo: "3-1-1",
       steps: [
-        "Con rodillas semiflexionadas, empuja la cadera hacia atrás (bisagra).",
-        "Mantén la espalda recta y siente el estiramiento en la parte posterior.",
-        "Empuja el suelo y contrae glúteos al volver a la vertical."
+        "Sujeta la Barra Z curva pegada a los muslos con pies al ancho de cadera.",
+        "Con rodillas semiflexionadas, empuja la cadera atrás (bisagra) manteniendo espalda neutra.",
+        "Siente el estiramiento en isquios y empuja el suelo contrayendo glúteos al subir."
       ],
-      avoid: "Redondear la columna lumbar o flexionar como una sentadilla.",
+      avoid: "Redondear la columna lumbar o alejar la Barra Z de las piernas.",
       svgType: "rdl"
     },
     d4_plancha_riel: {
@@ -608,42 +608,46 @@
     `,
 
     bicep_curl: () => `
-      <!-- Polea baja -->
-      <rect x="74" y="96" width="9" height="70" rx="3" fill="${EQUIP}"/>
-      <circle cx="88" cy="148" r="6" fill="${EQUIP_DARK}" stroke="${EQUIP}" stroke-width="2"/>
-      <!-- Persona -->
-      <circle cx="176" cy="52" r="10" fill="${EQUIP_DARK}" stroke="${BODY}" stroke-width="2.5"/>
-      <path d="M176,64 L176,114 L168,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round"/>
-      <path d="M176,114 L186,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round"/>
-      <line x1="176" y1="74" x2="164" y2="108" stroke="${BODY}" stroke-width="4.5" stroke-linecap="round"/>
-      <!-- Antebrazo curling -->
+      <!-- Banco Scott / Predicador 300M -->
+      <rect x="82" y="130" width="46" height="9" rx="4" fill="${EQUIP}"/>
+      <rect x="102" y="139" width="7" height="27" fill="${EQUIP}"/>
+      <path d="M138,166 L138,108 L166,86" fill="none" stroke="${EQUIP}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Persona sentada -->
+      <circle cx="116" cy="56" r="10" fill="${EQUIP_DARK}" stroke="${BODY}" stroke-width="2.5"/>
+      <path d="M116,68 L112,128 L138,132 L144,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Brazo superior apoyado en cojín Scott -->
+      <line x1="120" y1="78" x2="156" y2="108" stroke="${BODY}" stroke-width="4.8" stroke-linecap="round"/>
+      <!-- Antebrazo + Barra Z curling -->
       <g class="anim-move" style="${GLOW}">
-        <line x1="94" y1="148" x2="132" y2="118" stroke="${ACC}" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.7"/>
-        <path d="M164,108 L132,118" fill="none" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round"/>
-        <circle cx="132" cy="118" r="4" fill="${ACC}"/>
-        <animateTransform attributeName="transform" type="rotate" values="0 164 108;62 164 108;0 164 108" dur="2.7s" repeatCount="indefinite"/>
+        <line x1="156" y1="108" x2="194" y2="112" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M190,104 L196,108 L192,116 L198,120" fill="none" stroke="${ACC}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="196" cy="112" r="5" fill="${EQUIP_DARK}" stroke="${ACC}" stroke-width="2"/>
+        <animateTransform attributeName="transform" type="rotate" values="0 156 108;-74 156 108;0 156 108" dur="2.8s" repeatCount="indefinite"/>
       </g>
-      ${arrowUp(118, 114, 72)}
+      ${arrowUp(216, 108, 62)}
     `,
 
     lateral_raise: () => `
-      <!-- Vista frontal + polea baja -->
-      <rect x="72" y="106" width="8" height="60" rx="3" fill="${EQUIP}"/>
-      <circle cx="84" cy="150" r="6" fill="${EQUIP_DARK}" stroke="${EQUIP}" stroke-width="2"/>
-      <!-- Persona frontal -->
+      <!-- Vista frontal con mancuernas ajustables -->
       <circle cx="160" cy="48" r="10" fill="${EQUIP_DARK}" stroke="${BODY}" stroke-width="2.5"/>
       <path d="M160,60 L160,112" stroke="${BODY}" stroke-width="6" stroke-linecap="round"/>
-      <path d="M160,112 L148,162" fill="none" stroke="${BODY}" stroke-width="5" stroke-linecap="round"/>
-      <path d="M160,112 L172,162" fill="none" stroke="${BODY}" stroke-width="5" stroke-linecap="round"/>
-      <path d="M148,72 L134,116" stroke="${BODY}" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
-      <!-- Brazo derecho elevándose -->
+      <path d="M144,72 L176,72" stroke="${BODY}" stroke-width="5" stroke-linecap="round"/>
+      <path d="M160,112 L146,162" fill="none" stroke="${BODY}" stroke-width="5" stroke-linecap="round"/>
+      <path d="M160,112 L174,162" fill="none" stroke="${BODY}" stroke-width="5" stroke-linecap="round"/>
+      <!-- Brazo izquierdo + mancuerna -->
       <g class="anim-move" style="${GLOW}">
-        <line x1="90" y1="150" x2="178" y2="120" stroke="${ACC}" stroke-width="1.3" stroke-dasharray="3 2" opacity="0.45"/>
-        <path d="M172,72 L192,116" fill="none" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round"/>
-        <circle cx="192" cy="116" r="4" fill="${ACC}"/>
-        <animateTransform attributeName="transform" type="rotate" values="0 172 72;-72 172 72;0 172 72" dur="2.9s" repeatCount="indefinite"/>
+        <path d="M144,72 L124,116" fill="none" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round"/>
+        <rect x="116" y="114" width="14" height="6" rx="2.5" fill="${ACC}"/>
+        <animateTransform attributeName="transform" type="rotate" values="0 144 72;70 144 72;0 144 72" dur="2.9s" repeatCount="indefinite"/>
       </g>
-      ${arrowUp(226, 114, 68)}
+      <!-- Brazo derecho + mancuerna -->
+      <g class="anim-move" style="${GLOW}">
+        <path d="M176,72 L196,116" fill="none" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round"/>
+        <rect x="190" y="114" width="14" height="6" rx="2.5" fill="${ACC}"/>
+        <animateTransform attributeName="transform" type="rotate" values="0 176 72;-70 176 72;0 176 72" dur="2.9s" repeatCount="indefinite"/>
+      </g>
+      ${arrowUp(86, 114, 68)}
+      ${arrowUp(234, 114, 68)}
     `,
 
     oblique_twist: () => `
@@ -663,41 +667,40 @@
     `,
 
     shoulder_press: () => `
-      <!-- Polea baja -->
-      <rect x="74" y="106" width="8" height="60" rx="3" fill="${EQUIP}"/>
-      <circle cx="86" cy="150" r="6" fill="${EQUIP_DARK}" stroke="${EQUIP}" stroke-width="2"/>
-      <!-- Persona -->
-      <circle cx="160" cy="68" r="10" fill="${EQUIP_DARK}" stroke="${BODY}" stroke-width="2.5"/>
-      <path d="M160,80 L160,122 L146,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M160,122 L174,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round"/>
-      <!-- Brazos empujando sobre cabeza -->
+      <!-- Asiento / banco estable -->
+      <rect x="132" y="130" width="56" height="9" rx="4" fill="${EQUIP}"/>
+      <rect x="156" y="139" width="8" height="27" fill="${EQUIP}"/>
+      <!-- Persona sentada -->
+      <circle cx="160" cy="70" r="10" fill="${EQUIP_DARK}" stroke="${BODY}" stroke-width="2.5"/>
+      <path d="M160,82 L160,128" stroke="${BODY}" stroke-width="6" stroke-linecap="round"/>
+      <path d="M148,130 L140,162" fill="none" stroke="${BODY}" stroke-width="5" stroke-linecap="round"/>
+      <path d="M172,130 L180,162" fill="none" stroke="${BODY}" stroke-width="5" stroke-linecap="round"/>
+      <!-- Brazos empujando mancuernas ajustables sobre la cabeza -->
       <g class="anim-move" style="${GLOW}">
-        <line x1="92" y1="150" x2="140" y2="70" stroke="${ACC}" stroke-width="1.3" stroke-dasharray="3 2" opacity="0.45"/>
-        <path d="M160,88 L138,88 L138,66" fill="none" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M160,88 L182,88 L182,66" fill="none" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="138" cy="64" r="4" fill="${ACC}"/>
-        <circle cx="182" cy="64" r="4" fill="${ACC}"/>
+        <path d="M160,88 L134,88 L134,68" fill="none" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M160,88 L186,88 L186,68" fill="none" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="125" y="61" width="18" height="7" rx="3" fill="${ACC}"/>
+        <rect x="177" y="61" width="18" height="7" rx="3" fill="${ACC}"/>
         <animateTransform attributeName="transform" type="translate" values="0,8;0,-26;0,8" dur="2.9s" repeatCount="indefinite"/>
       </g>
-      ${arrowUp(216, 86, 40)}
+      ${arrowUp(218, 86, 40)}
     `,
 
     rdl: () => `
-      <!-- Polea baja -->
-      <rect x="64" y="106" width="8" height="60" rx="3" fill="${EQUIP}"/>
-      <circle cx="76" cy="148" r="6" fill="${EQUIP_DARK}" stroke="${EQUIP}" stroke-width="2"/>
       <!-- Piernas semiflexionadas fijas -->
-      <path d="M174,116 L180,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round"/>
-      <path d="M174,116 L160,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round" opacity="0.75"/>
-      <!-- Bisagra cadera -->
+      <path d="M170,116 L176,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M170,116 L156,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round" opacity="0.75"/>
+      <!-- Bisagra cadera con Barra Z (curva) pegada a los muslos -->
       <g class="anim-move" style="${GLOW}">
-        <line x1="174" y1="116" x2="154" y2="68" stroke="${ACC}" stroke-width="6" stroke-linecap="round"/>
-        <circle cx="148" cy="56" r="10" fill="${EQUIP_DARK}" stroke="${ACC}" stroke-width="2.5"/>
-        <path d="M158,76 L134,118" fill="none" stroke="${BODY}" stroke-width="4" stroke-linecap="round"/>
-        <line x1="82" y1="148" x2="134" y2="118" stroke="${ACC}" stroke-width="1.6" stroke-dasharray="3 2" opacity="0.7"/>
-        <animateTransform attributeName="transform" type="rotate" values="0 174 116;-48 174 116;0 174 116" dur="3.2s" repeatCount="indefinite"/>
+        <line x1="170" y1="116" x2="152" y2="68" stroke="${ACC}" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="146" cy="56" r="10" fill="${EQUIP_DARK}" stroke="${ACC}" stroke-width="2.5"/>
+        <path d="M156,76 L142,120" fill="none" stroke="${BODY}" stroke-width="4.5" stroke-linecap="round"/>
+        <!-- Discos Barra Z -->
+        <circle cx="142" cy="122" r="9" fill="${EQUIP_DARK}" stroke="${ACC}" stroke-width="2.4"/>
+        <circle cx="142" cy="122" r="3" fill="${ACC}"/>
+        <animateTransform attributeName="transform" type="rotate" values="0 170 116;-48 170 116;0 170 116" dur="3.2s" repeatCount="indefinite"/>
       </g>
-      ${arrowLeft(142, 100, 44)}
+      ${arrowLeft(140, 96, 44)}
     `,
 
     plank: () => `

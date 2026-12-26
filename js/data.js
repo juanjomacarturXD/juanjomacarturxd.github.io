@@ -17,7 +17,7 @@
     stations: [
       { id: "multifuerza_alta", label: "Polea alta (jalones al pecho, cerrados, tríceps, face pulls)" },
       { id: "multifuerza_pecdeck", label: "Press pecho / mariposa (pec-deck) — también remo pecho apoyado sentándose al revés" },
-      { id: "multifuerza_baja", label: "Polea baja fija a ras de suelo (curl bíceps de pie, elevaciones, patada glúteo, PMR)" },
+      { id: "multifuerza_baja", label: "Polea baja fija a ras de suelo (patada glúteo, abducción, curl bíceps o remo auxiliar)" },
       { id: "multifuerza_pierna", label: "Módulo piernas (extensión cuádriceps / curl femoral) + predicador Scott" }
     ]
   };
@@ -168,7 +168,7 @@
           sets: 4,
           reps: "10–12 c/pierna",
           rest: 120,
-          note: "Pie trasero en apoyo firme; baja en 3 s manteniendo rodilla estable.",
+          note: "Pie trasero en apoyo firme; baja en 3 s manteniendo rodilla estable. Opcional: sostén mancuernas ajustables para progresar.",
           alternatives: []
         },
         {
@@ -269,16 +269,16 @@
         },
         {
           id: "d3_curl_biceps",
-          name: "Curl bíceps (Polea baja / Banco Scott 300M)",
-          eq: ["multifuerza_baja"],
-          isMultifuerza: true,
+          name: "Curl predicador con Barra Z (Banco Scott 300M)",
+          eq: ["barra_z", "multifuerza_pierna"],
+          isMultifuerza: false,
           isIsolation: true,
           sets: 4,
           reps: "10–14",
           rest: 60,
-          note: "Puedes montar el predicador (banco Scott) 300M o usar Barra Z curva para aislar bíceps.",
+          note: "Apoya ambos tríceps sobre el banco Scott 300M y usa la Barra Z curva para aislar el bíceps cuidando las muñecas.",
           alternatives: [
-            { name: "Curl predicador con Barra Z (curva)", eq: ["barra_z", "multifuerza_pierna"], note: "Excelente ángulo para muñecas y pico de bíceps." },
+            { name: "Curl bíceps de pie en polea baja", eq: ["multifuerza_baja"], note: "Tensión constante desde la polea a ras de suelo." },
             { name: "Curl alterno con mancuernas ajustables", eq: ["mancuernas_ajustables"], note: "Controla la bajada en 3 s sin balancear." },
             { name: "Curl doble bíceps en polea alta", eq: ["multifuerza_alta"], note: "Codos elevados a la altura del hombro." },
             { name: "Curl isométrico con toalla", eq: [], note: "Mantén 6–8 s de máxima tensión." }
@@ -286,16 +286,16 @@
         },
         {
           id: "d3_elev_lat",
-          name: "Elevaciones laterales polea baja",
-          eq: ["multifuerza_baja"],
-          isMultifuerza: true,
+          name: "Elevaciones laterales con mancuernas ajustables",
+          eq: ["mancuernas_ajustables"],
+          isMultifuerza: false,
           isIsolation: true,
           sets: 4,
           reps: "12–16",
           rest: 60,
-          note: "El codo lidera el movimiento; sin encoger trapecios.",
+          note: "Mejor biomecánica que la polea a ras de suelo; permite microcargas limpias con discos de 1.5 y 2.5 kg. El codo lidera el movimiento.",
           alternatives: [
-            { name: "Elevaciones laterales con mancuernas ajustables", eq: ["mancuernas_ajustables"], note: "Microcargas cómodas usando discos de 1.5 / 2.5 kg." },
+            { name: "Elevaciones laterales en polea baja", eq: ["multifuerza_baja"], note: "Úsala solo a una mano con poco peso y sin balanceo." },
             { name: "Apertura posterior / lateral en polea alta", eq: ["multifuerza_alta"], note: "Control lento en el regreso." },
             { name: "Pike push-up suave (hombros)", eq: [], note: "Controla la bajada para estimular deltoides." }
           ]
@@ -337,13 +337,13 @@
         },
         {
           id: "d4_jalon_trasnuca",
-          name: "Jalón trasnuca/pecho polea alta",
+          name: "Jalón al pecho agarre neutro/cerrado (300M)",
           eq: ["multifuerza_alta"],
           isMultifuerza: true,
           sets: 3,
           reps: "10–12",
           rest: 90,
-          note: "Prioriza jalón al pecho si sientes rigidez en el hombro.",
+          note: "Siempre al pecho (sin tirar trasnuca para proteger los hombros); desciende escápulas y pausa 1 s abajo.",
           alternatives: [
             { name: "Dominadas controladas en barra de puerta", eq: ["barra_puerta"], note: "Enfoca rango limpio sin llegar al fallo." },
             { name: "Remo pecho apoyado (Pec-Deck al revés · 300M)", eq: ["multifuerza_pecdeck"], note: "Enfoca retracción escapular con pecho apoyado." },
@@ -352,30 +352,31 @@
         },
         {
           id: "d4_press_hombro",
-          name: "Press hombro polea baja",
-          eq: ["multifuerza_baja"],
-          isMultifuerza: true,
+          name: "Press militar sentado con mancuernas ajustables",
+          eq: ["mancuernas_ajustables"],
+          isMultifuerza: false,
           sets: 3,
           reps: "10–12",
           rest: 90,
-          note: "Abdomen firme, evita hiperextender la espalda baja.",
+          note: "Ejecución limpia y segura con mancuernas (sin la polea baja detrás de la espalda). Abdomen firme y sin arquear la lumbar.",
           alternatives: [
-            { name: "Press militar sentado con mancuernas ajustables", eq: ["mancuernas_ajustables"], note: "Subida controlada y pausa de 1 s abajo." },
+            { name: "Press militar de pie con Barra Z (curva)", eq: ["barra_z"], note: "Agarre curvo cómodo; glúteos y abdomen firmes." },
             { name: "Empuje diagonal en polea alta", eq: ["multifuerza_alta"], note: "Control escapular continuo." },
             { name: "Pike push-up controlado", eq: [], note: "Alternativa con peso corporal para deltoides." }
           ]
         },
         {
           id: "d4_pmr",
-          name: "Peso muerto rumano en polea baja",
-          eq: ["multifuerza_baja"],
-          isMultifuerza: true,
+          name: "Peso muerto rumano con Barra Z (curva)",
+          eq: ["barra_z"],
+          isMultifuerza: false,
           sets: 4,
           reps: "10–12",
           rest: 90,
-          note: "Bisagra de cadera profunda, espalda neutra y empuje de glúteo.",
+          note: "Bisagra de cadera profunda manteniendo la Barra Z pegada a los muslos, espalda neutra y empuje de glúteo.",
           alternatives: [
-            { name: "Peso muerto rumano con Barra Z o mancuernas", eq: ["barra_z"], note: "Mantén la barra pegada a las piernas." },
+            { name: "Peso muerto rumano con mancuernas ajustables", eq: ["mancuernas_ajustables"], note: "Recorrido natural pegado a las piernas." },
+            { name: "Peso muerto rumano en polea baja", eq: ["multifuerza_baja"], note: "Tensión horizontal constante en glúteo e isquios." },
             { name: "Buenos días tempo lento (peso corporal)", eq: [], note: "Enfoca estiramiento en isquiotibiales." }
           ]
         },
@@ -398,20 +399,37 @@
   ];
 
   const ALLOWED_FOODS = [
-    { name: "Pollo a la plancha", highlight: false },
-    { name: "Carne de res magra a la plancha", highlight: false },
-    { name: "Salmón a la plancha (máx 2-3x/sem)", highlight: true },
-    { name: "Arroz blanco", highlight: false },
-    { name: "Papa cocida", highlight: false },
-    { name: "Avena", highlight: false },
-    { name: "Claras de huevo", highlight: false },
-    { name: "Banano", highlight: false },
-    { name: "Batido de proteína", highlight: false }
+    { name: "Pechuga de pollo a la plancha", highlight: false, store: "Jumbo" },
+    { name: "Lomo / carne magra de res a la plancha", highlight: false, store: "Jumbo" },
+    { name: "Salmón o trucha a la plancha (máx 2-3x/sem)", highlight: true, store: "Jumbo" },
+    { name: "Arroz blanco casero", highlight: false, store: "D1 o Jumbo" },
+    { name: "Papa sabanera / papa criolla cocida", highlight: false, store: "D1 o Jumbo" },
+    { name: "Arepa de maíz blanco asada (sin mantequilla)", highlight: false, store: "D1" },
+    { name: "Avena en hojuelas", highlight: false, store: "D1" },
+    { name: "Claras / huevo tibio", highlight: false, store: "D1 o Jumbo" },
+    { name: "Yogur griego natural sin azúcar", highlight: false, store: "D1" },
+    { name: "Banano criollo", highlight: false, store: "D1 o Jumbo" },
+    { name: "Batido de proteína whey", highlight: false, store: "Jumbo" }
   ];
 
-  const SALMON_LABEL = "Porción controlada: máx 2-3x/sem por densidad grasa";
+  /* Mapeo de ingredientes a tienda (Bogotá: D1 / Jumbo) para agrupar lista de compras */
+  const INGREDIENT_STORE_MAP = [
+    { pattern: /salm[oó]n|trucha/i, store: "Jumbo" },
+    { pattern: /pechuga|pollo/i, store: "Jumbo" },
+    { pattern: /lomo|carne|res\s*magra/i, store: "Jumbo" },
+    { pattern: /whey|batido\s*de\s*prote[ií]na|prote[ií]na/i, store: "Jumbo" },
+    { pattern: /papa\s*sabanera|papa\s*criolla|papa\s*cocida/i, store: "Jumbo" },
+    { pattern: /yogur\s*griego|yogurt\s*griego/i, store: "D1" },
+    { pattern: /arepa|ma[ií]z\s*blanco/i, store: "D1" },
+    { pattern: /avena/i, store: "D1" },
+    { pattern: /claras|huevo/i, store: "D1" },
+    { pattern: /banano/i, store: "D1" },
+    { pattern: /arroz/i, store: "D1" }
+  ];
 
-  /* Plan nutricional fraccionado: 5 tomas diarias, 3 opciones intercambiables c/u */
+  const SALMON_LABEL = "Porción controlada: máx 2-3x/sem por densidad grasa (salmón o trucha)";
+
+  /* Plan nutricional fraccionado (Bogotá · D1 y Jumbo): 5 tomas diarias, 3 opciones c/u */
   const MEAL_SLOTS = [
     {
       id: "desayuno",
@@ -420,24 +438,24 @@
       options: [
         {
           id: "des_1",
-          name: "Avena tibia + claras de huevo + banano",
-          ingredients: ["Avena 80 g", "Claras de huevo (5 uds)", "Banano (1 mediano)"],
+          name: "Avena en hojuelas tibia + claras/huevo tibio + banano criollo",
+          ingredients: ["Avena en hojuelas 80 g", "Claras de huevo (5 uds) o 2 huevos tibios", "Banano criollo (1 mediano)"],
           kcal: 510,
           prot: 30
         },
         {
           id: "des_2",
-          name: "Avena proteica con batido y banano",
-          ingredients: ["Avena 70 g", "Batido de proteína (1 scoop)", "Banano (1 mediano)"],
-          kcal: 495,
-          prot: 35
+          name: "Arepa de maíz blanco asada + claras/huevo tibio + banano criollo",
+          ingredients: ["Arepa de maíz blanco asada sin mantequilla (1 ud)", "Claras de huevo (5 uds) o 2 huevos tibios", "Banano criollo (1 mediano)"],
+          kcal: 485,
+          prot: 28
         },
         {
           id: "des_3",
-          name: "Claras con papa cocida y banano",
-          ingredients: ["Claras de huevo (6 uds)", "Papa cocida 220 g", "Banano (1 mediano)"],
-          kcal: 480,
-          prot: 28
+          name: "Yogur griego natural sin azúcar + avena en hojuelas + banano criollo",
+          ingredients: ["Yogur griego natural sin azúcar 180 g", "Avena en hojuelas 65 g", "Banano criollo (1 mediano)"],
+          kcal: 495,
+          prot: 30
         }
       ]
     },
@@ -448,24 +466,24 @@
       options: [
         {
           id: "mm_1",
-          name: "Batido de proteína + avena + banano",
-          ingredients: ["Batido de proteína (1 scoop)", "Avena 60 g", "Banano (1 mediano)"],
+          name: "Batido de proteína whey + avena en hojuelas + banano criollo",
+          ingredients: ["Batido de proteína whey (1 scoop)", "Avena en hojuelas 60 g", "Banano criollo (1 mediano)"],
           kcal: 465,
           prot: 33
         },
         {
           id: "mm_2",
-          name: "Pollo a la plancha + arroz blanco",
-          ingredients: ["Pollo a la plancha 110 g", "Arroz blanco cocido 220 g"],
+          name: "Pechuga de pollo a la plancha + arroz blanco casero",
+          ingredients: ["Pechuga de pollo a la plancha 110 g", "Arroz blanco casero cocido 220 g"],
           kcal: 470,
           prot: 39
         },
         {
           id: "mm_3",
-          name: "Claras de huevo + avena con banano",
-          ingredients: ["Claras de huevo (6 uds)", "Avena 70 g", "Banano (1 mediano)"],
-          kcal: 480,
-          prot: 31
+          name: "Yogur griego natural + arepa de maíz blanco asada",
+          ingredients: ["Yogur griego natural sin azúcar 170 g", "Arepa de maíz blanco asada sin mantequilla (1 ud)", "Banano criollo (1 pequeño)"],
+          kcal: 460,
+          prot: 26
         }
       ]
     },
@@ -476,24 +494,24 @@
       options: [
         {
           id: "alm_1",
-          name: "Pollo a la plancha + arroz blanco",
-          ingredients: ["Pollo a la plancha 160 g", "Arroz blanco cocido 280 g"],
+          name: "Pechuga de pollo a la plancha + arroz blanco casero",
+          ingredients: ["Pechuga de pollo a la plancha 160 g", "Arroz blanco casero cocido 280 g"],
           kcal: 635,
           prot: 52
         },
         {
           id: "alm_2",
-          name: "Carne de res magra a la plancha + papa cocida",
-          ingredients: ["Carne de res magra 160 g", "Papa cocida 400 g"],
+          name: "Lomo/carne magra de res a la plancha + papa sabanera cocida",
+          ingredients: ["Lomo/carne magra de res a la plancha 160 g", "Papa sabanera cocida 380 g"],
           kcal: 640,
           prot: 47
         },
         {
           id: "alm_3",
-          name: "Salmón a la plancha + arroz blanco",
-          ingredients: ["Salmón a la plancha 140 g", "Arroz blanco cocido 270 g"],
+          name: "Salmón o trucha a la plancha + papa criolla cocida y arroz blanco",
+          ingredients: ["Salmón o trucha a la plancha 140 g", "Papa criolla cocida 160 g", "Arroz blanco casero cocido 190 g"],
           kcal: 645,
-          prot: 36,
+          prot: 37,
           isSalmon: true
         }
       ]
@@ -505,24 +523,24 @@
       options: [
         {
           id: "mt_1",
-          name: "Batido de proteína + avena + banano",
-          ingredients: ["Batido de proteína (1 scoop)", "Avena 65 g", "Banano (1 mediano)"],
-          kcal: 485,
-          prot: 34
+          name: "Batido de proteína whey + yogur griego natural + banano criollo",
+          ingredients: ["Batido de proteína whey (1 scoop)", "Yogur griego natural sin azúcar 150 g", "Banano criollo (1 mediano)"],
+          kcal: 475,
+          prot: 39
         },
         {
           id: "mt_2",
-          name: "Pollo a la plancha + papa cocida",
-          ingredients: ["Pollo a la plancha 125 g", "Papa cocida 300 g"],
+          name: "Pechuga de pollo a la plancha + papa sabanera cocida",
+          ingredients: ["Pechuga de pollo a la plancha 125 g", "Papa sabanera cocida 300 g"],
           kcal: 470,
           prot: 42
         },
         {
           id: "mt_3",
-          name: "Carne de res magra a la plancha + arroz blanco",
-          ingredients: ["Carne de res magra 120 g", "Arroz blanco cocido 215 g"],
-          kcal: 505,
-          prot: 36
+          name: "Arepa de maíz blanco asada + claras/huevo tibio + banano criollo",
+          ingredients: ["Arepa de maíz blanco asada sin mantequilla (1 ud)", "Claras de huevo (5 uds) o 2 huevos tibios", "Banano criollo (1 mediano)"],
+          kcal: 480,
+          prot: 28
         }
       ]
     },
@@ -533,24 +551,24 @@
       options: [
         {
           id: "cen_1",
-          name: "Pollo a la plancha + papa cocida",
-          ingredients: ["Pollo a la plancha 150 g", "Papa cocida 330 g"],
+          name: "Pechuga de pollo a la plancha + papa criolla cocida",
+          ingredients: ["Pechuga de pollo a la plancha 150 g", "Papa criolla cocida 320 g"],
           kcal: 540,
           prot: 48
         },
         {
           id: "cen_2",
-          name: "Carne de res magra a la plancha + arroz blanco",
-          ingredients: ["Carne de res magra 140 g", "Arroz blanco cocido 230 g"],
+          name: "Lomo/carne magra de res a la plancha + arroz blanco casero",
+          ingredients: ["Lomo/carne magra de res a la plancha 140 g", "Arroz blanco casero cocido 230 g"],
           kcal: 555,
           prot: 41
         },
         {
           id: "cen_3",
-          name: "Salmón a la plancha + papa cocida",
-          ingredients: ["Salmón a la plancha 130 g", "Papa cocida 300 g"],
+          name: "Salmón o trucha a la plancha + papa sabanera cocida",
+          ingredients: ["Salmón o trucha a la plancha 130 g", "Papa sabanera cocida 300 g"],
           kcal: 525,
-          prot: 32,
+          prot: 33,
           isSalmon: true
         }
       ]
@@ -565,6 +583,7 @@
     ACCENT_THEMES,
     ROUTINES,
     ALLOWED_FOODS,
+    INGREDIENT_STORE_MAP,
     SALMON_LABEL,
     MEAL_SLOTS
   };
