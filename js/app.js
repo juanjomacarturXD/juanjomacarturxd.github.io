@@ -1,0 +1,1460 @@
+/* ==========================================================================
+   BuffApp · Lógica principal y persistencia local (js/app.js)
+   Claves localStorage: rutinas_log, comidas_hoy, peso_historial, watch_metrics
+   ========================================================================== */
+
+(() => {
+  "use strict";
+
+  const {
+    EQUIPMENT_LIST,
+    ACCENT_THEMES,
+    ROUTINES,
+    ALLOWED_FOODS,
+    SALMON_LABEL,
+    MEAL_SLOTS
+  } = window.BuffData;
+
+  const KEYS = {
+    RUTINAS: "rutinas_log",
+    COMIDAS: "comidas_hoy",
+    PESO: "peso_historial",
+    WATCH: "watch_metrics",
+    CONFIG: "buffapp_config"
+  };
+
+  /* ========================================================================
+     1. UTILIDADES
+     ======================================================================== */
+  function toDateKey(dateObj) {
+    const y = dateObj.getFullYear();
+    const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+    const d = String(dateObj.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
+
+  function todayKey() {
+    return toDateKey(new Date());
+  }
+
+  function parseDateKey(key) {
+    const [y, m, d] = String(key).split("-").map(Number);
+    return new Date(y, (m || 1) - 1, d || 1);
+  }
+
+  function formatHumanDate(key) {
+    if (!key) return "";
+    if (key === todayKey()) {
+      return "Hoy · " + parseDateKey(key).toLocaleDateString("es-CO", { day: "numeric", month: "short" });
+    }
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    if (key === toDateKey(yesterday)) {
+      return "Ayer · " + parseDateKey(key).toLocaleDateString("es-CO", { day: "numeric", month: "short" });
+    }
+    return parseDateKey(key).toLocaleDateString("es-CO", { weekday: "short", day: "numeric", month: "short" });
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? "").replace(/[&<>"']/g, (s) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[s]));
+  }
+
+  function safeReadJSON(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (_) {
+      return fallback;
+    }
+  }
+
+  function safeWriteJSON(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch (_) {
+      showToast("No se pudo guardar en localStorage", "error");
+    }
+  }
+
+  function getEquipmentLabel(id) {
+    return (EQUIPMENT_LIST.find((e) => e.id === id) || {}).name || "Peso corporal";
+  }
+
+  /* Toast */
+  let toastTimer = null;
+  function showToast(msg, type = "success") {
+    const el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.className = "toast show " + (type === "error" ? "error" : "success");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      el.classList.remove("show");
+    }, 2800);
+  }
+
+  /* ========================================================================
+     2. ESTADO PERSISTENTE (localStorage)
+     ======================================================================== */
+  function defaultConfig() {
+    const eq = {};
+    EQUIPMENT_LIST.forEach((e) => { eq[e.id] = true; });
+    return {
+      equipment: eq,
+      equipmentPanelOpen: true,
+      hideUnavailable: false,
+      selectedDayId: "dia_1",
+      accent: "leaf",
+      targets: {
+        kcal: 2750,
+        protein: 170,
+        gainKg: 15
+      }
+    };
+  }
+
+  function defaultRutinasLog() {
+    return {
+      completedByDay: {},
+      draftWeights: {},
+      previousWeights: {},
+      history: []
+    };
+  }
+
+  let config = { ...defaultConfig(), ...safeReadJSON(KEYS.CONFIG, {}) };
+  config.equipment = { ...defaultConfig().equipment, ...(config.equipment || {}) };
+  config.targets = { ...defaultConfig().targets, ...(config.targets || {}) };
+
+  let rutinasLog = { ...defaultRutinasLog(), ...safeReadJSON(KEYS.RUTINAS, {}) };
+  rutinasLog.completedByDay = rutinasLog.completedByDay || {};
+  rutinasLog.draftWeights = rutinasLog.draftWeights || {};
+  rutinasLog.previousWeights = rutinasLog.previousWeights || {};
+  rutinasLog.history = Array.isArray(rutinasLog.history) ? rutinasLog.history : [];
+
+  let comidasHoy = safeReadJSON(KEYS.COMIDAS, {});
+  let pesoHistorial = safeReadJSON(KEYS.PESO, []);
+  if (!Array.isArray(pesoHistorial)) pesoHistorial = [];
+
+  let currentMealDate = todayKey();
+  let chartMode = "focus";
+  let selectedFeeling = "";
+  let chartPointsCache = [];
+
+  function saveConfig() { safeWriteJSON(KEYS.CONFIG, config); }
+  function saveRutinas() { safeWriteJSON(KEYS.RUTINAS, rutinasLog); }
+  function saveComidas() { safeWriteJSON(KEYS.COMIDAS, comidasHoy); }
+  function savePesos() { safeWriteJSON(KEYS.PESO, pesoHistorial); }
+
+  function reloadPesosFromStorage() {
+    const fresh = safeReadJSON(KEYS.PESO, []);
+    pesoHistorial = Array.isArray(fresh) ? fresh : [];
+  }
+
+  /* ========================================================================
+     3. TEMA DE ACENTO PERSONALIZABLE (Leaf-green por defecto)
+     ======================================================================== */
+  function applyAccent(accentId) {
+    const valid = ACCENT_THEMES.find((t) => t.id === accentId) ? accentId : "leaf";
+    config.accent = valid;
+    if (valid === "leaf") {
+      document.documentElement.removeAttribute("data-accent");
+    } else {
+      document.documentElement.setAttribute("data-accent", valid);
+    }
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", "#0b0e14");
+  }
+
+  function renderAccentSwatches() {
+    const wrap = document.getElementById("accent-swatches");
+    if (!wrap) return;
+    wrap.innerHTML = ACCENT_THEMES.map((t) => `
+      <button type="button"
+        class="accent-swatch ${config.accent === t.id ? "active" : ""}"
+        data-accent-id="${t.id}"
+        title="${escapeHtml(t.name)}"
+        aria-label="${escapeHtml(t.name)}"
+        style="background:${t.color};">
+      </button>
+    `).join("");
+
+    wrap.querySelectorAll("[data-accent-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyAccent(btn.dataset.accentId);
+        saveConfig();
+        renderAccentSwatches();
+        if (document.getElementById("tab-progress").classList.contains("active")) {
+          drawWeightChart();
+        }
+        showToast("Color de acento actualizado");
+      });
+    });
+  }
+
+  /* ========================================================================
+     4. NAVEGACIÓN INFERIOR (3 PESTAÑAS: Rutina, Nutrición, Progreso)
+     ======================================================================== */
+  const navBtns = document.querySelectorAll(".nav-btn");
+  const tabPanels = document.querySelectorAll(".tab-panel");
+
+  function switchTab(targetId) {
+    navBtns.forEach((b) => b.classList.toggle("active", b.dataset.tab === targetId));
+    tabPanels.forEach((p) => p.classList.toggle("active", p.id === targetId));
+    if (targetId === "tab-progress") {
+      reloadPesosFromStorage();
+      renderProgressModule();
+      requestAnimationFrame(drawWeightChart);
+    } else if (targetId === "tab-meals") {
+      renderMealsModule();
+    } else {
+      renderWorkoutModule();
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  navBtns.forEach((btn) => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+  });
+
+  /* ========================================================================
+     5. MÓDULO 1: RUTINA (4 DÍAS + FILTRADO POR EQUIPO + OVERLOAD)
+     ======================================================================== */
+  function resolveExercise(ex) {
+    const hasRequired = ex.eq.every((id) => !!config.equipment[id]);
+    if (hasRequired) {
+      return {
+        resolvedKey: ex.id,
+        name: ex.name,
+        eq: ex.eq,
+        note: ex.note,
+        unavailable: false,
+        originalName: ex.name
+      };
+    }
+
+    // Buscar variante sugerida con el equipo activo
+    for (let i = 0; i < (ex.alternatives || []).length; i++) {
+      const alt = ex.alternatives[i];
+      if (alt.eq.every((id) => !!config.equipment[id])) {
+        return {
+          resolvedKey: `${ex.id}_alt_${i}`,
+          name: alt.name,
+          eq: alt.eq,
+          note: alt.note,
+          unavailable: true,
+          missingEq: ex.eq.filter((id) => !config.equipment[id]),
+          originalName: ex.name
+        };
+      }
+    }
+
+    return {
+      resolvedKey: `${ex.id}_bw`,
+      name: `${ex.name} (Adaptado sin equipo)`,
+      eq: [],
+      note: "Realiza con pausa de 2 segundos y control excéntrico.",
+      unavailable: true,
+      missingEq: ex.eq.filter((id) => !config.equipment[id]),
+      originalName: ex.name
+    };
+  }
+
+  function renderEquipmentPanel() {
+    const card = document.getElementById("equipment-card");
+    const toggleBtn = document.getElementById("btn-toggle-equipment");
+    card.classList.toggle("collapsed", !config.equipmentPanelOpen);
+    toggleBtn.setAttribute("aria-expanded", String(config.equipmentPanelOpen));
+
+    const activeCount = EQUIPMENT_LIST.filter((e) => !!config.equipment[e.id]).length;
+    document.getElementById("equipment-count-badge").textContent = `${activeCount}/${EQUIPMENT_LIST.length}`;
+
+    const grid = document.getElementById("equipment-grid");
+    grid.innerHTML = EQUIPMENT_LIST.map((eq) => {
+      const checked = !!config.equipment[eq.id];
+      return `
+        <label class="eq-chip ${checked ? "active" : ""}">
+          <input type="checkbox" data-eq-id="${eq.id}" ${checked ? "checked" : ""} />
+          <span>${escapeHtml(eq.name)}</span>
+        </label>
+      `;
+    }).join("");
+
+    grid.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+      cb.addEventListener("change", () => {
+        const id = cb.dataset.eqId;
+        config.equipment[id] = cb.checked;
+        saveConfig();
+        renderEquipmentPanel();
+        renderWorkoutExercises();
+        renderTreadmillBanner();
+        showToast(
+          cb.checked
+            ? `${getEquipmentLabel(id)} activado`
+            : `Adaptado sin ${getEquipmentLabel(id)}`
+        );
+      });
+    });
+
+    const hideToggle = document.getElementById("toggle-hide-unavailable");
+    if (hideToggle) {
+      hideToggle.checked = !!config.hideUnavailable;
+    }
+  }
+
+  document.getElementById("btn-toggle-equipment").addEventListener("click", () => {
+    config.equipmentPanelOpen = !config.equipmentPanelOpen;
+    saveConfig();
+    renderEquipmentPanel();
+  });
+
+  const hideUnavailableCb = document.getElementById("toggle-hide-unavailable");
+  if (hideUnavailableCb) {
+    hideUnavailableCb.addEventListener("change", () => {
+      config.hideUnavailable = hideUnavailableCb.checked;
+      saveConfig();
+      renderWorkoutExercises();
+    });
+  }
+
+  function renderDayPills() {
+    const container = document.getElementById("day-pills");
+    container.innerHTML = ROUTINES.map((day) => `
+      <button type="button" class="day-pill ${config.selectedDayId === day.id ? "active" : ""}" data-day-id="${day.id}">
+        <span class="dp-kicker">${escapeHtml(day.kicker)}</span>
+        <span class="dp-name">${escapeHtml(day.short)}</span>
+      </button>
+    `).join("");
+
+    container.querySelectorAll(".day-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        config.selectedDayId = btn.dataset.dayId;
+        saveConfig();
+        renderDayPills();
+        renderWorkoutExercises();
+      });
+    });
+  }
+
+  function renderTreadmillBanner() {
+    const box = document.getElementById("treadmill-banner-container");
+    if (config.equipment.caminadora) {
+      box.innerHTML = `
+        <div class="info-banner">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><circle cx="12" cy="5" r="2"/><path d="m9 20 3-6 3 2v4"/><path d="m6 13 3-3 3 2 4-4"/><path d="M2 20h20"/></svg>
+          <div>
+            <strong>Caminadora · Sin cardio extenuante</strong>
+            Usa <b>5 min de calentamiento suave</b> antes de entrenar o <b>10 min máx de caminata digestiva</b> después de comer para proteger la ganancia de masa.
+          </div>
+        </div>
+      `;
+    } else {
+      box.innerHTML = `
+        <div class="info-banner muted">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <div>
+            <strong>Caminadora desactivada</strong>
+            Realiza 5 min de movilidad articular suave (hombros, cadera y rodillas) antes de empezar.
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  function formatRest(sec) {
+    if (sec >= 60) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return s === 0 ? `${m}:00 min` : `${m}:${String(s).padStart(2, "0")} min`;
+    }
+    return `${sec} seg`;
+  }
+
+  function renderWorkoutExercises() {
+    const day = ROUTINES.find((d) => d.id === config.selectedDayId) || ROUTINES[0];
+    document.getElementById("workout-day-title").textContent = day.title;
+    document.getElementById("workout-day-focus").textContent = day.focus;
+
+    const dayChecks = rutinasLog.completedByDay[day.id] || {};
+    const total = day.exercises.length;
+    const doneCount = day.exercises.filter((ex) => !!dayChecks[ex.id]).length;
+    const pct = total ? Math.round((doneCount / total) * 100) : 0;
+
+    document.getElementById("workout-progress-badge").textContent = `${doneCount}/${total} completados`;
+    document.getElementById("workout-progress-bar").style.width = `${pct}%`;
+
+    const lastSession = rutinasLog.history.find((h) => h.dayId === day.id);
+    const lastLabel = document.getElementById("last-session-label");
+    if (lastSession) {
+      lastLabel.textContent = `Última sesión: ${formatHumanDate(lastSession.date)} (${lastSession.completed}/${lastSession.total} ejercicios).`;
+    } else {
+      lastLabel.textContent = "Guarda la sesión para fijar tus pesos como referencia anterior.";
+    }
+
+    const list = document.getElementById("exercise-list");
+    const items = day.exercises
+      .map((ex) => ({ ex, resolved: resolveExercise(ex) }))
+      .filter(({ resolved }) => !(config.hideUnavailable && resolved.unavailable));
+
+    if (!items.length) {
+      list.innerHTML = `<div class="card empty-state">Todos los ejercicios de este día requieren equipo desmarcado. Desactiva "Ocultar no disponibles" para ver las variantes sugeridas.</div>`;
+      return;
+    }
+
+    list.innerHTML = items.map(({ ex, resolved }) => {
+      const isDone = !!dayChecks[ex.id];
+      const prevVal = rutinasLog.previousWeights[resolved.resolvedKey];
+      const draftVal = rutinasLog.draftWeights[resolved.resolvedKey] ?? "";
+      const eqBadges = resolved.eq.length
+        ? resolved.eq.map((id) => `<span class="badge">${escapeHtml(getEquipmentLabel(id))}</span>`).join("")
+        : `<span class="badge badge-sky">Peso corporal</span>`;
+
+      const unavailBanner = resolved.unavailable
+        ? `<div style="font-size:11.5px;color:#fbbf24;background:var(--amber-soft);border:1px solid var(--amber-border);border-radius:9px;padding:6px 9px;">
+             <strong>Equipo no disponible:</strong> ${escapeHtml(resolved.originalName)} → Variante sugerida con equipo activo.
+           </div>`
+        : "";
+
+      return `
+        <article class="exercise-card ${isDone ? "done" : ""} ${resolved.unavailable ? "unavailable" : ""}" data-ex-id="${ex.id}">
+          <div class="ex-top">
+            <div style="min-width:0;">
+              <h3 class="ex-name">${escapeHtml(resolved.name)}</h3>
+              <div class="ex-badges">
+                ${eqBadges}
+                ${resolved.unavailable ? `<span class="badge badge-amber">Equipo no disponible</span>` : ""}
+              </div>
+            </div>
+            <button type="button" class="check-circle ${isDone ? "checked" : ""}" data-action="toggle-done" data-ex-id="${ex.id}" aria-label="Marcar ejercicio completado">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+          </div>
+
+          ${unavailBanner}
+
+          <div class="ex-metrics">
+            <div>
+              <div class="ex-metric-label">Series</div>
+              <div class="ex-metric-val tabular">${ex.sets}</div>
+            </div>
+            <div>
+              <div class="ex-metric-label">Reps</div>
+              <div class="ex-metric-val tabular">${escapeHtml(ex.reps)}</div>
+            </div>
+            <div>
+              <div class="ex-metric-label">Descanso</div>
+              <div class="ex-metric-val tabular">${formatRest(ex.rest)}</div>
+            </div>
+          </div>
+
+          <p class="ex-note">${escapeHtml(resolved.note)}</p>
+
+          <div class="ex-controls">
+            <div class="weight-field">
+              <div class="weight-field-head">
+                <label class="field-label" style="margin:0;">Peso levantado</label>
+                <span class="prev-val tabular">${prevVal !== undefined && prevVal !== "" ? `Anterior: ${escapeHtml(prevVal)} kg` : "Anterior: —"}</span>
+              </div>
+              <div class="weight-input-wrap">
+                <input type="text" inputmode="decimal" placeholder="${prevVal !== undefined && prevVal !== "" ? escapeHtml(prevVal) : "0"}" value="${escapeHtml(draftVal)}" data-weight-key="${escapeHtml(resolved.resolvedKey)}" />
+                <span class="weight-unit">kg</span>
+              </div>
+            </div>
+
+            <div class="rest-quick-row">
+              <span class="rest-quick-label">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/></svg>
+                Descanso
+              </span>
+              <div class="rest-quick-btns">
+                ${[60, 90, 120].map((sec) => `
+                  <button type="button"
+                    class="rest-chip tabular ${ex.rest === sec ? "recommended" : ""}"
+                    data-action="start-timer"
+                    data-seconds="${sec}"
+                    data-label="${escapeHtml(resolved.name)}">
+                    ${sec}s
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join("");
+
+    list.querySelectorAll('[data-action="toggle-done"]').forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const exId = btn.dataset.exId;
+        if (!rutinasLog.completedByDay[day.id]) rutinasLog.completedByDay[day.id] = {};
+        rutinasLog.completedByDay[day.id][exId] = !rutinasLog.completedByDay[day.id][exId];
+        saveRutinas();
+        renderWorkoutExercises();
+      });
+    });
+
+    list.querySelectorAll("input[data-weight-key]").forEach((input) => {
+      input.addEventListener("input", () => {
+        const key = input.dataset.weightKey;
+        rutinasLog.draftWeights[key] = input.value.replace(",", ".").trim();
+        saveRutinas();
+      });
+    });
+
+    list.querySelectorAll('[data-action="start-timer"]').forEach((btn) => {
+      btn.addEventListener("click", () => {
+        startRestTimer(parseInt(btn.dataset.seconds, 10) || 90, btn.dataset.label || "Descanso");
+      });
+    });
+  }
+
+  document.getElementById("btn-reset-today-checks").addEventListener("click", () => {
+    const day = ROUTINES.find((d) => d.id === config.selectedDayId);
+    if (!day) return;
+    rutinasLog.completedByDay[day.id] = {};
+    saveRutinas();
+    renderWorkoutExercises();
+    showToast("Marcas del día limpiadas");
+  });
+
+  document.getElementById("btn-finish-session").addEventListener("click", () => {
+    const day = ROUTINES.find((d) => d.id === config.selectedDayId);
+    if (!day) return;
+    const dayChecks = rutinasLog.completedByDay[day.id] || {};
+    const recordedWeights = [];
+
+    day.exercises.forEach((ex) => {
+      const resolved = resolveExercise(ex);
+      const draft = rutinasLog.draftWeights[resolved.resolvedKey];
+      if (draft !== undefined && draft !== "") {
+        rutinasLog.previousWeights[resolved.resolvedKey] = draft;
+        recordedWeights.push({ name: resolved.name, kg: draft });
+        delete rutinasLog.draftWeights[resolved.resolvedKey];
+      }
+    });
+
+    const completedCount = day.exercises.filter((ex) => !!dayChecks[ex.id]).length;
+    if (completedCount === 0 && recordedWeights.length === 0) {
+      showToast("Marca ejercicios o ingresa un peso antes de guardar", "error");
+      return;
+    }
+
+    rutinasLog.history.unshift({
+      id: `ws_${Date.now()}`,
+      date: todayKey(),
+      dayId: day.id,
+      dayName: day.short,
+      completed: completedCount,
+      total: day.exercises.length,
+      weightsLogged: recordedWeights
+    });
+
+    if (rutinasLog.history.length > 150) rutinasLog.history.length = 150;
+    rutinasLog.completedByDay[day.id] = {};
+    saveRutinas();
+    renderWorkoutExercises();
+    showToast(`Sesión ${day.short} guardada (${recordedWeights.length} pesos actualizados)`);
+  });
+
+  function renderWorkoutModule() {
+    renderEquipmentPanel();
+    renderDayPills();
+    renderTreadmillBanner();
+    renderWorkoutExercises();
+  }
+
+  /* ========================================================================
+     6. TEMPORIZADOR DE DESCANSO CON VIBRACIÓN + CHIME
+     ======================================================================== */
+  let timerInterval = null;
+  let timerTotal = 90;
+  let timerRemaining = 0;
+  let timerRunning = false;
+
+  function playAlert() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) {
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        [880, 1174.66].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + i * 0.14);
+          gain.gain.setValueAtTime(0.0001, now + i * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.16, now + i * 0.14 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.14 + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.14);
+          osc.stop(now + i * 0.14 + 0.38);
+        });
+      }
+    } catch (_) { /* noop */ }
+    if (typeof navigator.vibrate === "function") {
+      navigator.vibrate([150, 70, 150]);
+    }
+  }
+
+  function updateTimerUI() {
+    const bar = document.getElementById("rest-timer-bar");
+    const display = document.getElementById("timer-display");
+    const prog = document.getElementById("timer-progress-bar");
+    const icon = document.getElementById("timer-toggle-icon");
+
+    const mins = Math.floor(timerRemaining / 60);
+    const secs = timerRemaining % 60;
+    display.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    const pct = timerTotal > 0 ? Math.max(0, Math.min(100, (timerRemaining / timerTotal) * 100)) : 0;
+    prog.style.width = `${pct}%`;
+
+    icon.innerHTML = timerRunning
+      ? `<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>`
+      : `<polygon points="5 3 19 12 5 21 5 3"/>`;
+
+    bar.classList.toggle("visible", timerRemaining > 0 || timerInterval !== null);
+  }
+
+  function startRestTimer(seconds, label) {
+    clearInterval(timerInterval);
+    timerTotal = Math.max(10, seconds);
+    timerRemaining = timerTotal;
+    timerRunning = true;
+    document.getElementById("timer-ex-label").textContent = `${label} · ${timerTotal}s`;
+    updateTimerUI();
+
+    timerInterval = setInterval(() => {
+      if (!timerRunning) return;
+      timerRemaining--;
+      if (timerRemaining <= 0) {
+        timerRemaining = 0;
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timerRunning = false;
+        updateTimerUI();
+        playAlert();
+        showToast("Descanso terminado · Siguiente serie");
+        setTimeout(() => {
+          if (timerRemaining === 0 && timerInterval === null) {
+            document.getElementById("rest-timer-bar").classList.remove("visible");
+          }
+        }, 2400);
+        return;
+      }
+      updateTimerUI();
+    }, 1000);
+  }
+
+  document.getElementById("btn-timer-plus").addEventListener("click", () => {
+    timerRemaining += 15;
+    timerTotal = Math.max(timerTotal, timerRemaining);
+    updateTimerUI();
+  });
+
+  document.getElementById("btn-timer-toggle").addEventListener("click", () => {
+    if (!timerInterval && timerRemaining <= 0) return;
+    timerRunning = !timerRunning;
+    updateTimerUI();
+  });
+
+  document.getElementById("btn-timer-stop").addEventListener("click", () => {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    timerRunning = false;
+    timerRemaining = 0;
+    document.getElementById("rest-timer-bar").classList.remove("visible");
+  });
+
+  /* ========================================================================
+     7. MÓDULO 2: NUTRICIÓN FRACCIONADA (5 TOMAS + ROTAR MENÚ + OLLAMA)
+     ======================================================================== */
+  function ensureMealDay(dateKey) {
+    if (!comidasHoy[dateKey]) {
+      comidasHoy[dateKey] = { options: {}, done: {} };
+    }
+    return comidasHoy[dateKey];
+  }
+
+  function countSalmonThisWeek(refDateKey) {
+    const ref = parseDateKey(refDateKey);
+    const dow = (ref.getDay() + 6) % 7;
+    const monday = new Date(ref);
+    monday.setDate(ref.getDate() - dow);
+
+    let count = 0;
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(monday);
+      d.setDate(monday.getDate() + i);
+      const log = comidasHoy[toDateKey(d)];
+      if (!log) continue;
+      MEAL_SLOTS.forEach((slot) => {
+        if (log.done && log.done[slot.id]) {
+          const idx = (log.options && log.options[slot.id]) || 0;
+          const opt = slot.options[idx % slot.options.length];
+          if (opt && opt.isSalmon) count++;
+        }
+      });
+    }
+    return count;
+  }
+
+  function renderAllowedFoods() {
+    const wrap = document.getElementById("allowed-foods-strip");
+    if (!wrap) return;
+    wrap.innerHTML = ALLOWED_FOODS.map((f) =>
+      `<span class="badge ${f.highlight ? "badge-amber" : ""}">${escapeHtml(f.name)}</span>`
+    ).join("");
+  }
+
+  function renderMealsModule() {
+    document.getElementById("meal-date-label").textContent = formatHumanDate(currentMealDate);
+    const dayLog = ensureMealDay(currentMealDate);
+
+    let doneMeals = 0;
+    let eatenKcal = 0;
+    let eatenProt = 0;
+    let plannedKcal = 0;
+    let plannedProt = 0;
+
+    const mealHtml = MEAL_SLOTS.map((slot) => {
+      const optIdx = (dayLog.options[slot.id] ?? 0) % slot.options.length;
+      const opt = slot.options[optIdx];
+      const isDone = !!dayLog.done[slot.id];
+
+      plannedKcal += opt.kcal;
+      plannedProt += opt.prot;
+      if (isDone) {
+        doneMeals++;
+        eatenKcal += opt.kcal;
+        eatenProt += opt.prot;
+      }
+
+      return `
+        <article class="meal-card ${isDone ? "completed" : ""}">
+          <div class="meal-head">
+            <div class="meal-meta">
+              <span class="meal-time tabular">${escapeHtml(slot.time)}</span>
+              <h3 class="meal-title">${escapeHtml(slot.title)}</h3>
+            </div>
+            <button type="button" class="check-circle ${isDone ? "checked" : ""}" data-action="toggle-meal" data-slot-id="${slot.id}" aria-label="Marcar toma completada">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+          </div>
+
+          ${opt.isSalmon ? `<div style="margin-bottom:6px;"><span class="badge badge-amber">${escapeHtml(SALMON_LABEL)}</span></div>` : ""}
+
+          <div class="meal-option-name">${escapeHtml(opt.name)}</div>
+          <div class="meal-ingredients">
+            ${opt.ingredients.map((ing) => `<span class="ing-tag">${escapeHtml(ing)}</span>`).join("")}
+          </div>
+
+          <div class="meal-foot">
+            <div class="meal-macros tabular">
+              <span><strong>${opt.kcal}</strong> kcal</span>
+              <span><strong>${opt.prot} g</strong> proteína</span>
+              <span style="color:var(--text-muted);">Opción ${optIdx + 1}/${slot.options.length}</span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-action="rotate-meal" data-slot-id="${slot.id}">
+              <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+              Rotar menú
+            </button>
+          </div>
+        </article>
+      `;
+    }).join("");
+
+    document.getElementById("meal-list").innerHTML = mealHtml;
+
+    // Ajustar meta calórica visualmente si hay datos de Apple Watch hoy
+    const isToday = currentMealDate === todayKey();
+    const watchAdj = isToday && window.BuffBridge
+      ? window.BuffBridge.getAdjustedKcalTarget(config.targets.kcal)
+      : { base: config.targets.kcal, burned: 0, adjusted: config.targets.kcal, hasData: false };
+
+    const targetKcal = Math.max(1, watchAdj.adjusted);
+    const targetProt = Math.max(1, config.targets.protein);
+    const kcalPct = Math.min(100, Math.round((eatenKcal / targetKcal) * 100));
+    const protPct = Math.min(100, Math.round((eatenProt / targetProt) * 100));
+
+    document.getElementById("meals-done-badge").textContent = `${doneMeals}/5 tomas`;
+    document.getElementById("kcal-summary-text").innerHTML =
+      `${eatenKcal} <span>/ ${targetKcal} kcal${watchAdj.burned > 0 ? ` (+${watchAdj.burned} Watch)` : ""}</span>`;
+    document.getElementById("prot-summary-text").innerHTML = `${eatenProt}g <span>/ ${targetProt}g</span>`;
+    document.getElementById("kcal-progress-bar").style.width = `${kcalPct}%`;
+    document.getElementById("prot-progress-bar").style.width = `${protPct}%`;
+    document.getElementById("planned-macros-text").textContent = `${plannedKcal} kcal · ${plannedProt}g P`;
+
+    const salmonCount = countSalmonThisWeek(currentMealDate);
+    const sBadge = document.getElementById("salmon-week-badge");
+    sBadge.textContent = `Salmón esta semana: ${salmonCount}/3`;
+    sBadge.className = "badge tabular " + (salmonCount > 3 ? "badge-danger" : "badge-amber");
+
+    document.querySelectorAll('[data-action="toggle-meal"]').forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const slotId = btn.dataset.slotId;
+        dayLog.done[slotId] = !dayLog.done[slotId];
+        saveComidas();
+        renderMealsModule();
+      });
+    });
+
+    document.querySelectorAll('[data-action="rotate-meal"]').forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const slotId = btn.dataset.slotId;
+        const slot = MEAL_SLOTS.find((s) => s.id === slotId);
+        const cur = dayLog.options[slotId] ?? 0;
+        dayLog.options[slotId] = (cur + 1) % slot.options.length;
+        saveComidas();
+        renderMealsModule();
+      });
+    });
+  }
+
+  document.getElementById("btn-meal-prev-day").addEventListener("click", () => {
+    const d = parseDateKey(currentMealDate);
+    d.setDate(d.getDate() - 1);
+    currentMealDate = toDateKey(d);
+    renderMealsModule();
+  });
+
+  document.getElementById("btn-meal-next-day").addEventListener("click", () => {
+    const d = parseDateKey(currentMealDate);
+    d.setDate(d.getDate() + 1);
+    currentMealDate = toDateKey(d);
+    renderMealsModule();
+  });
+
+  /* Integración opcional con Ollama local */
+  async function initOllamaFeature() {
+    if (!window.BuffBridge) return;
+    const info = await window.BuffBridge.detectOllama();
+    const bar = document.getElementById("ollama-bar");
+    const modelLabel = document.getElementById("ollama-model-label");
+    if (info.available && bar) {
+      bar.classList.add("active");
+      if (modelLabel) modelLabel.textContent = info.model;
+    }
+  }
+
+  const ollamaBtn = document.getElementById("btn-ollama-suggest");
+  if (ollamaBtn) {
+    ollamaBtn.addEventListener("click", async () => {
+      const output = document.getElementById("ollama-output");
+      if (!output || !window.BuffBridge) return;
+      ollamaBtn.disabled = true;
+      const origText = ollamaBtn.textContent;
+      ollamaBtn.textContent = "Pensando...";
+      output.classList.add("show");
+      output.textContent = "Consultando modelo local en Ollama...";
+
+      try {
+        const lunchSlot = MEAL_SLOTS.find((s) => s.id === "almuerzo") || MEAL_SLOTS[0];
+        const dayLog = ensureMealDay(currentMealDate);
+        const curOpt = lunchSlot.options[(dayLog.options[lunchSlot.id] ?? 0) % lunchSlot.options.length];
+        const suggestion = await window.BuffBridge.suggestGrilledVariation(lunchSlot.title, curOpt.name);
+        output.textContent = suggestion || "Sin respuesta del modelo local.";
+      } catch (err) {
+        output.textContent = `No se pudo generar sugerencia: ${err.message}`;
+      } finally {
+        ollamaBtn.disabled = false;
+        ollamaBtn.textContent = origText;
+      }
+    });
+  }
+
+  /* ========================================================================
+     8. MÓDULO 3: PROGRESO, APPLE WATCH, BARRA +15 KG Y GRÁFICA CANVAS
+     ======================================================================== */
+  function getSortedWeights() {
+    return [...pesoHistorial].sort(
+      (a, b) => String(a.date).localeCompare(String(b.date)) || (a.ts || 0) - (b.ts || 0)
+    );
+  }
+
+  function computeMovingAverage(sorted) {
+    return sorted.map((entry, idx) => {
+      const curTime = parseDateKey(entry.date).getTime();
+      const windowItems = [];
+      for (let j = idx; j >= 0; j--) {
+        const t = parseDateKey(sorted[j].date).getTime();
+        if ((curTime - t) / 86400000 <= 6.01) {
+          windowItems.push(sorted[j].weight);
+        } else {
+          break;
+        }
+      }
+      const avg = windowItems.reduce((s, v) => s + v, 0) / windowItems.length;
+      return Number(avg.toFixed(2));
+    });
+  }
+
+  function renderProgressModule() {
+    const sorted = getSortedWeights();
+    const movingAvgs = computeMovingAverage(sorted);
+    const startW = sorted.length ? sorted[0].weight : null;
+    const curW = sorted.length ? sorted[sorted.length - 1].weight : null;
+    const curAvg = movingAvgs.length ? movingAvgs[movingAvgs.length - 1] : null;
+    const goalGain = Number(config.targets.gainKg) || 15;
+    const targetW = startW !== null ? startW + goalGain : null;
+    const gained = startW !== null && curW !== null ? curW - startW : 0;
+    const remaining = targetW !== null && curW !== null ? Math.max(0, targetW - curW) : goalGain;
+    const goalPct = startW !== null ? Math.max(0, Math.min(100, Math.round((gained / goalGain) * 100))) : 0;
+
+    document.getElementById("kpi-grid").innerHTML = `
+      <div class="kpi-card">
+        <div class="kpi-label">Peso actual</div>
+        <div class="kpi-value tabular">${curW !== null ? `${curW.toFixed(1)} kg` : "—"}</div>
+        <div class="kpi-sub tabular">${startW !== null ? `Inicial: ${startW.toFixed(1)} kg` : "Registra tu primer peso"}</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Ganancia acumulada</div>
+        <div class="kpi-value accent tabular">${startW !== null ? `${gained >= 0 ? "+" : ""}${gained.toFixed(1)} kg` : "—"}</div>
+        <div class="kpi-sub tabular">Meta: +${goalGain} kg (${targetW !== null ? targetW.toFixed(1) + " kg" : "—"})</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Promedio móvil</div>
+        <div class="kpi-value tabular" style="color:#7dd3fc;">${curAvg !== null ? `${curAvg.toFixed(1)} kg` : "—"}</div>
+        <div class="kpi-sub tabular">${startW !== null ? `Faltan ${remaining.toFixed(1)} kg` : "Últimos 7 días"}</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Sesiones guardadas</div>
+        <div class="kpi-value tabular">${rutinasLog.history.length}</div>
+        <div class="kpi-sub">Entrenos en casa</div>
+      </div>
+    `;
+
+    // Barra visual de progreso hacia +15 kg
+    document.getElementById("goal-progress-text").textContent = startW !== null
+      ? `${gained >= 0 ? "+" : ""}${gained.toFixed(1)} / +${goalGain} kg (${goalPct}%)`
+      : `0.0 / +${goalGain} kg (0%)`;
+    document.getElementById("goal-progress-bar").style.width = `${goalPct}%`;
+    document.getElementById("goal-progress-sub").textContent = startW !== null
+      ? `Inicio ${startW.toFixed(1)} kg → Meta ${targetW.toFixed(1)} kg`
+      : "Registra tu peso inicial para activar la barra de progreso.";
+
+    // Tarjeta Apple Watch SE 3
+    if (window.BuffBridge) {
+      window.BuffBridge.renderWatchCard(document.getElementById("watch-card"), config.targets.kcal);
+    }
+
+    const dateInput = document.getElementById("input-weight-date");
+    if (dateInput && !dateInput.value) dateInput.value = todayKey();
+
+    // Historial de pesos
+    document.getElementById("weight-count-subtitle").textContent =
+      `${sorted.length} ${sorted.length === 1 ? "registro guardado" : "registros guardados"} localmente`;
+    const wList = document.getElementById("weight-history-list");
+    if (!sorted.length) {
+      wList.innerHTML = `<div class="empty-state">Aún no hay registros de peso. Ingresa tu peso arriba o sincroniza con Apple Watch SE 3.</div>`;
+    } else {
+      wList.innerHTML = [...sorted].reverse().map((entry) => `
+        <div class="history-item">
+          <div class="history-item-main" style="min-width:0;">
+            <div>
+              <strong class="tabular">${Number(entry.weight).toFixed(1)} kg</strong>
+              <span class="h-date">${escapeHtml(formatHumanDate(entry.date))}</span>
+              ${entry.source === "apple_watch" ? `<span class="badge badge-rose" style="margin-left:6px;padding:1px 6px;font-size:10px;">Watch SE 3</span>` : ""}
+            </div>
+            ${entry.note ? `<div class="history-item-note">${escapeHtml(entry.note)}</div>` : ""}
+          </div>
+          <button type="button" class="delete-btn" data-del-weight="${escapeHtml(entry.id)}" title="Eliminar registro">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+          </button>
+        </div>
+      `).join("");
+
+      wList.querySelectorAll("[data-del-weight]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.delWeight;
+          pesoHistorial = pesoHistorial.filter((e) => e.id !== id);
+          savePesos();
+          renderProgressModule();
+          drawWeightChart();
+          showToast("Registro eliminado");
+        });
+      });
+    }
+
+    // Historial de entrenos
+    const wsList = document.getElementById("workout-history-list");
+    if (!rutinasLog.history.length) {
+      wsList.innerHTML = `<div class="empty-state">Cuando guardes una sesión en Rutina, verás tu progreso aquí.</div>`;
+    } else {
+      wsList.innerHTML = rutinasLog.history.slice(0, 12).map((ws) => `
+        <div class="history-item">
+          <div class="history-item-main" style="min-width:0;">
+            <div>
+              <strong>${escapeHtml(ws.dayName)}</strong>
+              <span class="h-date">${escapeHtml(formatHumanDate(ws.date))}</span>
+            </div>
+            <div class="history-item-note tabular">
+              ${ws.completed}/${ws.total} ejercicios · ${(ws.weightsLogged || []).length} pesos guardados
+            </div>
+          </div>
+          <span class="badge badge-accent tabular">${ws.total ? Math.round((ws.completed / ws.total) * 100) : 0}%</span>
+        </div>
+      `).join("");
+    }
+  }
+
+  function getCSSVar(name, fallback) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+  }
+
+  function drawWeightChart() {
+    const canvas = document.getElementById("weightChart");
+    if (!canvas) return;
+    const rect = canvas.parentElement.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+
+    const accent = getCSSVar("--accent", "#4ade80");
+    const accentRgb = getCSSVar("--accent-rgb", "74, 222, 128");
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+    const ctx = canvas.getContext("2d");
+    ctx.scale(dpr, dpr);
+
+    const W = rect.width;
+    const H = rect.height;
+    const pad = { top: 24, right: 20, bottom: 32, left: 48 };
+    const plotW = W - pad.left - pad.right;
+    const plotH = H - pad.top - pad.bottom;
+
+    ctx.clearRect(0, 0, W, H);
+    chartPointsCache = [];
+
+    const sorted = getSortedWeights();
+    if (!sorted.length) {
+      ctx.fillStyle = "#667085";
+      ctx.font = "500 13px -apple-system, Segoe UI, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Registra tu primer peso para visualizar tu evolución (+15 kg)", W / 2, H / 2);
+      return;
+    }
+
+    const movingAvgs = computeMovingAverage(sorted);
+    const startW = sorted[0].weight;
+    const targetW = startW + (Number(config.targets.gainKg) || 15);
+    const vals = sorted.map((e) => e.weight).concat(movingAvgs);
+
+    let minY = Math.min(...vals);
+    let maxY = Math.max(...vals);
+    if (chartMode === "goal") {
+      maxY = Math.max(maxY, targetW);
+      minY = Math.min(minY, startW - 1);
+      const span = Math.max(4, maxY - minY);
+      minY -= span * 0.08;
+      maxY += span * 0.1;
+    } else {
+      const span = Math.max(2, maxY - minY);
+      minY -= span * 0.35;
+      maxY += span * 0.35;
+    }
+
+    const yToPx = (v) => pad.top + ((maxY - v) / (maxY - minY)) * plotH;
+    const xToPx = (i) => sorted.length === 1
+      ? pad.left + plotW / 2
+      : pad.left + (i / (sorted.length - 1)) * plotW;
+
+    // Líneas guía
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.055)";
+    ctx.lineWidth = 1;
+    ctx.font = "500 11px -apple-system, Segoe UI, sans-serif";
+    ctx.fillStyle = "#7a8496";
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+
+    for (let i = 0; i <= 4; i++) {
+      const val = minY + ((maxY - minY) / 4) * i;
+      const y = yToPx(val);
+      ctx.beginPath();
+      ctx.moveTo(pad.left, y);
+      ctx.lineTo(W - pad.right, y);
+      ctx.stroke();
+      ctx.fillText(val.toFixed(1), pad.left - 8, y);
+    }
+
+    // Línea de meta (+15 kg)
+    if (targetW >= minY && targetW <= maxY) {
+      const ty = yToPx(targetW);
+      ctx.save();
+      ctx.strokeStyle = "rgba(245, 158, 11, 0.78)";
+      ctx.lineWidth = 1.4;
+      ctx.setLineDash([6, 5]);
+      ctx.beginPath();
+      ctx.moveTo(pad.left, ty);
+      ctx.lineTo(W - pad.right, ty);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = "#fbbf24";
+      ctx.textAlign = "right";
+      ctx.textBaseline = "bottom";
+      ctx.font = "600 10.5px -apple-system, Segoe UI, sans-serif";
+      ctx.fillText(`Meta ${targetW.toFixed(1)} kg`, W - pad.right, ty - 4);
+    }
+
+    // Relleno degradado bajo la curva
+    if (sorted.length > 1) {
+      const grad = ctx.createLinearGradient(0, pad.top, 0, pad.top + plotH);
+      grad.addColorStop(0, `rgba(${accentRgb}, 0.28)`);
+      grad.addColorStop(1, `rgba(${accentRgb}, 0.0)`);
+
+      ctx.beginPath();
+      ctx.moveTo(xToPx(0), pad.top + plotH);
+      sorted.forEach((e, i) => ctx.lineTo(xToPx(i), yToPx(e.weight)));
+      ctx.lineTo(xToPx(sorted.length - 1), pad.top + plotH);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+    }
+
+    // Promedio móvil
+    if (sorted.length > 1) {
+      ctx.save();
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.88)";
+      ctx.lineWidth = 2;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      movingAvgs.forEach((avg, i) => {
+        const x = xToPx(i), y = yToPx(avg);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Curva real de peso
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 2.6;
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    sorted.forEach((e, i) => {
+      const x = xToPx(i), y = yToPx(e.weight);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+
+    // Puntos
+    sorted.forEach((e, i) => {
+      const x = xToPx(i), y = yToPx(e.weight);
+      ctx.beginPath();
+      ctx.arc(x, y, sorted.length === 1 ? 6 : 4.2, 0, Math.PI * 2);
+      ctx.fillStyle = accent;
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "#0b0e14";
+      ctx.stroke();
+
+      chartPointsCache.push({ x, y, date: e.date, weight: e.weight, avg: movingAvgs[i] });
+    });
+
+    // Etiquetas eje X
+    ctx.fillStyle = "#7a8496";
+    ctx.font = "500 10.5px -apple-system, Segoe UI, sans-serif";
+    ctx.textBaseline = "top";
+    const idxs = sorted.length === 1
+      ? [0]
+      : sorted.length === 2
+        ? [0, 1]
+        : [0, Math.floor((sorted.length - 1) / 2), sorted.length - 1];
+
+    idxs.forEach((idx) => {
+      const x = xToPx(idx);
+      ctx.textAlign = idx === 0 && sorted.length > 1 ? "left" : (idx === sorted.length - 1 && sorted.length > 1 ? "right" : "center");
+      const txt = parseDateKey(sorted[idx].date).toLocaleDateString("es-CO", { day: "numeric", month: "short" });
+      ctx.fillText(txt, x, pad.top + plotH + 9);
+    });
+  }
+
+  // Tooltip interactivo
+  const weightCanvas = document.getElementById("weightChart");
+  const chartTooltip = document.getElementById("chart-tooltip");
+  function handleChartPointer(clientX) {
+    if (!chartPointsCache.length) return;
+    const rect = weightCanvas.getBoundingClientRect();
+    const mx = clientX - rect.left;
+    let nearest = chartPointsCache[0];
+    let minDist = Math.abs(mx - nearest.x);
+    for (const p of chartPointsCache) {
+      const d = Math.abs(mx - p.x);
+      if (d < minDist) { minDist = d; nearest = p; }
+    }
+    chartTooltip.innerHTML = `
+      <div style="font-weight:700;color:var(--accent);">${Number(nearest.weight).toFixed(1)} kg</div>
+      <div style="color:#7dd3fc;">Prom. móvil: ${Number(nearest.avg).toFixed(1)} kg</div>
+      <div style="color:#9aa4b8;">${escapeHtml(formatHumanDate(nearest.date))}</div>
+    `;
+    const left = Math.max(8, Math.min(rect.width - 140, nearest.x - 62));
+    const top = Math.max(8, nearest.y - 68);
+    chartTooltip.style.left = `${left}px`;
+    chartTooltip.style.top = `${top}px`;
+    chartTooltip.style.opacity = "1";
+  }
+
+  weightCanvas.addEventListener("mousemove", (e) => handleChartPointer(e.clientX));
+  weightCanvas.addEventListener("touchstart", (e) => { if (e.touches[0]) handleChartPointer(e.touches[0].clientX); }, { passive: true });
+  weightCanvas.addEventListener("touchmove", (e) => { if (e.touches[0]) handleChartPointer(e.touches[0].clientX); }, { passive: true });
+  weightCanvas.addEventListener("mouseleave", () => { chartTooltip.style.opacity = "0"; });
+
+  document.querySelectorAll("#chart-scale-toggle button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      chartMode = btn.dataset.mode;
+      document.querySelectorAll("#chart-scale-toggle button").forEach((b) => b.classList.toggle("active", b === btn));
+      drawWeightChart();
+    });
+  });
+
+  window.addEventListener("resize", () => {
+    if (document.getElementById("tab-progress").classList.contains("active")) {
+      drawWeightChart();
+    }
+  });
+
+  // Pills de sensación rápida
+  document.querySelectorAll(".feeling-pill").forEach((pill) => {
+    pill.addEventListener("click", () => {
+      const tag = pill.dataset.tag;
+      if (selectedFeeling === tag) {
+        selectedFeeling = "";
+        pill.classList.remove("active");
+      } else {
+        selectedFeeling = tag;
+        document.querySelectorAll(".feeling-pill").forEach((p) => p.classList.toggle("active", p === pill));
+      }
+    });
+  });
+
+  // Formulario de registro de peso
+  document.getElementById("weight-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const rawW = document.getElementById("input-weight-kg").value.replace(",", ".");
+    const weight = parseFloat(rawW);
+    const date = document.getElementById("input-weight-date").value || todayKey();
+    const noteText = document.getElementById("input-weight-notes").value.trim();
+
+    if (!Number.isFinite(weight) || weight < 25 || weight > 250) {
+      showToast("Ingresa un peso válido entre 25 y 250 kg", "error");
+      return;
+    }
+
+    const fullNote = [selectedFeeling, noteText].filter(Boolean).join(" · ");
+    pesoHistorial.push({
+      id: `w_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      date,
+      weight: Number(weight.toFixed(1)),
+      note: fullNote,
+      source: "manual",
+      ts: Date.now()
+    });
+
+    savePesos();
+    document.getElementById("input-weight-kg").value = "";
+    document.getElementById("input-weight-notes").value = "";
+    selectedFeeling = "";
+    document.querySelectorAll(".feeling-pill").forEach((p) => p.classList.remove("active"));
+    renderProgressModule();
+    drawWeightChart();
+    showToast(`Peso registrado: ${weight.toFixed(1)} kg`);
+  });
+
+  /* ========================================================================
+     9. MODAL DE CONFIGURACIÓN + EXPORTAR / IMPORTAR RESPALDO JSON
+     ======================================================================== */
+  const modal = document.getElementById("settings-modal");
+  function openModal() {
+    document.getElementById("meta-kcal").value = config.targets.kcal;
+    document.getElementById("meta-prot").value = config.targets.protein;
+    document.getElementById("meta-gain").value = config.targets.gainKg;
+    renderAccentSwatches();
+    modal.classList.add("open");
+  }
+  function closeModal() { modal.classList.remove("open"); }
+
+  document.getElementById("btn-open-settings").addEventListener("click", openModal);
+  document.getElementById("btn-close-modal").addEventListener("click", closeModal);
+  modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+
+  document.getElementById("btn-save-targets").addEventListener("click", () => {
+    const k = parseInt(document.getElementById("meta-kcal").value, 10);
+    const p = parseInt(document.getElementById("meta-prot").value, 10);
+    const g = parseFloat(document.getElementById("meta-gain").value);
+    if (!Number.isFinite(k) || k < 1200 || !Number.isFinite(p) || p < 40 || !Number.isFinite(g) || g < 1) {
+      showToast("Verifica que los valores de meta sean válidos", "error");
+      return;
+    }
+    config.targets = { kcal: k, protein: p, gainKg: g };
+    saveConfig();
+    closeModal();
+    renderMealsModule();
+    renderProgressModule();
+    drawWeightChart();
+    showToast("Metas actualizadas");
+  });
+
+  function exportJSON() {
+    const payload = {
+      app: "BuffApp",
+      version: 2,
+      exportedAt: new Date().toISOString(),
+      rutinas_log: rutinasLog,
+      comidas_hoy: comidasHoy,
+      peso_historial: pesoHistorial,
+      watch_metrics: safeReadJSON(KEYS.WATCH, {}),
+      buffapp_config: config
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `buffapp-respaldo-${todayKey()}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast("Respaldo JSON exportado");
+  }
+
+  const fileInput = document.getElementById("json-file-input");
+  function triggerImport() {
+    fileInput.value = "";
+    fileInput.click();
+  }
+
+  fileInput.addEventListener("change", () => {
+    const file = fileInput.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        if (!parsed || typeof parsed !== "object") throw new Error("Formato inválido");
+
+        // Soporte BuffApp v2
+        if (parsed.rutinas_log || parsed.comidas_hoy || parsed.peso_historial || parsed.watch_metrics) {
+          if (parsed.rutinas_log) {
+            rutinasLog = { ...defaultRutinasLog(), ...parsed.rutinas_log };
+            saveRutinas();
+          }
+          if (parsed.comidas_hoy) {
+            comidasHoy = parsed.comidas_hoy;
+            saveComidas();
+          }
+          if (Array.isArray(parsed.peso_historial)) {
+            pesoHistorial = parsed.peso_historial;
+            savePesos();
+          }
+          if (parsed.watch_metrics && typeof parsed.watch_metrics === "object") {
+            safeWriteJSON(KEYS.WATCH, parsed.watch_metrics);
+          }
+          if (parsed.buffapp_config && typeof parsed.buffapp_config === "object") {
+            config = {
+              ...defaultConfig(),
+              ...parsed.buffapp_config,
+              equipment: { ...defaultConfig().equipment, ...(parsed.buffapp_config.equipment || {}) },
+              targets: { ...defaultConfig().targets, ...(parsed.buffapp_config.targets || {}) }
+            };
+            saveConfig();
+            applyAccent(config.accent);
+          }
+        } else if (parsed.data && typeof parsed.data === "object") {
+          // Migración desde respaldo anterior PulsoFit v1
+          const d = parsed.data;
+          if (Array.isArray(d.weightEntries)) {
+            pesoHistorial = d.weightEntries;
+            savePesos();
+          }
+          if (Array.isArray(d.workoutHistory)) {
+            rutinasLog.history = d.workoutHistory;
+          }
+          if (d.previousWeights) rutinasLog.previousWeights = d.previousWeights;
+          saveRutinas();
+          if (d.mealLogs) {
+            comidasHoy = d.mealLogs;
+            saveComidas();
+          }
+          if (d.targets) {
+            config.targets = { ...defaultConfig().targets, ...d.targets };
+            saveConfig();
+          }
+        } else {
+          throw new Error("Sin datos compatibles");
+        }
+
+        renderWorkoutModule();
+        renderMealsModule();
+        renderProgressModule();
+        drawWeightChart();
+        closeModal();
+        showToast("Respaldo JSON importado con éxito");
+      } catch (_) {
+        showToast("Archivo JSON no válido", "error");
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  document.getElementById("btn-export-quick").addEventListener("click", exportJSON);
+  document.getElementById("btn-export-modal").addEventListener("click", exportJSON);
+  document.getElementById("btn-export-progress").addEventListener("click", exportJSON);
+  document.getElementById("btn-import-modal").addEventListener("click", triggerImport);
+  document.getElementById("btn-import-progress").addEventListener("click", triggerImport);
+
+  document.getElementById("btn-wipe-data").addEventListener("click", () => {
+    if (!confirm("¿Seguro que deseas borrar todos los registros locales de BuffApp?")) return;
+    Object.values(KEYS).forEach((k) => localStorage.removeItem(k));
+    config = defaultConfig();
+    rutinasLog = defaultRutinasLog();
+    comidasHoy = {};
+    pesoHistorial = [];
+    applyAccent(config.accent);
+    renderWorkoutModule();
+    renderMealsModule();
+    renderProgressModule();
+    drawWeightChart();
+    closeModal();
+    showToast("Datos restablecidos");
+  });
+
+  /* ========================================================================
+     10. REGISTRO SERVICE WORKER (100% OFFLINE)
+     ======================================================================== */
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {
+        /* silenciar en entornos sin HTTPS/localhost */
+      });
+    });
+  }
+
+  /* ========================================================================
+     11. INICIALIZACIÓN
+     ======================================================================== */
+  applyAccent(config.accent);
+
+  // Procesar parámetros del Atajo iOS / Apple Watch SE 3 antes de renderizar
+  if (window.BuffBridge) {
+    const syncRes = window.BuffBridge.processUrlSync();
+    if (syncRes && syncRes.synced) {
+      reloadPesosFromStorage();
+      setTimeout(() => showToast(syncRes.message || "Sincronizado con Apple Watch SE 3"), 250);
+    }
+  }
+
+  document.getElementById("input-weight-date").value = todayKey();
+  renderAllowedFoods();
+  renderWorkoutModule();
+  renderMealsModule();
+  renderProgressModule();
+  initOllamaFeature();
+})();

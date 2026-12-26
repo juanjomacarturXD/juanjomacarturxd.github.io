@@ -1,0 +1,27 @@
+{
+  "name": "BuffApp · Entreno, Nutrición y Progreso",
+  "short_name": "BuffApp",
+  "description": "PWA 100% offline para hipertrofia en casa, nutrición fraccionada de 5 tomas y seguimiento de peso (+15 kg).",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b0e14",
+  "theme_color": "#0b0e14",
+  "lang": "es",
+  "categories": ["health", "fitness", "lifestyle"],
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
