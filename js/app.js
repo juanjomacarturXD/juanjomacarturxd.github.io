@@ -1668,6 +1668,28 @@
     });
   }
 
+  const btnVitParse = document.getElementById("btn-vit-parse");
+  if (btnVitParse) {
+    btnVitParse.addEventListener("click", () => {
+      if (!window.BuffBridge) return;
+      const raw = document.getElementById("vit-quick-text").value;
+      const parsed = window.BuffBridge.parseQuickWatchText(raw);
+      const keys = Object.keys(parsed);
+      if (!keys.length) {
+        showToast("No se detectaron valores válidos en el texto", "error");
+        return;
+      }
+      if (parsed.kcal !== undefined) document.getElementById("vit-kcal").value = parsed.kcal;
+      if (parsed.min !== undefined) document.getElementById("vit-min").value = parsed.min;
+      if (parsed.fc !== undefined) document.getElementById("vit-fc").value = parsed.fc;
+      if (parsed.hrv !== undefined) document.getElementById("vit-hrv").value = parsed.hrv;
+      if (parsed.spo2 !== undefined) document.getElementById("vit-spo2").value = parsed.spo2;
+      if (parsed.sueno !== undefined) document.getElementById("vit-sueno").value = parsed.sueno;
+      if (parsed.pasos !== undefined) document.getElementById("vit-pasos").value = parsed.pasos;
+      showToast(`Detectados ${keys.length} dato${keys.length > 1 ? "s" : ""}. Pulsa Guardar.`);
+    });
+  }
+
   const vitalsForm = document.getElementById("vitals-form");
   if (vitalsForm) {
     vitalsForm.addEventListener("submit", (e) => {
@@ -1840,11 +1862,12 @@
   applyAccent(config.accent);
 
   // Procesar parámetros del Atajo iOS / Apple Watch SE 3 antes de renderizar
+  let hadWatchUrlSync = false;
   if (window.BuffBridge) {
     const syncRes = window.BuffBridge.processUrlSync();
     if (syncRes && syncRes.synced) {
+      hadWatchUrlSync = true;
       reloadPesosFromStorage();
-      if (window.BuffSync) window.BuffSync.schedulePush();
       setTimeout(() => showToast(syncRes.message || "Sincronizado con Apple Watch SE 3"), 250);
     }
   }
@@ -1857,10 +1880,17 @@
   initOllamaFeature();
 
   if (window.BuffSync) {
-    window.BuffSync.init({
-      onDataPulled: reloadAllFromStorage,
-      onStatusChange: updateSyncUI,
-      onToast: showToast
-    });
+    window.BuffSync.init(
+      {
+        onDataPulled: reloadAllFromStorage,
+        onStatusChange: updateSyncUI,
+        onToast: showToast
+      },
+      { skipInitialAutoSync: hadWatchUrlSync }
+    );
+    // Si llegaron datos del Watch por URL, fusionar y subir DE INMEDIATO a GitHub Gist
+    if (hadWatchUrlSync) {
+      window.BuffSync.syncAfterWatchImport();
+    }
   }
 })();

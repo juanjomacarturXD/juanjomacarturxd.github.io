@@ -21,6 +21,7 @@
 
   let pushTimer = null;
   let isSyncing = false;
+  let lastAutoCheckAt = 0;
   let lastStatusText = "Sin vincular";
   let listeners = {
     onDataPulled: null,
@@ -207,8 +208,126 @@
     return JSON.parse(file.content);
   }
 
-  async function pushToRemote(token, gistId) {
-    const payload = buildPayload();
+  /* Fusión inteligente (merge) para nunca perder datos entre iPhone, Watch y PC */
+  function mergeWatchMetrics(localMap, remoteMap) {
+    const out = { ...(remoteMap || {}) };
+    const local = localMap || {};
+    Object.keys(local).forEach((dateKey) => {
+      const l = local[dateKey];
+      const r = out[dateKey];
+      if (!r) {
+        out[dateKey] = { ...l };
+        return;
+      }
+      const lTs = Date.parse(l.updatedAt || "") || 0;
+      const rTs = Date.parse(r.updatedAt || "") || 0;
+      const base = lTs >= rTs ? { ...r, ...l } : { ...l, ...r };
+      // Conservar campos no nulos de ambos lados
+      ["kcal", "min", "peso", "fc", "hrv", "spo2", "sueno", "pasos"].forEach((k) => {
+        const lVal = l[k];
+        const rVal = r[k];
+        const lHas = lVal !== null && lVal !== undefined && lVal !== "" && !(k === "kcal" && Number(lVal) === 0);
+        const rHas = rVal !== null && rVal !== undefined && rVal !== "" && !(k === "kcal" && Number(rVal) === 0);
+        if (lHas && !rHas) base[k] = lVal;
+        else if (!lHas && rHas) base[k] = rVal;
+        else if (lHas && rHas) base[k] = lTs >= rTs ? lVal : rVal;
+      });
+      base.updatedAt = lTs >= rTs ? (l.updatedAt || r.updatedAt) : (r.updatedAt || l.updatedAt);
+      out[dateKey] = base;
+    });
+    return out;
+  }
+
+  function mergeWeightHistory(localList, remoteList) {
+    const map = new Map();
+    const put = (entry) => {
+      if (!entry || !entry.date) return;
+      // Para registros automáticos de Apple Watch del mismo día, mantener el más reciente
+      const dedupeKey = entry.source === "apple_watch" ? `watch_${entry.date}` : (entry.id || `${entry.date}_${entry.weight}_${entry.ts || 0}`);
+      const prev = map.get(dedupeKey);
+      if (!prev || (Number(entry.ts) || 0) >= (Number(prev.ts) || 0)) {
+        map.set(dedupeKey, { ...entry });
+      }
+    };
+    (Array.isArray(remoteList) ? remoteList : []).forEach(put);
+    (Array.isArray(localList) ? localList : []).forEach(put);
+    return Array.from(map.values()).sort(
+      (a, b) => String(a.date).localeCompare(String(b.date)) || (Number(a.ts) || 0) - (Number(b.ts) || 0)
+    );
+  }
+
+  function mergeMeals(localMap, remoteMap) {
+    const out = { ...(remoteMap || {}) };
+    const local = localMap || {};
+    Object.keys(local).forEach((dateKey) => {
+      const l = local[dateKey];
+      const r = out[dateKey];
+      if (!r) {
+        out[dateKey] = { ...l };
+        return;
+      }
+      const lDone = Object.values(l.done || {}).filter(Boolean).length;
+      const rDone = Object.values(r.done || {}).filter(Boolean).length;
+      out[dateKey] = {
+        options: { ...(r.options || {}), ...(lDone >= rDone ? (l.options || {}) : {}) },
+        done: lDone >= rDone ? { ...(r.done || {}), ...(l.done || {}) } : { ...(l.done || {}), ...(r.done || {}) },
+        aguaMl: Math.max(Number(l.aguaMl) || 0, Number(r.aguaMl) || 0)
+      };
+    });
+    return out;
+  }
+
+  function mergeRutinas(localLog, remoteLog, localIsNewer) {
+    const l = localLog || {};
+    const r = remoteLog || {};
+    const histMap = new Map();
+    (Array.isArray(r.history) ? r.history : []).forEach((item) => {
+      if (item && item.id) histMap.set(item.id, item);
+    });
+    (Array.isArray(l.history) ? l.history : []).forEach((item) => {
+      if (item && item.id) histMap.set(item.id, item);
+    });
+    const history = Array.from(histMap.values())
+      .sort((a, b) => String(b.id || "").localeCompare(String(a.id || "")))
+      .slice(0, 150);
+
+    const prs = { ...(r.prs || {}) };
+    Object.keys(l.prs || {}).forEach((k) => {
+      const lp = l.prs[k];
+      const rp = prs[k];
+      if (!rp || Number(lp.kg) > Number(rp.kg)) prs[k] = lp;
+    });
+
+    return {
+      completedByDay: localIsNewer ? { ...(r.completedByDay || {}), ...(l.completedByDay || {}) } : { ...(l.completedByDay || {}), ...(r.completedByDay || {}) },
+      draftWeights: localIsNewer ? { ...(r.draftWeights || {}), ...(l.draftWeights || {}) } : { ...(l.draftWeights || {}), ...(r.draftWeights || {}) },
+      previousWeights: localIsNewer ? { ...(r.previousWeights || {}), ...(l.previousWeights || {}) } : { ...(l.previousWeights || {}), ...(r.previousWeights || {}) },
+      history,
+      prs
+    };
+  }
+
+  function mergePayloads(local, remote) {
+    if (!remote || typeof remote !== "object") return local;
+    const lTs = Number(local.updatedAt) || 0;
+    const rTs = Number(remote.updatedAt) || 0;
+    const localIsNewer = lTs >= rTs;
+    const mergedTs = Math.max(lTs, rTs, Date.now());
+    return {
+      app: "BuffApp",
+      version: 2,
+      updatedAt: mergedTs,
+      updatedAtISO: new Date(mergedTs).toISOString(),
+      rutinas_log: mergeRutinas(local.rutinas_log, remote.rutinas_log, localIsNewer),
+      comidas_hoy: mergeMeals(local.comidas_hoy, remote.comidas_hoy),
+      peso_historial: mergeWeightHistory(local.peso_historial, remote.peso_historial),
+      watch_metrics: mergeWatchMetrics(local.watch_metrics, remote.watch_metrics),
+      buffapp_config: localIsNewer ? (local.buffapp_config || remote.buffapp_config || {}) : (remote.buffapp_config || local.buffapp_config || {})
+    };
+  }
+
+  async function pushToRemote(token, gistId, customPayload = null) {
+    const payload = customPayload || buildPayload();
     const res = await fetch(`${API_BASE}/${encodeURIComponent(gistId)}`, {
       method: "PATCH",
       headers: getHeaders(token),
@@ -234,7 +353,7 @@
     return payload.updatedAt;
   }
 
-  /* Sincronización inteligente: compara updatedAt local vs nube */
+  /* Sincronización inteligente: fusiona local + nube para no perder ningún dato */
   async function syncNow({ forceDirection = null, silent = false } = {}) {
     const cfg = getConfig();
     if (!cfg.token || !cfg.gistId) {
@@ -248,6 +367,7 @@
     if (isSyncing) return { ok: false, reason: "busy" };
 
     isSyncing = true;
+    lastAutoCheckAt = Date.now();
     setStatus("Sincronizando...");
 
     try {
@@ -260,8 +380,8 @@
       }
 
       const remote = await fetchRemotePayload(cfg.token, cfg.gistId);
-      const localMeta = getMeta();
-      const localTs = Number(localMeta.localUpdatedAt) || 0;
+      const local = buildPayload();
+      const localTs = Number(getMeta().localUpdatedAt) || 0;
       const remoteTs = remote ? Number(remote.updatedAt) || 0 : 0;
 
       if (forceDirection === "pull") {
@@ -273,29 +393,34 @@
         return { ok: true, action: "pull" };
       }
 
-      if (!remote || localTs > remoteTs) {
-        await pushToRemote(cfg.token, cfg.gistId);
+      if (!remote) {
+        await pushToRemote(cfg.token, cfg.gistId, local);
         const t = new Date().toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit" });
         setStatus(`Sincronizado · ${t}`);
-        if (!silent) toast("Sincronizado con tu nube (subido)");
+        if (!silent) toast("Datos iniciales subidos a tu nube");
         return { ok: true, action: "push" };
       }
 
-      if (remoteTs > localTs) {
-        applyPayload(remote);
+      // Si ambos tienen exactamente el mismo timestamp, no hay nada que fusionar
+      if (localTs === remoteTs && localTs > 0) {
+        const meta = getMeta();
+        meta.lastSyncedAt = Date.now();
+        safeWriteJSON(SYNC_META_KEY, meta);
         const t = new Date().toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit" });
-        setStatus(`Actualizado · ${t}`);
-        if (!silent) toast("Progreso actualizado desde otro dispositivo");
-        return { ok: true, action: "pull" };
+        setStatus(`Al día · ${t}`);
+        if (!silent) toast("Tus datos ya están al día");
+        return { ok: true, action: "noop" };
       }
 
-      const meta = getMeta();
-      meta.lastSyncedAt = Date.now();
-      safeWriteJSON(SYNC_META_KEY, meta);
+      // Fusionar local + nube (conserva Watch de iPhone y entreno/comidas de PC)
+      const merged = mergePayloads(local, remote);
+      applyPayload(merged);
+      await pushToRemote(cfg.token, cfg.gistId, merged);
+
       const t = new Date().toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit" });
-      setStatus(`Al día · ${t}`);
-      if (!silent) toast("Tus datos ya están al día");
-      return { ok: true, action: "noop" };
+      setStatus(`Sincronizado · ${t}`);
+      if (!silent) toast("Sincronizado con tu nube GitHub");
+      return { ok: true, action: "merge" };
     } catch (err) {
       setStatus(err.message || "Error de sincronización", true);
       if (!silent) toast(err.message || "Error al sincronizar", "error");
@@ -305,14 +430,21 @@
     }
   }
 
+  function syncAfterWatchImport() {
+    clearTimeout(pushTimer);
+    markLocalModified();
+    if (!isLinked()) return Promise.resolve({ ok: false, reason: "unlinked" });
+    return syncNow({ forceDirection: null, silent: false });
+  }
+
   function schedulePush() {
     markLocalModified();
     const cfg = getConfig();
     if (!cfg.autoSync || !cfg.token || !cfg.gistId) return;
     clearTimeout(pushTimer);
     pushTimer = setTimeout(() => {
-      syncNow({ forceDirection: "push", silent: true });
-    }, 2200);
+      syncNow({ forceDirection: null, silent: true });
+    }, 1500);
   }
 
   function disconnect() {
@@ -321,7 +453,14 @@
     setStatus("Desvinculado");
   }
 
-  function init(callbacks = {}) {
+  function maybeAutoSyncOnReturn() {
+    const c = getConfig();
+    if (!c.autoSync || !c.token || !c.gistId || !navigator.onLine) return;
+    if (Date.now() - lastAutoCheckAt < 15000) return;
+    syncNow({ silent: true });
+  }
+
+  function init(callbacks = {}, options = {}) {
     listeners = { ...listeners, ...callbacks };
     const cfg = getConfig();
     if (cfg.token && cfg.gistId) {
@@ -332,18 +471,17 @@
       } else {
         setStatus("Vinculado · pendiente de sync");
       }
-      if (cfg.autoSync && navigator.onLine) {
+      if (!options.skipInitialAutoSync && cfg.autoSync && navigator.onLine) {
         syncNow({ silent: true });
       }
     } else {
       setStatus("Sin vincular");
     }
 
-    window.addEventListener("online", () => {
-      const c = getConfig();
-      if (c.autoSync && c.token && c.gistId) {
-        syncNow({ silent: true });
-      }
+    window.addEventListener("online", maybeAutoSyncOnReturn);
+    window.addEventListener("focus", maybeAutoSyncOnReturn);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") maybeAutoSyncOnReturn();
     });
   }
 
@@ -354,6 +492,7 @@
     isLinked,
     createPrivateGist,
     syncNow,
+    syncAfterWatchImport,
     schedulePush,
     markLocalModified,
     disconnect,

@@ -686,9 +686,59 @@
     return (json.response || "").trim();
   }
 
+  /* 6. Parseo rápido de texto o URL pegada manualmente desde el iPhone/Watch */
+  function parseQuickWatchText(rawText) {
+    const text = String(rawText || "").trim();
+    if (!text) return {};
+    const out = {};
+
+    // Caso 1: URL completa o query string (?kcal=450&fc=62...)
+    if (text.includes("=")) {
+      const qIdx = text.indexOf("?");
+      const qs = qIdx >= 0 ? text.slice(qIdx + 1) : text;
+      const params = new URLSearchParams(qs);
+      ["kcal", "min", "peso", "fc", "rhr", "hrv", "spo2", "sueno", "pasos"].forEach((k) => {
+        const v = params.get(k);
+        if (v !== null && v.trim() !== "") {
+          if (k === "rhr") out.fc = v.trim();
+          else out[k] = v.trim();
+        }
+      });
+      if (Object.keys(out).length > 0) return out;
+    }
+
+    // Caso 2: Texto libre (ej: "450 kcal, 45 min, fc 62, hrv 58, spo2 98, sueño 7.5, 8200 pasos")
+    const norm = text
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+
+    const patterns = [
+      { key: "kcal", re: /(\d+(?:[.,]\d+)?)\s*(?:kcal|cal)\b/ },
+      { key: "min", re: /(\d+(?:[.,]\d+)?)\s*(?:min|minutos?)\b/ },
+      { key: "peso", re: /(?:peso\s*[:=]?\s*)(\d+(?:[.,]\d+)?)|(\d+(?:[.,]\d+)?)\s*kg\b/ },
+      { key: "fc", re: /(?:fc|rhr|pulso|bpm|lpm)\s*[:=]?\s*(\d+(?:[.,]\d+)?)|(\d+(?:[.,]\d+)?)\s*(?:bpm|lpm)\b/ },
+      { key: "hrv", re: /(?:hrv|vfc)\s*[:=]?\s*(\d+(?:[.,]\d+)?)|(\d+(?:[.,]\d+)?)\s*ms\b/ },
+      { key: "spo2", re: /(?:spo2|oxigeno|o2)\s*[:=]?\s*(\d+(?:[.,]\d+)?)|(\d+(?:[.,]\d+)?)\s*%/ },
+      { key: "sueno", re: /(?:sueno|sleep)\s*[:=]?\s*(\d+(?:[.,]\d+)?)|(\d+(?:[.,]\d+)?)\s*(?:h|hrs|horas?)\b/ },
+      { key: "pasos", re: /(\d+(?:[.,]\d+)?)\s*pasos?\b|pasos?\s*[:=]?\s*(\d+(?:[.,]\d+)?)/ }
+    ];
+
+    patterns.forEach(({ key, re }) => {
+      const m = norm.match(re);
+      if (m) {
+        const val = m[1] || m[2];
+        if (val) out[key] = val.replace(",", ".");
+      }
+    });
+
+    return out;
+  }
+
   global.BuffBridge = {
     processUrlSync,
     saveManualVitals,
+    parseQuickWatchText,
     getTodayWatchMetrics,
     getAdjustedKcalTarget,
     getRecentWatchHistory,
