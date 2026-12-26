@@ -1614,3 +1614,48 @@ canvas#weightChart {
   background: var(--accent-soft);
   color: var(--accent);
 }
+
+/* Cloud Sync (GitHub Gist) */
+.sync-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.sync-dot.online {
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+.sync-dot.error {
+  background: var(--danger);
+}
+
+.sync-box {
+  padding: 12px;
+  border-radius: 13px;
+  background: rgba(11, 14, 20, 0.72);
+  border: 1px solid var(--border);
+}
+
+.sync-box input[type="password"] {
+  width: 100%;
+  background: var(--bg-input);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  border-radius: 11px;
+  padding: 9px 12px;
+  font-family: inherit;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.sync-box input[type="password"]:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+

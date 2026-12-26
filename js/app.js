@@ -147,10 +147,22 @@
   let selectedFeeling = "";
   let chartPointsCache = [];
 
-  function saveConfig() { safeWriteJSON(KEYS.CONFIG, config); }
-  function saveRutinas() { safeWriteJSON(KEYS.RUTINAS, rutinasLog); }
-  function saveComidas() { safeWriteJSON(KEYS.COMIDAS, comidasHoy); }
-  function savePesos() { safeWriteJSON(KEYS.PESO, pesoHistorial); }
+  function saveConfig() {
+    safeWriteJSON(KEYS.CONFIG, config);
+    if (window.BuffSync) window.BuffSync.schedulePush();
+  }
+  function saveRutinas() {
+    safeWriteJSON(KEYS.RUTINAS, rutinasLog);
+    if (window.BuffSync) window.BuffSync.schedulePush();
+  }
+  function saveComidas() {
+    safeWriteJSON(KEYS.COMIDAS, comidasHoy);
+    if (window.BuffSync) window.BuffSync.schedulePush();
+  }
+  function savePesos() {
+    safeWriteJSON(KEYS.PESO, pesoHistorial);
+    if (window.BuffSync) window.BuffSync.schedulePush();
+  }
 
   function reloadPesosFromStorage() {
     const fresh = safeReadJSON(KEYS.PESO, []);
@@ -1276,6 +1288,16 @@
     document.getElementById("meta-kcal").value = config.targets.kcal;
     document.getElementById("meta-prot").value = config.targets.protein;
     document.getElementById("meta-gain").value = config.targets.gainKg;
+    if (window.BuffSync) {
+      const sc = window.BuffSync.getConfig();
+      const tokenEl = document.getElementById("sync-token");
+      const gistEl = document.getElementById("sync-gist-id");
+      const autoEl = document.getElementById("sync-auto-toggle");
+      if (tokenEl) tokenEl.value = sc.token || "";
+      if (gistEl) gistEl.value = sc.gistId || "";
+      if (autoEl) autoEl.checked = sc.autoSync !== false;
+      updateSyncUI(window.BuffSync.getStatus(), false);
+    }
     renderAccentSwatches();
     modal.classList.add("open");
   }
@@ -1427,7 +1449,129 @@
   });
 
   /* ========================================================================
-     10. REGISTRO SERVICE WORKER (100% OFFLINE)
+     10. SINCRONIZACIÓN NUBE (GITHUB GIST PRIVADO)
+     ======================================================================== */
+  function reloadAllFromStorage() {
+    config = { ...defaultConfig(), ...safeReadJSON(KEYS.CONFIG, {}) };
+    config.equipment = { ...defaultConfig().equipment, ...(config.equipment || {}) };
+    config.targets = { ...defaultConfig().targets, ...(config.targets || {}) };
+
+    rutinasLog = { ...defaultRutinasLog(), ...safeReadJSON(KEYS.RUTINAS, {}) };
+    rutinasLog.completedByDay = rutinasLog.completedByDay || {};
+    rutinasLog.draftWeights = rutinasLog.draftWeights || {};
+    rutinasLog.previousWeights = rutinasLog.previousWeights || {};
+    rutinasLog.history = Array.isArray(rutinasLog.history) ? rutinasLog.history : [];
+
+    comidasHoy = safeReadJSON(KEYS.COMIDAS, {});
+    const freshWeights = safeReadJSON(KEYS.PESO, []);
+    pesoHistorial = Array.isArray(freshWeights) ? freshWeights : [];
+
+    applyAccent(config.accent);
+    renderWorkoutModule();
+    renderMealsModule();
+    renderProgressModule();
+    if (document.getElementById("tab-progress").classList.contains("active")) {
+      drawWeightChart();
+    }
+  }
+
+  function updateSyncUI(text, isError = false) {
+    const linked = window.BuffSync ? window.BuffSync.isLinked() : false;
+    const statusEl = document.getElementById("sync-status-text");
+    const badgeEl = document.getElementById("sync-badge");
+    const dotEl = document.getElementById("top-sync-dot");
+
+    if (statusEl) statusEl.textContent = text || (linked ? "Vinculado" : "Sin vincular");
+    if (badgeEl) {
+      badgeEl.textContent = isError ? "Error" : linked ? "Vinculado" : "Offline";
+      badgeEl.className = "badge " + (isError ? "badge-danger" : linked ? "badge-accent" : "");
+    }
+    if (dotEl) {
+      dotEl.className = "sync-dot " + (isError ? "error" : linked ? "online" : "");
+    }
+  }
+
+  const btnSyncQuick = document.getElementById("btn-sync-quick");
+  if (btnSyncQuick) {
+    btnSyncQuick.addEventListener("click", () => {
+      if (!window.BuffSync || !window.BuffSync.isLinked()) {
+        openModal();
+        showToast("Configura tu token y Gist ID para activar la nube");
+        return;
+      }
+      window.BuffSync.syncNow({ silent: false });
+    });
+  }
+
+  const btnSyncConnect = document.getElementById("btn-sync-connect");
+  if (btnSyncConnect) {
+    btnSyncConnect.addEventListener("click", async () => {
+      if (!window.BuffSync) return;
+      const token = (document.getElementById("sync-token").value || "").trim();
+      const gistId = (document.getElementById("sync-gist-id").value || "").trim();
+      const autoSync = !!document.getElementById("sync-auto-toggle").checked;
+
+      if (!token) {
+        showToast("Ingresa tu token de GitHub (permiso gist)", "error");
+        return;
+      }
+
+      btnSyncConnect.disabled = true;
+      try {
+        if (!gistId) {
+          const created = await window.BuffSync.createPrivateGist(token);
+          document.getElementById("sync-gist-id").value = created.gistId;
+          window.BuffSync.saveConfig({ token, gistId: created.gistId, autoSync });
+          showToast("Nube creada. Copia el Gist ID para usarlo en tu otro dispositivo.");
+        } else {
+          window.BuffSync.saveConfig({ token, gistId, autoSync });
+          await window.BuffSync.syncNow({ silent: false });
+        }
+      } catch (err) {
+        updateSyncUI(err.message, true);
+        showToast(err.message || "No se pudo vincular", "error");
+      } finally {
+        btnSyncConnect.disabled = false;
+      }
+    });
+  }
+
+  const btnSyncPull = document.getElementById("btn-sync-pull");
+  if (btnSyncPull) {
+    btnSyncPull.addEventListener("click", () => {
+      if (window.BuffSync) window.BuffSync.syncNow({ forceDirection: "pull", silent: false });
+    });
+  }
+
+  const btnSyncPush = document.getElementById("btn-sync-push");
+  if (btnSyncPush) {
+    btnSyncPush.addEventListener("click", () => {
+      if (window.BuffSync) window.BuffSync.syncNow({ forceDirection: "push", silent: false });
+    });
+  }
+
+  const btnSyncDisconnect = document.getElementById("btn-sync-disconnect");
+  if (btnSyncDisconnect) {
+    btnSyncDisconnect.addEventListener("click", () => {
+      if (!window.BuffSync) return;
+      window.BuffSync.disconnect();
+      document.getElementById("sync-token").value = "";
+      document.getElementById("sync-gist-id").value = "";
+      showToast("Nube desvinculada de este dispositivo");
+    });
+  }
+
+  const syncAutoToggle = document.getElementById("sync-auto-toggle");
+  if (syncAutoToggle) {
+    syncAutoToggle.addEventListener("change", () => {
+      if (!window.BuffSync) return;
+      const sc = window.BuffSync.getConfig();
+      window.BuffSync.saveConfig({ ...sc, autoSync: syncAutoToggle.checked });
+    });
+  }
+
+  /* ========================================================================
+     11. REGISTRO SERVICE WORKER (100% OFFLINE)
      ======================================================================== */
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
@@ -1438,7 +1582,7 @@
   }
 
   /* ========================================================================
-     11. INICIALIZACIÓN
+     12. INICIALIZACIÓN
      ======================================================================== */
   applyAccent(config.accent);
 
@@ -1447,6 +1591,7 @@
     const syncRes = window.BuffBridge.processUrlSync();
     if (syncRes && syncRes.synced) {
       reloadPesosFromStorage();
+      if (window.BuffSync) window.BuffSync.schedulePush();
       setTimeout(() => showToast(syncRes.message || "Sincronizado con Apple Watch SE 3"), 250);
     }
   }
@@ -1457,4 +1602,12 @@
   renderMealsModule();
   renderProgressModule();
   initOllamaFeature();
+
+  if (window.BuffSync) {
+    window.BuffSync.init({
+      onDataPulled: reloadAllFromStorage,
+      onStatusChange: updateSyncUI,
+      onToast: showToast
+    });
+  }
 })();

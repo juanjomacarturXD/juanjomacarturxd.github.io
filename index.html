@@ -32,6 +32,11 @@
       </div>
 
       <div class="top-actions">
+        <button class="icon-btn" id="btn-sync-quick" type="button" title="Sincronizar con tu nube GitHub">
+          <span class="sync-dot" id="top-sync-dot"></span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+          <span class="label-desktop" id="top-sync-label">Nube</span>
+        </button>
         <button class="icon-btn" id="btn-export-quick" type="button" title="Exportar respaldo JSON">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span class="label-desktop">Respaldo</span>
@@ -367,6 +372,42 @@
 
       <div class="divider"></div>
 
+      <!-- Sincronización en la nube con GitHub Gist privado -->
+      <div class="sync-box">
+        <div class="row-between" style="margin-bottom:8px;">
+          <div>
+            <h3 class="card-title" style="font-size:13.5px;">Sincronización Nube (GitHub)</h3>
+            <p class="card-subtitle" id="sync-status-text" style="font-size:11.5px;">Sin vincular · Usa un Gist privado gratis</p>
+          </div>
+          <span class="badge" id="sync-badge">Offline</span>
+        </div>
+
+        <label class="field-label" for="sync-token">Token de GitHub (solo permiso <code>gist</code>)</label>
+        <input id="sync-token" type="password" autocomplete="off" placeholder="ghp_... o github_pat_..." style="margin-bottom:8px;" />
+
+        <label class="field-label" for="sync-gist-id">Gist ID (vacío para crear uno nuevo)</label>
+        <input id="sync-gist-id" type="text" autocomplete="off" placeholder="Ej. a1b2c3d4e5f6..." style="margin-bottom:8px;" />
+
+        <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-secondary);margin-bottom:10px;cursor:pointer;">
+          <input type="checkbox" id="sync-auto-toggle" checked style="accent-color:var(--accent);width:15px;height:15px;" />
+          Sincronizar automáticamente al guardar y al abrir
+        </label>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-sync-connect">Vincular / Sync</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-sync-pull">Descargar</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:7px;">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-sync-push">Subir ahora</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-sync-disconnect" style="color:#fca5a5;">Desvincular</button>
+        </div>
+        <p style="font-size:11px;color:var(--text-muted);margin:8px 0 0;line-height:1.35;">
+          Tu token se guarda solo en este dispositivo y nunca se sube al repositorio público.
+        </p>
+      </div>
+
+      <div class="divider"></div>
+
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
         <button type="button" class="btn btn-secondary" id="btn-export-modal">Exportar JSON</button>
         <button type="button" class="btn btn-secondary" id="btn-import-modal">Importar JSON</button>
@@ -385,6 +426,7 @@
 
   <script src="./js/data.js"></script>
   <script src="./js/bridge.js"></script>
+  <script src="./js/sync.js"></script>
   <script src="./js/app.js"></script>
 </body>
 </html>
