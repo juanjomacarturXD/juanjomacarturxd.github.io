@@ -5,8 +5,8 @@
       <stop offset="100%" stop-color="#0b0d12"/>
     </linearGradient>
     <linearGradient id="plate-green" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#34c759"/>
-      <stop offset="100%" stop-color="#2ea043"/>
+      <stop offset="0%" stop-color="#87c24e"/>
+      <stop offset="100%" stop-color="#78B043"/>
     </linearGradient>
     <linearGradient id="plate-white" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#f5f8fb"/>

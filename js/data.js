@@ -58,7 +58,7 @@
   ];
 
   const ACCENT_THEMES = [
-    { id: "leaf", name: "Verde Hoja", color: "#4ade80" },
+    { id: "leaf", name: "Verde Hoja", color: "#78B043" },
     { id: "emerald", name: "Esmeralda", color: "#34d399" },
     { id: "lime", name: "Lima", color: "#a3e635" },
     { id: "teal", name: "Turquesa", color: "#2dd4bf" },

@@ -18,15 +18,15 @@
   --text-secondary: #98a3b8;
   --text-muted: #647084;
 
-  /* Default Accent: Refined Athletic Leaf Green */
-  --accent: #34c76f;
-  --accent-strong: #28a85c;
-  --accent-deep: #1c7c43;
-  --accent-contrast: #051d0e;
-  --accent-soft: rgba(52, 199, 111, 0.11);
-  --accent-border: rgba(52, 199, 111, 0.28);
-  --accent-glow: rgba(52, 199, 111, 0.15);
-  --accent-rgb: 52, 199, 111;
+  /* Default Accent: Leaf Green (#78B043) */
+  --accent: #78B043;
+  --accent-strong: #669937;
+  --accent-deep: #4c7526;
+  --accent-contrast: #0e1905;
+  --accent-soft: rgba(120, 176, 67, 0.14);
+  --accent-border: rgba(120, 176, 67, 0.34);
+  --accent-glow: rgba(120, 176, 67, 0.18);
+  --accent-rgb: 120, 176, 67;
 
   /* Semantic tokens */
   --amber: #e5a324;

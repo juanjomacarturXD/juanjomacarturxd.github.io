@@ -318,33 +318,108 @@
       .replace(/'/g, "&#39;");
   }
 
-  /* ---------- Generadores SVG limpios (Dark #0b0e14 + Leaf Green) ---------- */
-  const ACC = "var(--accent, #4ade80)";
-  const GLOW = "filter:drop-shadow(0 0 6px var(--accent, #4ade80))";
-  const BODY = "#cbd5e1";
+  /* ---------- Personaje: Mapache Coach (Dynamicoon Notch) · #78B043 ---------- */
+  const ACC = "var(--accent, #78B043)";
+  const GLOW = "filter:drop-shadow(0 0 3px rgba(120,176,67,0.32))";
+  const FUR = "#737d8c";
+  const FUR_DARK = "#1a1f28";
+  const CREAM = "#dde4ec";
+  const BODY = "#8c96a6";
   const EQUIP = "#475569";
-  const EQUIP_DARK = "#1e293b";
+  const EQUIP_DARK = "#1a202c";
+
+  function raccoonHead(cx, cy, r = 11.5, facing = "front") {
+    const s = r / 11.5;
+    if (facing === "right" || facing === "left") {
+      const dir = facing === "left" ? -1 : 1;
+      return `<g transform="translate(${cx},${cy}) scale(${dir * s},${s})">
+        <!-- Orejas -->
+        <polygon points="-8,-6 -10,-16 -1,-9" fill="${FUR_DARK}" stroke="${FUR}" stroke-width="1"/>
+        <polygon points="-7,-7 -8.5,-13 -3,-9" fill="${CREAM}"/>
+        <polygon points="1,-8 4,-16 8,-6" fill="${FUR_DARK}" stroke="${FUR}" stroke-width="1"/>
+        <polygon points="2.5,-8.5 4.2,-13 6.6,-7.5" fill="${CREAM}"/>
+        <!-- Cabeza base + hocico -->
+        <ellipse cx="0" cy="0" rx="11" ry="9.5" fill="${FUR}"/>
+        <path d="M5,-1 Q14,0 13.5,3 Q11,6.5 4,5.5 Z" fill="${CREAM}"/>
+        <!-- Antifaz clásico de mapache -->
+        <path d="M-4,-3 Q3,-5 9,-1 Q8,4 2,3.5 Q-4,3 -4,-3 Z" fill="${FUR_DARK}"/>
+        <!-- Ojo expresivo -->
+        <circle cx="4.5" cy="-0.2" r="2.1" fill="#f8fafc"/>
+        <circle cx="5.2" cy="-0.2" r="1.1" fill="#0b0d12"/>
+        <circle cx="5.6" cy="-0.7" r="0.45" fill="#ffffff"/>
+        <!-- Nariz -->
+        <circle cx="13" cy="2.2" r="1.8" fill="${FUR_DARK}"/>
+        <!-- Banda deportiva verde hoja -->
+        <path d="M-10.6,-4.2 Q0,-7.8 10.6,-4.2 L10.2,-2.2 Q0,-5.4 -10.2,-2.2 Z" fill="${ACC}"/>
+        <path d="M-10.5,-3.2 L-16,-1.2 M-10.5,-3.2 L-15.5,1.2" stroke="${ACC}" stroke-width="1.6" stroke-linecap="round"/>
+      </g>`;
+    }
+
+    // Vista frontal icónica (Dynamicoon raccoon)
+    return `<g transform="translate(${cx},${cy}) scale(${s})">
+      <!-- Orejas puntiagudas -->
+      <polygon points="-10,-4 -12,-16 -2,-9" fill="${FUR_DARK}" stroke="${FUR}" stroke-width="1"/>
+      <polygon points="-9,-5.5 -10.2,-13 -4,-9" fill="${CREAM}"/>
+      <polygon points="10,-4 12,-16 2,-9" fill="${FUR_DARK}" stroke="${FUR}" stroke-width="1"/>
+      <polygon points="9,-5.5 10.2,-13 4,-9" fill="${CREAM}"/>
+      <!-- Cabeza y mejillas crema -->
+      <ellipse cx="0" cy="0" rx="12" ry="9.8" fill="${FUR}"/>
+      <ellipse cx="-6.8" cy="3.6" rx="4.2" ry="3.2" fill="${CREAM}"/>
+      <ellipse cx="6.8" cy="3.6" rx="4.2" ry="3.2" fill="${CREAM}"/>
+      <!-- Antifaz oscuro -->
+      <ellipse cx="-5" cy="0" rx="4.4" ry="3.3" fill="${FUR_DARK}"/>
+      <ellipse cx="5" cy="0" rx="4.4" ry="3.3" fill="${FUR_DARK}"/>
+      <rect x="-3" y="-1.6" width="6" height="3.2" fill="${FUR_DARK}"/>
+      <!-- Ojos con brillo -->
+      <circle cx="-4.6" cy="-0.2" r="1.9" fill="#f8fafc"/>
+      <circle cx="-4.6" cy="-0.2" r="1.05" fill="#0b0d12"/>
+      <circle cx="-4.1" cy="-0.7" r="0.45" fill="#ffffff"/>
+      <circle cx="4.6" cy="-0.2" r="1.9" fill="#f8fafc"/>
+      <circle cx="4.6" cy="-0.2" r="1.05" fill="#0b0d12"/>
+      <circle cx="5.1" cy="-0.7" r="0.45" fill="#ffffff"/>
+      <!-- Hocico crema + nariz -->
+      <ellipse cx="0" cy="4.2" rx="4.4" ry="3.1" fill="${CREAM}"/>
+      <ellipse cx="0" cy="2.9" rx="2.1" ry="1.4" fill="${FUR_DARK}"/>
+      <!-- Banda deportiva #78B043 -->
+      <path d="M-11.4,-4.4 Q0,-8 11.4,-4.4 L10.9,-2.2 Q0,-5.6 -10.9,-2.2 Z" fill="${ACC}"/>
+    </g>`;
+  }
+
+  function raccoonTail(x, y, rotDeg = 0, flip = 1) {
+    return `<g transform="translate(${x},${y}) rotate(${rotDeg}) scale(${flip},1)">
+      <path d="M0,0 C12,-4 20,-14 26,-16 C30,-17 31,-11 26,-5 C19,3 9,8 0,5 Z" fill="${FUR}"/>
+      <path d="M7,-2 L10,5 M14,-7 L18,1 M21,-13 L25,-7" stroke="${FUR_DARK}" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="27" cy="-12" r="3" fill="${FUR_DARK}"/>
+    </g>`;
+  }
 
   function svgShell(label, inner, tempoTag) {
     const tag = tempoTag
-      ? `<g transform="translate(242,14)">
-           <rect width="64" height="20" rx="10" fill="rgba(74,222,128,0.12)" stroke="${ACC}" stroke-opacity="0.45" stroke-width="1"/>
-           <text x="32" y="13.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="${ACC}" font-family="system-ui,Segoe UI,sans-serif">${escapeHTML(tempoTag)}</text>
+      ? `<g transform="translate(242,12)">
+           <rect width="66" height="20" rx="10" fill="rgba(120,176,67,0.14)" stroke="${ACC}" stroke-opacity="0.45" stroke-width="1"/>
+           <text x="33" y="13.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="${ACC}" font-family="system-ui,Segoe UI,sans-serif">${escapeHTML(tempoTag)}</text>
          </g>`
       : "";
 
-    return `<svg class="buff-preview-svg" viewBox="0 0 320 190" width="100%" role="img" aria-label="${escapeHTML(label)}" xmlns="http://www.w3.org/2000/svg" style="display:block;border-radius:12px;background:#0b0e14;border:1px solid rgba(148,163,184,0.14);">
-      <rect width="320" height="190" rx="12" fill="#0b0e14"/>
-      <g stroke="rgba(148,163,184,0.06)" stroke-width="1">
-        <line x1="0" y1="45" x2="320" y2="45"/>
-        <line x1="0" y1="95" x2="320" y2="95"/>
-        <line x1="0" y1="145" x2="320" y2="145"/>
+    const mascotBadge = `<g transform="translate(12,12)">
+      <rect width="84" height="19" rx="9.5" fill="rgba(255,255,255,0.04)" stroke="rgba(148,163,184,0.18)" stroke-width="1"/>
+      <circle cx="11" cy="9.5" r="3.5" fill="${ACC}"/>
+      <text x="19" y="12.8" font-size="9" font-weight="600" fill="#cbd5e1" font-family="system-ui,Segoe UI,sans-serif">Mapache Coach</text>
+    </g>`;
+
+    return `<svg class="buff-preview-svg" viewBox="0 0 320 190" width="100%" role="img" aria-label="${escapeHTML(label)}" xmlns="http://www.w3.org/2000/svg" style="display:block;border-radius:12px;background:#0b0d12;border:1px solid rgba(148,163,184,0.14);">
+      <rect width="320" height="190" rx="12" fill="#0b0d12"/>
+      <g stroke="rgba(148,163,184,0.045)" stroke-width="1">
+        <line x1="0" y1="48" x2="320" y2="48"/>
+        <line x1="0" y1="96" x2="320" y2="96"/>
+        <line x1="0" y1="144" x2="320" y2="144"/>
         <line x1="80" y1="0" x2="80" y2="190"/>
         <line x1="160" y1="0" x2="160" y2="190"/>
         <line x1="240" y1="0" x2="240" y2="190"/>
       </g>
-      <ellipse cx="160" cy="110" rx="95" ry="52" fill="${ACC}" fill-opacity="0.06"/>
+      <ellipse cx="160" cy="112" rx="95" ry="50" fill="${ACC}" fill-opacity="0.045"/>
       <line x1="24" y1="166" x2="296" y2="166" stroke="rgba(148,163,184,0.22)" stroke-width="1.5" stroke-linecap="round"/>
+      ${mascotBadge}
       ${tag}
       ${inner}
     </svg>`;
@@ -388,9 +463,10 @@
       <rect x="132" y="124" width="60" height="9" rx="4" fill="${EQUIP}"/>
       <rect x="156" y="133" width="8" height="33" fill="${EQUIP}"/>
       <rect x="122" y="108" width="20" height="7" rx="3.5" fill="${EQUIP}"/>
-      <!-- Persona sentada -->
-      <circle cx="164" cy="70" r="10" fill="${EQUIP_DARK}" stroke="${BODY}" stroke-width="2.5"/>
-      <path d="M164,82 L162,123 L136,123 L136,160" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Mapache sentado -->
+      ${raccoonTail(172, 122, -8, 1)}
+      <path d="M164,82 L162,123 L136,123 L136,160" fill="none" stroke="${BODY}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      ${raccoonHead(164, 68, 12, "front")}
       <!-- Movimiento barra + brazos -->
       <g class="anim-move" style="${GLOW}">
         <line x1="164" y1="34" x2="164" y2="52" stroke="${ACC}" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.7"/>
@@ -408,9 +484,10 @@
       <rect x="108" y="142" width="8" height="24" fill="${EQUIP}"/>
       <!-- Brazos pivote del Pec-Deck / Press -->
       <rect x="52" y="34" width="10" height="132" rx="3" fill="${EQUIP_DARK}" stroke="${EQUIP}" stroke-width="1.8"/>
-      <!-- Persona con el pecho apoyado contra el respaldo -->
-      <circle cx="112" cy="54" r="10" fill="${EQUIP_DARK}" stroke="${BODY}" stroke-width="2.5"/>
-      <path d="M110,66 L108,128 L142,130 L152,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Mapache con el pecho apoyado contra el respaldo -->
+      ${raccoonTail(118, 128, 14, 1)}
+      <path d="M110,66 L108,128 L142,130 L152,162" fill="none" stroke="${BODY}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      ${raccoonHead(112, 52, 11.5, "left")}
       <!-- Brazo del Pec-Deck y tirón horizontal hacia atrás -->
       <g class="anim-move" style="${GLOW}">
         <line x1="60" y1="62" x2="108" y2="82" stroke="${ACC}" stroke-width="3" stroke-linecap="round"/>
@@ -425,10 +502,11 @@
       <!-- Marco polea -->
       <rect x="64" y="24" width="9" height="142" rx="3" fill="${EQUIP}"/>
       <circle cx="77" cy="90" r="6" fill="${EQUIP_DARK}" stroke="${EQUIP}" stroke-width="2"/>
-      <!-- Persona de pie / leve zancada -->
-      <circle cx="144" cy="54" r="10" fill="${EQUIP_DARK}" stroke="${BODY}" stroke-width="2.5"/>
-      <path d="M142,66 L136,114 L118,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M136,114 L158,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round"/>
+      <!-- Mapache de pie / leve zancada -->
+      ${raccoonTail(128, 114, 24, -1)}
+      <path d="M142,66 L136,114 L118,162" fill="none" stroke="${BODY}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M136,114 L158,162" fill="none" stroke="${BODY}" stroke-width="6.5" stroke-linecap="round"/>
+      ${raccoonHead(144, 52, 11.5, "right")}
       <!-- Brazo empujando -->
       <g class="anim-move" style="${GLOW}">
         <line x1="83" y1="90" x2="176" y2="90" stroke="${ACC}" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.6"/>
@@ -444,10 +522,11 @@
       <rect x="86" y="18" width="9" height="148" rx="3" fill="${EQUIP}"/>
       <rect x="86" y="18" width="70" height="7" rx="3" fill="${EQUIP}"/>
       <circle cx="146" cy="28" r="6" fill="${EQUIP_DARK}" stroke="${EQUIP}" stroke-width="2"/>
-      <!-- Persona -->
-      <circle cx="176" cy="56" r="10" fill="${EQUIP_DARK}" stroke="${BODY}" stroke-width="2.5"/>
-      <path d="M174,68 L178,116 L172,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M178,116 L192,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round"/>
+      <!-- Mapache -->
+      ${raccoonTail(186, 116, 10, 1)}
+      <path d="M174,68 L178,116 L172,162" fill="none" stroke="${BODY}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M178,116 L192,162" fill="none" stroke="${BODY}" stroke-width="6.5" stroke-linecap="round"/>
+      ${raccoonHead(176, 54, 11.5, "left")}
       <!-- Brazo superior fijo -->
       <line x1="172" y1="78" x2="162" y2="108" stroke="${BODY}" stroke-width="4.5" stroke-linecap="round"/>
       <!-- Antebrazo + cuerda -->
@@ -467,9 +546,9 @@
       <line x1="112" y1="156" x2="112" y2="164" stroke="${EQUIP}" stroke-width="5"/>
       <!-- Manillar -->
       <line x1="232" y1="74" x2="210" y2="68" stroke="${EQUIP}" stroke-width="4" stroke-linecap="round"/>
-      <!-- Torso apoyado -->
-      <circle cx="196" cy="58" r="9.5" fill="${EQUIP_DARK}" stroke="${BODY}" stroke-width="2.5"/>
-      <path d="M196,68 L210,70" stroke="${BODY}" stroke-width="4" stroke-linecap="round"/>
+      <!-- Torso mapache apoyado -->
+      <path d="M196,68 L210,70" stroke="${BODY}" stroke-width="5" stroke-linecap="round"/>
+      ${raccoonHead(194, 56, 11, "left")}
       <!-- Cojín rodillas + core animado -->
       <g class="anim-move" style="${GLOW}">
         <path d="M188,74 Q152,96 130,126 L104,132" fill="none" stroke="${ACC}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -484,14 +563,15 @@
       <rect x="74" y="122" width="44" height="9" rx="4" fill="${EQUIP}"/>
       <rect x="82" y="131" width="6" height="35" fill="${EQUIP}"/>
       <rect x="106" y="131" width="6" height="35" fill="${EQUIP}"/>
-      <!-- Persona -->
+      <!-- Mapache en búlgara -->
       <g class="anim-move">
-        <circle cx="164" cy="48" r="10" fill="${EQUIP_DARK}" stroke="${BODY}" stroke-width="2.5"/>
-        <path d="M164,60 L156,102" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round"/>
+        ${raccoonTail(148, 102, 18, -1)}
+        <path d="M164,60 L156,102" stroke="${BODY}" stroke-width="6.5" stroke-linecap="round"/>
         <!-- Pierna trasera -->
-        <path d="M156,102 L126,124 L98,118" fill="none" stroke="${BODY}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+        <path d="M156,102 L126,124 L98,118" fill="none" stroke="${BODY}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.82"/>
         <!-- Pierna delantera destacada -->
-        <path d="M156,102 L192,116 L192,162" fill="none" stroke="${ACC}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" style="${GLOW}"/>
+        <path d="M156,102 L192,116 L192,162" fill="none" stroke="${ACC}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" style="${GLOW}"/>
+        ${raccoonHead(164, 46, 11.5, "right")}
         <animateTransform attributeName="transform" type="translate" values="0,-6;0,18;0,-6" dur="3.1s" repeatCount="indefinite"/>
       </g>
       ${arrowDown(226, 62, 112)}
@@ -505,9 +585,10 @@
       <rect x="106" y="126" width="136" height="9" rx="4" fill="${EQUIP}"/>
       <rect x="122" y="135" width="7" height="31" fill="${EQUIP}"/>
       <rect x="218" y="135" width="7" height="31" fill="${EQUIP}"/>
-      <!-- Torso acostado -->
-      <circle cx="232" cy="112" r="9.5" fill="${EQUIP_DARK}" stroke="${BODY}" stroke-width="2.5"/>
-      <path d="M222,118 L156,120" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round"/>
+      <!-- Torso mapache acostado -->
+      ${raccoonTail(162, 114, -22, -1)}
+      <path d="M222,118 L156,120" stroke="${BODY}" stroke-width="6.5" stroke-linecap="round"/>
+      ${raccoonHead(232, 110, 11, "left")}
       <!-- Pierna femoral animada -->
       <g class="anim-move" style="${GLOW}">
         <line x1="62" y1="146" x2="102" y2="118" stroke="${ACC}" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.7"/>
@@ -522,10 +603,11 @@
       <!-- Polea baja -->
       <rect x="64" y="102" width="8" height="64" rx="3" fill="${EQUIP}"/>
       <circle cx="76" cy="150" r="6" fill="${EQUIP_DARK}" stroke="${EQUIP}" stroke-width="2"/>
-      <!-- Persona apoyada -->
-      <circle cx="144" cy="58" r="10" fill="${EQUIP_DARK}" stroke="${BODY}" stroke-width="2.5"/>
-      <path d="M138,68 L112,86 L72,96" fill="none" stroke="${BODY}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M138,68 L154,108 L152,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Mapache apoyado -->
+      ${raccoonTail(146, 108, -14, -1)}
+      <path d="M138,68 L112,86 L72,96" fill="none" stroke="${BODY}" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M138,68 L154,108 L152,162" fill="none" stroke="${BODY}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      ${raccoonHead(144, 56, 11.5, "left")}
       <!-- Patada glúteo -->
       <g class="anim-move" style="${GLOW}">
         <line x1="82" y1="150" x2="162" y2="152" stroke="${ACC}" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.65"/>
@@ -541,10 +623,11 @@
       <rect x="74" y="20" width="172" height="7" rx="3.5" fill="${EQUIP}"/>
       <rect x="74" y="20" width="7" height="146" fill="${EQUIP}" opacity="0.5"/>
       <rect x="239" y="20" width="7" height="146" fill="${EQUIP}" opacity="0.5"/>
-      <!-- Brazos y torso -->
-      <circle cx="160" cy="54" r="10" fill="${EQUIP_DARK}" stroke="${BODY}" stroke-width="2.5"/>
-      <path d="M134,26 L142,58 L160,64 L178,58 L186,26" fill="none" stroke="${BODY}" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <line x1="160" y1="64" x2="160" y2="104" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round"/>
+      <!-- Brazos y torso mapache -->
+      ${raccoonTail(168, 102, 16, 1)}
+      <path d="M134,26 L142,58 L160,64 L178,58 L186,26" fill="none" stroke="${BODY}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="160" y1="64" x2="160" y2="104" stroke="${BODY}" stroke-width="6.5" stroke-linecap="round"/>
+      ${raccoonHead(160, 52, 11.5, "front")}
       <!-- Rodillas elevándose -->
       <g class="anim-move" style="${GLOW}">
         <path d="M160,104 L164,132 L158,154" fill="none" stroke="${ACC}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -562,13 +645,14 @@
       <line x1="86" y1="155" x2="212" y2="155" stroke="${ACC}" stroke-width="2" stroke-dasharray="10 12" opacity="0.8">
         <animate attributeName="stroke-dashoffset" values="0;44" dur="1.6s" repeatCount="indefinite"/>
       </line>
-      <!-- Persona caminando suave -->
+      <!-- Mapache caminando suave -->
       <g class="anim-move">
-        <circle cx="152" cy="52" r="10" fill="${EQUIP_DARK}" stroke="${BODY}" stroke-width="2.5"/>
-        <path d="M152,64 L148,104" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round"/>
-        <path d="M150,74 L168,92 L182,86" fill="none" stroke="${BODY}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M148,104 L126,144" fill="none" stroke="${ACC}" stroke-width="5" stroke-linecap="round" style="${GLOW}"/>
-        <path d="M148,104 L172,144" fill="none" stroke="${BODY}" stroke-width="5" stroke-linecap="round"/>
+        ${raccoonTail(140, 104, 18, -1)}
+        <path d="M152,64 L148,104" stroke="${BODY}" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M150,74 L168,92 L182,86" fill="none" stroke="${BODY}" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M148,104 L126,144" fill="none" stroke="${ACC}" stroke-width="5.5" stroke-linecap="round" style="${GLOW}"/>
+        <path d="M148,104 L172,144" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round"/>
+        ${raccoonHead(152, 50, 11.5, "right")}
         <animateTransform attributeName="transform" type="translate" values="0,0;0,-4;0,0" dur="1.1s" repeatCount="indefinite"/>
       </g>
       ${arrowRight(96, 146, 86)}
@@ -579,11 +663,12 @@
       <rect x="74" y="20" width="172" height="7" rx="3.5" fill="${EQUIP}"/>
       <rect x="74" y="20" width="7" height="146" fill="${EQUIP}" opacity="0.45"/>
       <rect x="239" y="20" width="7" height="146" fill="${EQUIP}" opacity="0.45"/>
-      <!-- Cuerpo subiendo -->
+      <!-- Mapache subiendo en dominada -->
       <g class="anim-move" style="${GLOW}">
-        <circle cx="160" cy="68" r="10" fill="${EQUIP_DARK}" stroke="${ACC}" stroke-width="2.5"/>
-        <path d="M132,26 L138,62 L160,80 L182,62 L188,26" fill="none" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M160,80 L160,126 L154,158" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+        ${raccoonTail(168, 124, 18, 1)}
+        <path d="M132,26 L138,62 L160,80 L182,62 L188,26" fill="none" stroke="${ACC}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M160,80 L160,126 L154,158" fill="none" stroke="${BODY}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+        ${raccoonHead(160, 66, 12, "front")}
         <animateTransform attributeName="transform" type="translate" values="0,10;0,-20;0,10" dur="3.1s" repeatCount="indefinite"/>
       </g>
       ${arrowUp(216, 106, 56)}
@@ -593,10 +678,11 @@
       <!-- Polea alta -->
       <rect x="64" y="18" width="9" height="148" rx="3" fill="${EQUIP}"/>
       <circle cx="78" cy="52" r="6" fill="${EQUIP_DARK}" stroke="${EQUIP}" stroke-width="2"/>
-      <!-- Persona de pie -->
-      <circle cx="182" cy="58" r="10" fill="${EQUIP_DARK}" stroke="${BODY}" stroke-width="2.5"/>
-      <path d="M182,70 L180,116 L168,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M180,116 L196,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round"/>
+      <!-- Mapache de pie -->
+      ${raccoonTail(192, 116, 10, 1)}
+      <path d="M182,70 L180,116 L168,162" fill="none" stroke="${BODY}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M180,116 L196,162" fill="none" stroke="${BODY}" stroke-width="6.5" stroke-linecap="round"/>
+      ${raccoonHead(182, 56, 11.5, "left")}
       <!-- Tirón hacia rostro -->
       <g class="anim-move" style="${GLOW}">
         <line x1="84" y1="52" x2="142" y2="56" stroke="${ACC}" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.7"/>
@@ -612,9 +698,10 @@
       <rect x="82" y="130" width="46" height="9" rx="4" fill="${EQUIP}"/>
       <rect x="102" y="139" width="7" height="27" fill="${EQUIP}"/>
       <path d="M138,166 L138,108 L166,86" fill="none" stroke="${EQUIP}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-      <!-- Persona sentada -->
-      <circle cx="116" cy="56" r="10" fill="${EQUIP_DARK}" stroke="${BODY}" stroke-width="2.5"/>
-      <path d="M116,68 L112,128 L138,132 L144,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Mapache sentado en banco Scott -->
+      ${raccoonTail(106, 126, 22, -1)}
+      <path d="M116,68 L112,128 L138,132 L144,162" fill="none" stroke="${BODY}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      ${raccoonHead(116, 54, 11.5, "right")}
       <!-- Brazo superior apoyado en cojín Scott -->
       <line x1="120" y1="78" x2="156" y2="108" stroke="${BODY}" stroke-width="4.8" stroke-linecap="round"/>
       <!-- Antebrazo + Barra Z curling -->
@@ -628,12 +715,13 @@
     `,
 
     lateral_raise: () => `
-      <!-- Vista frontal con mancuernas ajustables -->
-      <circle cx="160" cy="48" r="10" fill="${EQUIP_DARK}" stroke="${BODY}" stroke-width="2.5"/>
-      <path d="M160,60 L160,112" stroke="${BODY}" stroke-width="6" stroke-linecap="round"/>
-      <path d="M144,72 L176,72" stroke="${BODY}" stroke-width="5" stroke-linecap="round"/>
-      <path d="M160,112 L146,162" fill="none" stroke="${BODY}" stroke-width="5" stroke-linecap="round"/>
-      <path d="M160,112 L174,162" fill="none" stroke="${BODY}" stroke-width="5" stroke-linecap="round"/>
+      <!-- Vista frontal mapache con mancuernas ajustables -->
+      ${raccoonTail(168, 112, 16, 1)}
+      <path d="M160,60 L160,112" stroke="${BODY}" stroke-width="7" stroke-linecap="round"/>
+      <path d="M144,72 L176,72" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M160,112 L146,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M160,112 L174,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round"/>
+      ${raccoonHead(160, 46, 12, "front")}
       <!-- Brazo izquierdo + mancuerna -->
       <g class="anim-move" style="${GLOW}">
         <path d="M144,72 L124,116" fill="none" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round"/>
@@ -654,9 +742,9 @@
       <!-- Riel curvo -->
       <path d="M84,148 Q162,162 238,76" fill="none" stroke="${EQUIP}" stroke-width="6" stroke-linecap="round"/>
       <line x1="226" y1="90" x2="226" y2="164" stroke="${EQUIP}" stroke-width="5" stroke-linecap="round"/>
-      <!-- Torso rotando -->
-      <circle cx="190" cy="54" r="9.5" fill="${EQUIP_DARK}" stroke="${BODY}" stroke-width="2.5"/>
-      <line x1="192" y1="64" x2="210" y2="72" stroke="${BODY}" stroke-width="4" stroke-linecap="round"/>
+      <!-- Torso mapache rotando -->
+      <line x1="192" y1="64" x2="210" y2="72" stroke="${BODY}" stroke-width="4.5" stroke-linecap="round"/>
+      ${raccoonHead(188, 52, 11, "left")}
       <!-- Oblicuos animados -->
       <g class="anim-move" style="${GLOW}">
         <path d="M186,70 C158,92 146,118 122,130" fill="none" stroke="${ACC}" stroke-width="5" stroke-linecap="round"/>
@@ -670,11 +758,12 @@
       <!-- Asiento / banco estable -->
       <rect x="132" y="130" width="56" height="9" rx="4" fill="${EQUIP}"/>
       <rect x="156" y="139" width="8" height="27" fill="${EQUIP}"/>
-      <!-- Persona sentada -->
-      <circle cx="160" cy="70" r="10" fill="${EQUIP_DARK}" stroke="${BODY}" stroke-width="2.5"/>
-      <path d="M160,82 L160,128" stroke="${BODY}" stroke-width="6" stroke-linecap="round"/>
-      <path d="M148,130 L140,162" fill="none" stroke="${BODY}" stroke-width="5" stroke-linecap="round"/>
-      <path d="M172,130 L180,162" fill="none" stroke="${BODY}" stroke-width="5" stroke-linecap="round"/>
+      <!-- Mapache sentado -->
+      ${raccoonTail(168, 126, 14, 1)}
+      <path d="M160,82 L160,128" stroke="${BODY}" stroke-width="7" stroke-linecap="round"/>
+      <path d="M148,130 L140,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M172,130 L180,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round"/>
+      ${raccoonHead(160, 68, 12, "front")}
       <!-- Brazos empujando mancuernas ajustables sobre la cabeza -->
       <g class="anim-move" style="${GLOW}">
         <path d="M160,88 L134,88 L134,68" fill="none" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -690,11 +779,12 @@
       <!-- Piernas semiflexionadas fijas -->
       <path d="M170,116 L176,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round"/>
       <path d="M170,116 L156,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round" opacity="0.75"/>
-      <!-- Bisagra cadera con Barra Z (curva) pegada a los muslos -->
+      <!-- Bisagra cadera mapache con Barra Z (curva) pegada a los muslos -->
       <g class="anim-move" style="${GLOW}">
-        <line x1="170" y1="116" x2="152" y2="68" stroke="${ACC}" stroke-width="6" stroke-linecap="round"/>
-        <circle cx="146" cy="56" r="10" fill="${EQUIP_DARK}" stroke="${ACC}" stroke-width="2.5"/>
-        <path d="M156,76 L142,120" fill="none" stroke="${BODY}" stroke-width="4.5" stroke-linecap="round"/>
+        ${raccoonTail(178, 114, 16, 1)}
+        <line x1="170" y1="116" x2="152" y2="68" stroke="${ACC}" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M156,76 L142,120" fill="none" stroke="${BODY}" stroke-width="5" stroke-linecap="round"/>
+        ${raccoonHead(146, 54, 11.5, "left")}
         <!-- Discos Barra Z -->
         <circle cx="142" cy="122" r="9" fill="${EQUIP_DARK}" stroke="${ACC}" stroke-width="2.4"/>
         <circle cx="142" cy="122" r="3" fill="${ACC}"/>
@@ -708,12 +798,13 @@
       <rect x="54" y="156" width="212" height="7" rx="3.5" fill="${EQUIP}"/>
       <!-- Línea de alineación -->
       <line x1="90" y1="110" x2="236" y2="144" stroke="${ACC}" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.5"/>
-      <!-- Cuerpo en plancha -->
+      <!-- Mapache en plancha -->
       <g class="anim-move" style="${GLOW}">
-        <circle cx="84" cy="108" r="9.5" fill="${EQUIP_DARK}" stroke="${BODY}" stroke-width="2.5"/>
-        <path d="M94,116 L100,152 L124,152" fill="none" stroke="${BODY}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <line x1="96" y1="116" x2="226" y2="140" stroke="${ACC}" stroke-width="6" stroke-linecap="round"/>
-        <line x1="226" y1="140" x2="232" y2="154" stroke="${BODY}" stroke-width="4.5" stroke-linecap="round"/>
+        ${raccoonTail(226, 138, 12, 1)}
+        <path d="M94,116 L100,152 L124,152" fill="none" stroke="${BODY}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="96" y1="116" x2="226" y2="140" stroke="${ACC}" stroke-width="6.5" stroke-linecap="round"/>
+        <line x1="226" y1="140" x2="232" y2="154" stroke="${BODY}" stroke-width="5" stroke-linecap="round"/>
+        ${raccoonHead(82, 106, 11, "left")}
         <animateTransform attributeName="transform" type="translate" values="0,0;0,-2;0,0" dur="2.6s" repeatCount="indefinite"/>
       </g>
       <!-- Pulso de core -->
@@ -756,7 +847,7 @@
       .map(
         (step, idx) =>
           `<li style="display:flex;gap:10px;align-items:flex-start;margin:0;padding:8px 10px;border-radius:10px;background:var(--bg-input,rgba(255,255,255,0.03));border:1px solid var(--border,rgba(148,163,184,0.12));">
-             <span style="flex:0 0 22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;color:#0b0e14;background:var(--accent,#4ade80);">${idx + 1}</span>
+             <span style="flex:0 0 22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;color:#0e1905;background:var(--accent,#78B043);">${idx + 1}</span>
              <span style="font-size:13px;line-height:1.42;color:var(--text-primary,#f1f5f9);">${escapeHTML(step)}</span>
            </li>`
       )
@@ -774,7 +865,7 @@
           ${svgMarkup}
         </div>
         <div class="preview-meta" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
-          <span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:600;color:var(--accent,#4ade80);background:rgba(74,222,128,0.12);border:1px solid rgba(74,222,128,0.32);">
+          <span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:600;color:var(--accent,#78B043);background:rgba(120,176,67,0.14);border:1px solid rgba(120,176,67,0.34);">
             ${escapeHTML(p.primary)}
           </span>
           <span style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11.5px;color:var(--text-muted,#94a3b8);background:var(--bg-input,rgba(255,255,255,0.04));border:1px solid var(--border,rgba(148,163,184,0.16));">

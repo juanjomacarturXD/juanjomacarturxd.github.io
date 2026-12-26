@@ -361,7 +361,7 @@
   }
 
   /* 5. Sparkline SVG ligero para tendencias de 7 días */
-  function renderVitalsTrendSVG(history, metricKey, color = "#4ade80", unit = "") {
+  function renderVitalsTrendSVG(history, metricKey, color = "#78B043", unit = "") {
     if (!Array.isArray(history) || !metricKey) return "";
 
     const zeroIsMissing = metricKey === "kcal" || metricKey === "min" || metricKey === "pasos";
