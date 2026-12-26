@@ -16,8 +16,8 @@
     note: "1 bloque selector superior (5 kg) + 10 placas inferiores (5 kg c/u)",
     stations: [
       { id: "multifuerza_alta", label: "Polea alta (jalones al pecho, cerrados, tríceps, face pulls)" },
-      { id: "multifuerza_pecdeck", label: "Press de pecho sentado y mariposa / pec-deck" },
-      { id: "multifuerza_baja", label: "Polea baja (remo sentado, curl bíceps, elevaciones, patada glúteo)" },
+      { id: "multifuerza_pecdeck", label: "Press pecho / mariposa (pec-deck) — también remo pecho apoyado sentándose al revés" },
+      { id: "multifuerza_baja", label: "Polea baja fija a ras de suelo (curl bíceps de pie, elevaciones, patada glúteo, PMR)" },
       { id: "multifuerza_pierna", label: "Módulo piernas (extensión cuádriceps / curl femoral) + predicador Scott" }
     ]
   };
@@ -86,22 +86,24 @@
           note: "Escápulas abajo antes de tirar, pausa de 1 s en el pecho.",
           alternatives: [
             { name: "Dominadas asistidas o negativas en barra", eq: ["barra_puerta"], note: "Bajada controlada de 3 s para estímulo dorsal." },
-            { name: "Remo sentado polea baja (agarre neutro)", eq: ["multifuerza_baja"], note: "Mantén torso firme y contrae espalda media." },
+            { name: "Remo pecho apoyado (Pec-Deck al revés · 300M)", eq: ["multifuerza_pecdeck"], note: "Siéntate mirando el respaldo y tira llevando codos atrás." },
+            { name: "Remo inclinado con Barra Z o mancuernas", eq: ["barra_z"], note: "Espalda neutra y pausa de 1 s arriba." },
             { name: "Remo invertido bajo mesa firme", eq: [], note: "Alternativa sin equipo: cuerpo alineado y pausa arriba." }
           ]
         },
         {
           id: "d1_remo_sentado",
-          name: "Remo sentado polea baja",
-          eq: ["multifuerza_baja"],
+          name: "Remo pecho apoyado (Pec-Deck al revés · 300M)",
+          eq: ["multifuerza_pecdeck"],
           isMultifuerza: true,
           sets: 4,
           reps: "10–12",
           rest: 90,
-          note: "Tira hacia el ombligo sin balancear el tronco.",
+          note: "La polea baja está a ras de suelo; siéntate al revés con el pecho en el respaldo y usa los brazos del pec-deck/press para un remo horizontal limpio.",
           alternatives: [
+            { name: "Remo inclinado con mancuernas ajustables", eq: ["mancuernas_ajustables"], note: "Torso firme a 45° y codos pegados al costado." },
+            { name: "Remo inclinado con Barra Z (curva)", eq: ["barra_z"], note: "Agarre curvo cómodo; tira hacia el abdomen." },
             { name: "Pullover brazos rectos en polea alta", eq: ["multifuerza_alta"], note: "Enfoca dorsal ancho manteniendo abdomen firme." },
-            { name: "Dominadas supinas en barra de puerta", eq: ["barra_puerta"], note: "Rango completo y bajada lenta." },
             { name: "Retracción escapular isométrica en suelo", eq: [], note: "Mantén 3 s por repetición activando espalda." }
           ]
         },
@@ -244,7 +246,8 @@
           note: "Si pasas de 10 limpias, añade pausa o baja en 3 segundos.",
           alternatives: [
             { name: "Jalón agarre estrecho en polea alta", eq: ["multifuerza_alta"], note: "Sustituto directo si se desmarca la barra de puerta." },
-            { name: "Remo unilateral en polea baja", eq: ["multifuerza_baja"], note: "Gran estiramiento dorsal y estabilidad." },
+            { name: "Remo pecho apoyado (Pec-Deck al revés · 300M)", eq: ["multifuerza_pecdeck"], note: "Tracción horizontal estable sin fatiga lumbar." },
+            { name: "Remo a un brazo con mancuerna ajustable", eq: ["mancuernas_ajustables"], note: "Gran estiramiento dorsal y estabilidad." },
             { name: "Remo invertido con pausa isométrica", eq: [], note: "Mantén 2 s arriba en cada repetición." }
           ]
         },
@@ -343,7 +346,7 @@
           note: "Prioriza jalón al pecho si sientes rigidez en el hombro.",
           alternatives: [
             { name: "Dominadas controladas en barra de puerta", eq: ["barra_puerta"], note: "Enfoca rango limpio sin llegar al fallo." },
-            { name: "Remo sentado polea baja", eq: ["multifuerza_baja"], note: "Enfoca retracción escapular." },
+            { name: "Remo pecho apoyado (Pec-Deck al revés · 300M)", eq: ["multifuerza_pecdeck"], note: "Enfoca retracción escapular con pecho apoyado." },
             { name: "Remo invertido suave", eq: [], note: "Sin equipo: 2 s de pausa arriba." }
           ]
         },

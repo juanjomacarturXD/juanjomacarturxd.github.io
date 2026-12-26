@@ -22,14 +22,14 @@
     },
     d1_remo_sentado: {
       primary: "Espalda media",
-      secondary: ["Dorsal ancho", "Bíceps", "Trapecio medio"],
+      secondary: ["Dorsal ancho", "Romboides", "Deltoide posterior", "Bíceps"],
       tempo: "3-1-1",
       steps: [
-        "Mantén el pecho erguido, rodillas semiflexionadas y espalda neutra.",
-        "Tira del agarre hacia el ombligo juntando escápulas al final.",
-        "Regresa con control sin perder la tensión en la zona dorsal."
+        "Siéntate al revés en la 300M apoyando el pecho contra el respaldo (polea baja está a ras de suelo).",
+        "Sujeta los brazos del pec-deck/press y tira llevando codos atrás juntando escápulas.",
+        "Pausa de 1 s en contracción y regresa en 3 s sin despegar el pecho del respaldo."
       ],
-      avoid: "Encorvar la zona lumbar o usar impulso con la cadera.",
+      avoid: "Despegar el pecho del soporte o encoger los hombros hacia las orejas.",
       svgType: "seated_row"
     },
     d1_press_pecho: {
