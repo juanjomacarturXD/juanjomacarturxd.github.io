@@ -1,0 +1,795 @@
+/* ==========================================================================
+   BuffApp · Previsualizaciones visuales offline de ejercicios (js/previews.js)
+   100% offline · Sin dependencias externas · SVG inline con animación sutil
+   ========================================================================== */
+
+(function (global) {
+  "use strict";
+
+  const PREVIEWS = {
+    /* ---------- DÍA 1: Torso A ---------- */
+    d1_jalon_pecho: {
+      primary: "Dorsal ancho",
+      secondary: ["Bíceps", "Romboides", "Deltoide posterior"],
+      tempo: "3-1-1",
+      steps: [
+        "Fija muslos bajo el rodillo y sujeta la barra más ancho que los hombros.",
+        "Desciende escápulas primero y tira la barra hacia la parte alta del pecho.",
+        "Haz pausa de 1 s abajo y sube controlando el estiramiento en 3 s."
+      ],
+      avoid: "Balancear el torso hacia atrás o tirar la barra detrás de la nuca.",
+      svgType: "lat_pulldown"
+    },
+    d1_remo_sentado: {
+      primary: "Espalda media",
+      secondary: ["Dorsal ancho", "Bíceps", "Trapecio medio"],
+      tempo: "3-1-1",
+      steps: [
+        "Mantén el pecho erguido, rodillas semiflexionadas y espalda neutra.",
+        "Tira del agarre hacia el ombligo juntando escápulas al final.",
+        "Regresa con control sin perder la tensión en la zona dorsal."
+      ],
+      avoid: "Encorvar la zona lumbar o usar impulso con la cadera.",
+      svgType: "seated_row"
+    },
+    d1_press_pecho: {
+      primary: "Pectoral mayor",
+      secondary: ["Deltoide anterior", "Tríceps"],
+      tempo: "3-0-1",
+      steps: [
+        "Afirma pies en el suelo, activa el core y retrae ligeramente escápulas.",
+        "Empuja al frente juntando suavemente los brazos sin bloquear codos.",
+        "Controla el regreso hasta sentir un estiramiento cómodo en el pecho."
+      ],
+      avoid: "Encoger los hombros hacia las orejas durante el empuje.",
+      svgType: "chest_press"
+    },
+    d1_ext_triceps: {
+      primary: "Tríceps braquial",
+      secondary: ["Antebrazo", "Core estabilizador"],
+      tempo: "2-1-1",
+      steps: [
+        "Pega los codos a los costados e inclina levemente el torso al frente.",
+        "Extiende los antebrazos hacia abajo apretando el tríceps 1 s.",
+        "Vuelve arriba de forma lenta manteniendo los codos inmóviles."
+      ],
+      avoid: "Abrir los codos o mover los hombros para empujar el peso.",
+      svgType: "tricep_pushdown"
+    },
+    d1_ab_riel: {
+      primary: "Recto abdominal",
+      secondary: ["Oblicuos", "Flexores de cadera"],
+      tempo: "2-1-2",
+      steps: [
+        "Apoya rodillas y antebrazos relajando el cuello sobre el soporte.",
+        "Exhala mientras enroscas la pelvis llevando rodillas hacia el pecho.",
+        "Baja en 2 s sin soltar la tensión abdominal al final del riel."
+      ],
+      avoid: "Tirar con el cuello o usar rebote rápido en el riel.",
+      svgType: "ab_crunch"
+    },
+
+    /* ---------- DÍA 2: Pierna / Core ---------- */
+    d2_bulgara: {
+      primary: "Cuádriceps y glúteo mayor",
+      secondary: ["Isquiotibiales", "Glúteo medio", "Core"],
+      tempo: "3-1-1",
+      steps: [
+        "Apoya el empeine trasero en un banco firme y da un paso cómodo al frente.",
+        "Baja en 3 s manteniendo la rodilla delantera alineada con la punta del pie.",
+        "Empuja desde el talón delantero para subir con control y estabilidad."
+      ],
+      avoid: "Dejar colapsar la rodilla hacia adentro o apoyar el talón en el aire.",
+      svgType: "bulgarian_split"
+    },
+    d2_curl_femoral: {
+      primary: "Isquiotibiales",
+      secondary: ["Glúteos", "Gemelos"],
+      tempo: "3-1-1",
+      steps: [
+        "Ajusta la tobillera firme y mantén la cadera estable durante la serie.",
+        "Flexiona la rodilla acercando el talón al glúteo de forma fluida.",
+        "Sostén 1 s en contracción y extiende la pierna lentamente en 3 s."
+      ],
+      avoid: "Despegar la pelvis o acelerar la bajada perdiendo control.",
+      svgType: "leg_curl"
+    },
+    d2_gluteo_polea: {
+      primary: "Glúteo mayor y medio",
+      secondary: ["Isquiotibiales", "Estabilizadores de cadera"],
+      tempo: "2-2-1",
+      steps: [
+        "Inclina suavemente el torso con apoyo firme y el abdomen activo.",
+        "Lleva la pierna hacia atrás o afuera contrayendo el glúteo con fuerza.",
+        "Pausa de 2 s arriba y vuelve lento sin balancear la cadera."
+      ],
+      avoid: "Arquear la zona lumbar para ganar recorrido extra.",
+      svgType: "glute_kickback"
+    },
+    d2_elev_rodillas: {
+      primary: "Abdomen inferior",
+      secondary: ["Recto abdominal", "Agarre", "Flexores de cadera"],
+      tempo: "2-1-2",
+      steps: [
+        "Cuelga con hombros activos (sin hundir el cuello) y piernas juntas.",
+        "Eleva las rodillas enroscando suavemente la pelvis hacia las costillas.",
+        "Desciende despacio frenando por completo cualquier balanceo."
+      ],
+      avoid: "Columpiar el cuerpo o subir solo doblando la cadera sin retroversión.",
+      svgType: "hanging_knee"
+    },
+    d2_caminata: {
+      primary: "Recuperación cardiovascular",
+      secondary: ["Gemelos", "Cuádriceps", "Digestión"],
+      tempo: "Continuo",
+      steps: [
+        "Mantén un ritmo suave y conversacional sin llegar al jadeo.",
+        "Camina con postura erguida, hombros relajados y brazada natural.",
+        "Respira profundo por la nariz para favorecer la digestión y recuperación."
+      ],
+      avoid: "Convertirlo en trote intenso o inclinación extrema que consuma el superávit.",
+      svgType: "treadmill"
+    },
+
+    /* ---------- DÍA 3: Torso B ---------- */
+    d3_dominadas: {
+      primary: "Dorsal ancho",
+      secondary: ["Bíceps", "Core", "Trapecio inferior"],
+      tempo: "3-0-1",
+      steps: [
+        "Agarra la barra firme y activa escápulas antes de iniciar el tirón.",
+        "Lleva el pecho hacia la barra manteniendo el cuerpo compacto.",
+        "Baja en 3 s hasta extender por completo los brazos."
+      ],
+      avoid: "Hacer impulso con las piernas (kipping) o acortar el rango.",
+      svgType: "pullup"
+    },
+    d3_facepull: {
+      primary: "Deltoide posterior",
+      secondary: ["Trapecio medio", "Manguito rotador"],
+      tempo: "2-2-1",
+      steps: [
+        "Sujeta el agarre alto y da un paso atrás para tensar el cable.",
+        "Tira hacia la frente con codos altos realizando rotación externa.",
+        "Mantén 2 s atrás apretando escápulas y vuelve despacio."
+      ],
+      avoid: "Bajar los codos o hiperextender la espalda baja.",
+      svgType: "facepull"
+    },
+    d3_curl_biceps: {
+      primary: "Bíceps braquial",
+      secondary: ["Braquial", "Antebrazos"],
+      tempo: "3-1-1",
+      steps: [
+        "Párate estable con ligera tensión inicial en el cable y codos al costado.",
+        "Flexiona llevando las manos hacia los hombros sin adelantar codos.",
+        "Pausa de 1 s arriba y desciende en 3 s manteniendo tensión continua."
+      ],
+      avoid: "Impulsarte con la espalda baja para completar la repetición.",
+      svgType: "bicep_curl"
+    },
+    d3_elev_lat: {
+      primary: "Deltoide lateral",
+      secondary: ["Trapecio superior", "Estabilizadores de hombro"],
+      tempo: "3-1-1",
+      steps: [
+        "Cruza levemente el torso o párate de lado a la polea baja.",
+        "Eleva el brazo guiando con el codo hasta la altura del hombro.",
+        "Regresa lento deteniéndote justo antes de que se descargue la polea."
+      ],
+      avoid: "Encoger los trapecios o subir la mano por encima del codo.",
+      svgType: "lateral_raise"
+    },
+    d3_oblicuos_riel: {
+      primary: "Oblicuos",
+      secondary: ["Recto abdominal", "Transverso"],
+      tempo: "2-1-2",
+      steps: [
+        "Coloca las rodillas en diagonal sobre el cojín manteniendo torso estable.",
+        "Gira suavemente la pelvis subiendo en el riel con exhalación controlada.",
+        "Vuelve al punto inicial en 2 s y alterna ambos lados con igual rango."
+      ],
+      avoid: "Rotar violentamente los hombros o usar inercia lateral.",
+      svgType: "oblique_twist"
+    },
+
+    /* ---------- DÍA 4: Full Body ---------- */
+    d4_calentamiento: {
+      primary: "Movilidad y temperatura",
+      secondary: ["Sistema cardiovascular", "Articulaciones"],
+      tempo: "Continuo",
+      steps: [
+        "Inicia con paso ligero y progresivo durante 5 minutos exactos.",
+        "Mantén hombros sueltos, mirada al frente y respiración rítmica.",
+        "Prepara caderas, rodillas y tobillos sin generar fatiga previa."
+      ],
+      avoid: "Subir demasiado la velocidad y gastar glucógeno antes de entrenar.",
+      svgType: "treadmill"
+    },
+    d4_jalon_trasnuca: {
+      primary: "Dorsal ancho",
+      secondary: ["Trapecio medio", "Bíceps", "Deltoide posterior"],
+      tempo: "3-1-1",
+      steps: [
+        "Prioriza jalón al pecho si sientes rigidez o molestia en el hombro.",
+        "Mantén el pecho elevado y desciende la barra de forma vertical.",
+        "Controla la subida sintiendo el estiramiento escapular completo."
+      ],
+      avoid: "Forzar la cabeza hacia adelante en el recorrido trasnuca.",
+      svgType: "lat_pulldown"
+    },
+    d4_press_hombro: {
+      primary: "Deltoide anterior y medio",
+      secondary: ["Tríceps", "Trapecio superior", "Core"],
+      tempo: "3-0-1",
+      steps: [
+        "Activa glúteos y abdomen para proteger la curvatura lumbar.",
+        "Empuja los agarres hacia arriba alineando muñecas sobre los codos.",
+        "Baja controlado hasta la altura de la barbilla u orejas."
+      ],
+      avoid: "Arquear en exceso la espalda baja al empujar sobre la cabeza.",
+      svgType: "shoulder_press"
+    },
+    d4_pmr: {
+      primary: "Isquiotibiales y glúteos",
+      secondary: ["Erectores espinales", "Core", "Antebrazos"],
+      tempo: "3-1-1",
+      steps: [
+        "Con rodillas semiflexionadas, empuja la cadera hacia atrás (bisagra).",
+        "Mantén la espalda recta y siente el estiramiento en la parte posterior.",
+        "Empuja el suelo y contrae glúteos al volver a la vertical."
+      ],
+      avoid: "Redondear la columna lumbar o flexionar como una sentadilla.",
+      svgType: "rdl"
+    },
+    d4_plancha_riel: {
+      primary: "Core profundo (transverso)",
+      secondary: ["Recto abdominal", "Glúteos", "Hombros"],
+      tempo: "Isométrico / 2-1-2",
+      steps: [
+        "Alinea cabeza, espalda y cadera formando una línea firme.",
+        "Aprieta glúteos y abdomen manteniendo respiración nasal constante.",
+        "Si usas el riel, haz contracciones cortas y lentas sin perder postura."
+      ],
+      avoid: "Dejar caer la cadera o elevar demasiado los glúteos.",
+      svgType: "plank"
+    }
+  };
+
+  /* Fallback inteligente por palabras clave para ejercicios sustituidos */
+  const KEYWORD_RULES = [
+    { re: /oblicuo|giro|pallof|plancha\s*lateral/, ref: "d3_oblicuos_riel" },
+    { re: /dominad|pull[\s-]?up|supin/, ref: "d3_dominadas" },
+    { re: /facepull|menton|y-t-w|posterior/, ref: "d3_facepull" },
+    { re: /trasnuca|jalon|pullover/, ref: "d1_jalon_pecho" },
+    { re: /remo|retraccion/, ref: "d1_remo_sentado" },
+    { re: /press\s*hombro|hombro|pike|empuje\s*diagonal/, ref: "d4_press_hombro" },
+    { re: /press|pecho|flexion|inclinado/, ref: "d1_press_pecho" },
+    { re: /tricep|diamante/, ref: "d1_ext_triceps" },
+    { re: /femoral|isquio|puente/, ref: "d2_curl_femoral" },
+    { re: /bicep|curl|toalla/, ref: "d3_curl_biceps" },
+    { re: /lateral|apertura/, ref: "d3_elev_lat" },
+    { re: /bulgar|sentadilla/, ref: "d2_bulgara" },
+    { re: /gluteo|abduccion|patada/, ref: "d2_gluteo_polea" },
+    { re: /peso\s*muerto|rumano|pmr|buenos\s*dias/, ref: "d4_pmr" },
+    { re: /rodillas|crunch\s*inverso/, ref: "d2_elev_rodillas" },
+    { re: /plancha/, ref: "d4_plancha_riel" },
+    { re: /crunch|encogimiento|abdominal|riel/, ref: "d1_ab_riel" },
+    { re: /caminador|caminat|movilidad|calentamiento/, ref: "d2_caminata" }
+  ];
+
+  const GENERIC_FALLBACK = {
+    primary: "Grupo muscular principal",
+    secondary: ["Estabilizadores", "Core"],
+    tempo: "3-1-1",
+    steps: [
+      "Adopta una postura estable con espalda neutra y abdomen activo.",
+      "Ejecuta el rango completo de forma controlada sin usar impulso.",
+      "Retorna en 3 s manteniendo tensión continua en el músculo objetivo."
+    ],
+    avoid: "Sacrificar técnica o rango completo por mover más peso.",
+    svgType: "chest_press"
+  };
+
+  function normalizeText(str) {
+    return String(str || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+  }
+
+  function clonePreview(entry) {
+    return {
+      primary: entry.primary,
+      secondary: Array.isArray(entry.secondary) ? entry.secondary.slice() : [],
+      tempo: entry.tempo,
+      steps: Array.isArray(entry.steps) ? entry.steps.slice() : [],
+      avoid: entry.avoid,
+      svgType: entry.svgType
+    };
+  }
+
+  function escapeHTML(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  /* ---------- Generadores SVG limpios (Dark #0b0e14 + Leaf Green) ---------- */
+  const ACC = "var(--accent, #4ade80)";
+  const GLOW = "filter:drop-shadow(0 0 6px var(--accent, #4ade80))";
+  const BODY = "#cbd5e1";
+  const EQUIP = "#475569";
+  const EQUIP_DARK = "#1e293b";
+
+  function svgShell(label, inner, tempoTag) {
+    const tag = tempoTag
+      ? `<g transform="translate(242,14)">
+           <rect width="64" height="20" rx="10" fill="rgba(74,222,128,0.12)" stroke="${ACC}" stroke-opacity="0.45" stroke-width="1"/>
+           <text x="32" y="13.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="${ACC}" font-family="system-ui,Segoe UI,sans-serif">${escapeHTML(tempoTag)}</text>
+         </g>`
+      : "";
+
+    return `<svg class="buff-preview-svg" viewBox="0 0 320 190" width="100%" role="img" aria-label="${escapeHTML(label)}" xmlns="http://www.w3.org/2000/svg" style="display:block;border-radius:12px;background:#0b0e14;border:1px solid rgba(148,163,184,0.14);">
+      <rect width="320" height="190" rx="12" fill="#0b0e14"/>
+      <g stroke="rgba(148,163,184,0.06)" stroke-width="1">
+        <line x1="0" y1="45" x2="320" y2="45"/>
+        <line x1="0" y1="95" x2="320" y2="95"/>
+        <line x1="0" y1="145" x2="320" y2="145"/>
+        <line x1="80" y1="0" x2="80" y2="190"/>
+        <line x1="160" y1="0" x2="160" y2="190"/>
+        <line x1="240" y1="0" x2="240" y2="190"/>
+      </g>
+      <ellipse cx="160" cy="110" rx="95" ry="52" fill="${ACC}" fill-opacity="0.06"/>
+      <line x1="24" y1="166" x2="296" y2="166" stroke="rgba(148,163,184,0.22)" stroke-width="1.5" stroke-linecap="round"/>
+      ${tag}
+      ${inner}
+    </svg>`;
+  }
+
+  function arrowDown(x, y1, y2) {
+    return `<g stroke="${ACC}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
+      <line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke-dasharray="3 3"/>
+      <polyline points="${x - 4},${y2 - 5} ${x},${y2} ${x + 4},${y2 - 5}" fill="none"/>
+    </g>`;
+  }
+
+  function arrowUp(x, y1, y2) {
+    return `<g stroke="${ACC}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
+      <line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke-dasharray="3 3"/>
+      <polyline points="${x - 4},${y2 + 5} ${x},${y2} ${x + 4},${y2 + 5}" fill="none"/>
+    </g>`;
+  }
+
+  function arrowRight(x1, x2, y) {
+    return `<g stroke="${ACC}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
+      <line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke-dasharray="3 3"/>
+      <polyline points="${x2 - 5},${y - 4} ${x2},${y} ${x2 - 5},${y + 4}" fill="none"/>
+    </g>`;
+  }
+
+  function arrowLeft(x1, x2, y) {
+    return `<g stroke="${ACC}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
+      <line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke-dasharray="3 3"/>
+      <polyline points="${x2 + 5},${y - 4} ${x2},${y} ${x2 + 5},${y + 4}" fill="none"/>
+    </g>`;
+  }
+
+  const SVG_BUILDERS = {
+    lat_pulldown: () => `
+      <!-- Torre polea alta -->
+      <rect x="64" y="18" width="8" height="148" rx="3" fill="${EQUIP}"/>
+      <rect x="64" y="18" width="110" height="7" rx="3" fill="${EQUIP}"/>
+      <circle cx="164" cy="28" r="6" fill="${EQUIP_DARK}" stroke="${EQUIP}" stroke-width="2"/>
+      <!-- Banco y rodillos -->
+      <rect x="132" y="124" width="60" height="9" rx="4" fill="${EQUIP}"/>
+      <rect x="156" y="133" width="8" height="33" fill="${EQUIP}"/>
+      <rect x="122" y="108" width="20" height="7" rx="3.5" fill="${EQUIP}"/>
+      <!-- Persona sentada -->
+      <circle cx="164" cy="70" r="10" fill="${EQUIP_DARK}" stroke="${BODY}" stroke-width="2.5"/>
+      <path d="M164,82 L162,123 L136,123 L136,160" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Movimiento barra + brazos -->
+      <g class="anim-move" style="${GLOW}">
+        <line x1="164" y1="34" x2="164" y2="52" stroke="${ACC}" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.7"/>
+        <line x1="126" y1="52" x2="202" y2="52" stroke="${ACC}" stroke-width="4" stroke-linecap="round"/>
+        <path d="M134,52 L144,82 L164,88 L184,82 L194,52" fill="none" stroke="${ACC}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <animateTransform attributeName="transform" type="translate" values="0,0;0,28;0,0" dur="3s" repeatCount="indefinite"/>
+      </g>
+      ${arrowDown(222, 54, 96)}
+    `,
+
+    seated_row: () => `
+      <!-- Polea baja -->
+      <rect x="52" y="96" width="9" height="70" rx="3" fill="${EQUIP}"/>
+      <circle cx="66" cy="122" r="7" fill="${EQUIP_DARK}" stroke="${EQUIP}" stroke-width="2"/>
+      <!-- Apoyo pies y banco -->
+      <line x1="92" y1="166" x2="92" y2="128" stroke="${EQUIP}" stroke-width="5" stroke-linecap="round"/>
+      <rect x="160" y="132" width="66" height="9" rx="4" fill="${EQUIP}"/>
+      <rect x="188" y="141" width="8" height="25" fill="${EQUIP}"/>
+      <!-- Persona -->
+      <circle cx="192" cy="70" r="10" fill="${EQUIP_DARK}" stroke="${BODY}" stroke-width="2.5"/>
+      <path d="M192,82 L190,130 L138,136 L96,136" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Cable y tirón -->
+      <g class="anim-move" style="${GLOW}">
+        <line x1="73" y1="122" x2="126" y2="112" stroke="${ACC}" stroke-width="1.6" stroke-dasharray="3 2" opacity="0.75"/>
+        <line x1="126" y1="103" x2="126" y2="121" stroke="${ACC}" stroke-width="4" stroke-linecap="round"/>
+        <path d="M190,90 L160,104 L126,112" fill="none" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <animateTransform attributeName="transform" type="translate" values="0,0;28,0;0,0" dur="2.9s" repeatCount="indefinite"/>
+      </g>
+      ${arrowRight(116, 162, 74)}
+    `,
+
+    chest_press: () => `
+      <!-- Marco polea -->
+      <rect x="64" y="24" width="9" height="142" rx="3" fill="${EQUIP}"/>
+      <circle cx="77" cy="90" r="6" fill="${EQUIP_DARK}" stroke="${EQUIP}" stroke-width="2"/>
+      <!-- Persona de pie / leve zancada -->
+      <circle cx="144" cy="54" r="10" fill="${EQUIP_DARK}" stroke="${BODY}" stroke-width="2.5"/>
+      <path d="M142,66 L136,114 L118,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M136,114 L158,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round"/>
+      <!-- Brazo empujando -->
+      <g class="anim-move" style="${GLOW}">
+        <line x1="83" y1="90" x2="176" y2="90" stroke="${ACC}" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.6"/>
+        <path d="M140,78 L164,86 L186,86" fill="none" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="188" cy="86" r="4.5" fill="${ACC}"/>
+        <animateTransform attributeName="transform" type="translate" values="-18,0;22,0;-18,0" dur="2.8s" repeatCount="indefinite"/>
+      </g>
+      ${arrowRight(166, 226, 62)}
+    `,
+
+    tricep_pushdown: () => `
+      <!-- Torre polea alta -->
+      <rect x="86" y="18" width="9" height="148" rx="3" fill="${EQUIP}"/>
+      <rect x="86" y="18" width="70" height="7" rx="3" fill="${EQUIP}"/>
+      <circle cx="146" cy="28" r="6" fill="${EQUIP_DARK}" stroke="${EQUIP}" stroke-width="2"/>
+      <!-- Persona -->
+      <circle cx="176" cy="56" r="10" fill="${EQUIP_DARK}" stroke="${BODY}" stroke-width="2.5"/>
+      <path d="M174,68 L178,116 L172,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M178,116 L192,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round"/>
+      <!-- Brazo superior fijo -->
+      <line x1="172" y1="78" x2="162" y2="108" stroke="${BODY}" stroke-width="4.5" stroke-linecap="round"/>
+      <!-- Antebrazo + cuerda -->
+      <g class="anim-move" style="${GLOW}">
+        <line x1="146" y1="34" x2="144" y2="96" stroke="${ACC}" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.7"/>
+        <path d="M162,108 L142,98" fill="none" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="142" cy="98" r="4" fill="${ACC}"/>
+        <animateTransform attributeName="transform" type="rotate" values="0 162 108;-52 162 108;0 162 108" dur="2.5s" repeatCount="indefinite"/>
+      </g>
+      ${arrowDown(118, 86, 134)}
+    `,
+
+    ab_crunch: () => `
+      <!-- Riel curvo -->
+      <path d="M74,152 Q165,164 246,72" fill="none" stroke="${EQUIP}" stroke-width="6" stroke-linecap="round"/>
+      <line x1="232" y1="88" x2="232" y2="164" stroke="${EQUIP}" stroke-width="5" stroke-linecap="round"/>
+      <line x1="112" y1="156" x2="112" y2="164" stroke="${EQUIP}" stroke-width="5"/>
+      <!-- Manillar -->
+      <line x1="232" y1="74" x2="210" y2="68" stroke="${EQUIP}" stroke-width="4" stroke-linecap="round"/>
+      <!-- Torso apoyado -->
+      <circle cx="196" cy="58" r="9.5" fill="${EQUIP_DARK}" stroke="${BODY}" stroke-width="2.5"/>
+      <path d="M196,68 L210,70" stroke="${BODY}" stroke-width="4" stroke-linecap="round"/>
+      <!-- Cojín rodillas + core animado -->
+      <g class="anim-move" style="${GLOW}">
+        <path d="M188,74 Q152,96 130,126 L104,132" fill="none" stroke="${ACC}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="118" y="128" width="24" height="8" rx="4" fill="${EQUIP}" stroke="${ACC}" stroke-width="1.2"/>
+        <animateTransform attributeName="transform" type="translate" values="0,0;26,-22;0,0" dur="2.8s" repeatCount="indefinite"/>
+      </g>
+      ${arrowUp(112, 118, 88)}
+    `,
+
+    bulgarian_split: () => `
+      <!-- Banco trasero -->
+      <rect x="74" y="122" width="44" height="9" rx="4" fill="${EQUIP}"/>
+      <rect x="82" y="131" width="6" height="35" fill="${EQUIP}"/>
+      <rect x="106" y="131" width="6" height="35" fill="${EQUIP}"/>
+      <!-- Persona -->
+      <g class="anim-move">
+        <circle cx="164" cy="48" r="10" fill="${EQUIP_DARK}" stroke="${BODY}" stroke-width="2.5"/>
+        <path d="M164,60 L156,102" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round"/>
+        <!-- Pierna trasera -->
+        <path d="M156,102 L126,124 L98,118" fill="none" stroke="${BODY}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+        <!-- Pierna delantera destacada -->
+        <path d="M156,102 L192,116 L192,162" fill="none" stroke="${ACC}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" style="${GLOW}"/>
+        <animateTransform attributeName="transform" type="translate" values="0,-6;0,18;0,-6" dur="3.1s" repeatCount="indefinite"/>
+      </g>
+      ${arrowDown(226, 62, 112)}
+    `,
+
+    leg_curl: () => `
+      <!-- Polea baja -->
+      <rect x="44" y="114" width="8" height="52" rx="3" fill="${EQUIP}"/>
+      <circle cx="56" cy="146" r="6" fill="${EQUIP_DARK}" stroke="${EQUIP}" stroke-width="2"/>
+      <!-- Colchoneta / banco -->
+      <rect x="106" y="126" width="136" height="9" rx="4" fill="${EQUIP}"/>
+      <rect x="122" y="135" width="7" height="31" fill="${EQUIP}"/>
+      <rect x="218" y="135" width="7" height="31" fill="${EQUIP}"/>
+      <!-- Torso acostado -->
+      <circle cx="232" cy="112" r="9.5" fill="${EQUIP_DARK}" stroke="${BODY}" stroke-width="2.5"/>
+      <path d="M222,118 L156,120" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round"/>
+      <!-- Pierna femoral animada -->
+      <g class="anim-move" style="${GLOW}">
+        <line x1="62" y1="146" x2="102" y2="118" stroke="${ACC}" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.7"/>
+        <path d="M156,120 L102,118" fill="none" stroke="${ACC}" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="102" cy="118" r="4" fill="${ACC}"/>
+        <animateTransform attributeName="transform" type="rotate" values="0 156 120;68 156 120;0 156 120" dur="2.9s" repeatCount="indefinite"/>
+      </g>
+      ${arrowUp(98, 108, 66)}
+    `,
+
+    glute_kickback: () => `
+      <!-- Polea baja -->
+      <rect x="64" y="102" width="8" height="64" rx="3" fill="${EQUIP}"/>
+      <circle cx="76" cy="150" r="6" fill="${EQUIP_DARK}" stroke="${EQUIP}" stroke-width="2"/>
+      <!-- Persona apoyada -->
+      <circle cx="144" cy="58" r="10" fill="${EQUIP_DARK}" stroke="${BODY}" stroke-width="2.5"/>
+      <path d="M138,68 L112,86 L72,96" fill="none" stroke="${BODY}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M138,68 L154,108 L152,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Patada glúteo -->
+      <g class="anim-move" style="${GLOW}">
+        <line x1="82" y1="150" x2="162" y2="152" stroke="${ACC}" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.65"/>
+        <path d="M154,108 L178,148" fill="none" stroke="${ACC}" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="178" cy="148" r="4" fill="${ACC}"/>
+        <animateTransform attributeName="transform" type="rotate" values="0 154 108;-48 154 108;0 154 108" dur="2.7s" repeatCount="indefinite"/>
+      </g>
+      ${arrowUp(216, 134, 92)}
+    `,
+
+    hanging_knee: () => `
+      <!-- Barra de puerta -->
+      <rect x="74" y="20" width="172" height="7" rx="3.5" fill="${EQUIP}"/>
+      <rect x="74" y="20" width="7" height="146" fill="${EQUIP}" opacity="0.5"/>
+      <rect x="239" y="20" width="7" height="146" fill="${EQUIP}" opacity="0.5"/>
+      <!-- Brazos y torso -->
+      <circle cx="160" cy="54" r="10" fill="${EQUIP_DARK}" stroke="${BODY}" stroke-width="2.5"/>
+      <path d="M134,26 L142,58 L160,64 L178,58 L186,26" fill="none" stroke="${BODY}" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="160" y1="64" x2="160" y2="104" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round"/>
+      <!-- Rodillas elevándose -->
+      <g class="anim-move" style="${GLOW}">
+        <path d="M160,104 L164,132 L158,154" fill="none" stroke="${ACC}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <animateTransform attributeName="transform" type="rotate" values="0 160 104;-74 160 104;0 160 104" dur="2.8s" repeatCount="indefinite"/>
+      </g>
+      ${arrowUp(214, 132, 82)}
+    `,
+
+    treadmill: () => `
+      <!-- Caminadora -->
+      <path d="M74,148 L226,148 L236,162 L64,162 Z" fill="${EQUIP_DARK}" stroke="${EQUIP}" stroke-width="2"/>
+      <line x1="214" y1="148" x2="226" y2="70" stroke="${EQUIP}" stroke-width="6" stroke-linecap="round"/>
+      <line x1="200" y1="70" x2="234" y2="66" stroke="${EQUIP}" stroke-width="5" stroke-linecap="round"/>
+      <!-- Cinta animada -->
+      <line x1="86" y1="155" x2="212" y2="155" stroke="${ACC}" stroke-width="2" stroke-dasharray="10 12" opacity="0.8">
+        <animate attributeName="stroke-dashoffset" values="0;44" dur="1.6s" repeatCount="indefinite"/>
+      </line>
+      <!-- Persona caminando suave -->
+      <g class="anim-move">
+        <circle cx="152" cy="52" r="10" fill="${EQUIP_DARK}" stroke="${BODY}" stroke-width="2.5"/>
+        <path d="M152,64 L148,104" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M150,74 L168,92 L182,86" fill="none" stroke="${BODY}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M148,104 L126,144" fill="none" stroke="${ACC}" stroke-width="5" stroke-linecap="round" style="${GLOW}"/>
+        <path d="M148,104 L172,144" fill="none" stroke="${BODY}" stroke-width="5" stroke-linecap="round"/>
+        <animateTransform attributeName="transform" type="translate" values="0,0;0,-4;0,0" dur="1.1s" repeatCount="indefinite"/>
+      </g>
+      ${arrowRight(96, 146, 86)}
+    `,
+
+    pullup: () => `
+      <!-- Barra de puerta -->
+      <rect x="74" y="20" width="172" height="7" rx="3.5" fill="${EQUIP}"/>
+      <rect x="74" y="20" width="7" height="146" fill="${EQUIP}" opacity="0.45"/>
+      <rect x="239" y="20" width="7" height="146" fill="${EQUIP}" opacity="0.45"/>
+      <!-- Cuerpo subiendo -->
+      <g class="anim-move" style="${GLOW}">
+        <circle cx="160" cy="68" r="10" fill="${EQUIP_DARK}" stroke="${ACC}" stroke-width="2.5"/>
+        <path d="M132,26 L138,62 L160,80 L182,62 L188,26" fill="none" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M160,80 L160,126 L154,158" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <animateTransform attributeName="transform" type="translate" values="0,10;0,-20;0,10" dur="3.1s" repeatCount="indefinite"/>
+      </g>
+      ${arrowUp(216, 106, 56)}
+    `,
+
+    facepull: () => `
+      <!-- Polea alta -->
+      <rect x="64" y="18" width="9" height="148" rx="3" fill="${EQUIP}"/>
+      <circle cx="78" cy="52" r="6" fill="${EQUIP_DARK}" stroke="${EQUIP}" stroke-width="2"/>
+      <!-- Persona de pie -->
+      <circle cx="182" cy="58" r="10" fill="${EQUIP_DARK}" stroke="${BODY}" stroke-width="2.5"/>
+      <path d="M182,70 L180,116 L168,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M180,116 L196,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round"/>
+      <!-- Tirón hacia rostro -->
+      <g class="anim-move" style="${GLOW}">
+        <line x1="84" y1="52" x2="142" y2="56" stroke="${ACC}" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.7"/>
+        <path d="M182,78 L162,64 L142,56" fill="none" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="142" cy="56" r="4" fill="${ACC}"/>
+        <animateTransform attributeName="transform" type="translate" values="-16,0;18,0;-16,0" dur="2.6s" repeatCount="indefinite"/>
+      </g>
+      ${arrowRight(114, 158, 38)}
+    `,
+
+    bicep_curl: () => `
+      <!-- Polea baja -->
+      <rect x="74" y="96" width="9" height="70" rx="3" fill="${EQUIP}"/>
+      <circle cx="88" cy="148" r="6" fill="${EQUIP_DARK}" stroke="${EQUIP}" stroke-width="2"/>
+      <!-- Persona -->
+      <circle cx="176" cy="52" r="10" fill="${EQUIP_DARK}" stroke="${BODY}" stroke-width="2.5"/>
+      <path d="M176,64 L176,114 L168,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M176,114 L186,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round"/>
+      <line x1="176" y1="74" x2="164" y2="108" stroke="${BODY}" stroke-width="4.5" stroke-linecap="round"/>
+      <!-- Antebrazo curling -->
+      <g class="anim-move" style="${GLOW}">
+        <line x1="94" y1="148" x2="132" y2="118" stroke="${ACC}" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.7"/>
+        <path d="M164,108 L132,118" fill="none" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="132" cy="118" r="4" fill="${ACC}"/>
+        <animateTransform attributeName="transform" type="rotate" values="0 164 108;62 164 108;0 164 108" dur="2.7s" repeatCount="indefinite"/>
+      </g>
+      ${arrowUp(118, 114, 72)}
+    `,
+
+    lateral_raise: () => `
+      <!-- Vista frontal + polea baja -->
+      <rect x="72" y="106" width="8" height="60" rx="3" fill="${EQUIP}"/>
+      <circle cx="84" cy="150" r="6" fill="${EQUIP_DARK}" stroke="${EQUIP}" stroke-width="2"/>
+      <!-- Persona frontal -->
+      <circle cx="160" cy="48" r="10" fill="${EQUIP_DARK}" stroke="${BODY}" stroke-width="2.5"/>
+      <path d="M160,60 L160,112" stroke="${BODY}" stroke-width="6" stroke-linecap="round"/>
+      <path d="M160,112 L148,162" fill="none" stroke="${BODY}" stroke-width="5" stroke-linecap="round"/>
+      <path d="M160,112 L172,162" fill="none" stroke="${BODY}" stroke-width="5" stroke-linecap="round"/>
+      <path d="M148,72 L134,116" stroke="${BODY}" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+      <!-- Brazo derecho elevándose -->
+      <g class="anim-move" style="${GLOW}">
+        <line x1="90" y1="150" x2="178" y2="120" stroke="${ACC}" stroke-width="1.3" stroke-dasharray="3 2" opacity="0.45"/>
+        <path d="M172,72 L192,116" fill="none" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="192" cy="116" r="4" fill="${ACC}"/>
+        <animateTransform attributeName="transform" type="rotate" values="0 172 72;-72 172 72;0 172 72" dur="2.9s" repeatCount="indefinite"/>
+      </g>
+      ${arrowUp(226, 114, 68)}
+    `,
+
+    oblique_twist: () => `
+      <!-- Riel curvo -->
+      <path d="M84,148 Q162,162 238,76" fill="none" stroke="${EQUIP}" stroke-width="6" stroke-linecap="round"/>
+      <line x1="226" y1="90" x2="226" y2="164" stroke="${EQUIP}" stroke-width="5" stroke-linecap="round"/>
+      <!-- Torso rotando -->
+      <circle cx="190" cy="54" r="9.5" fill="${EQUIP_DARK}" stroke="${BODY}" stroke-width="2.5"/>
+      <line x1="192" y1="64" x2="210" y2="72" stroke="${BODY}" stroke-width="4" stroke-linecap="round"/>
+      <!-- Oblicuos animados -->
+      <g class="anim-move" style="${GLOW}">
+        <path d="M186,70 C158,92 146,118 122,130" fill="none" stroke="${ACC}" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="122" cy="130" rx="14" ry="7" fill="${EQUIP_DARK}" stroke="${ACC}" stroke-width="1.6"/>
+        <animateTransform attributeName="transform" type="translate" values="-8,6;28,-22;-8,6" dur="2.8s" repeatCount="indefinite"/>
+      </g>
+      <path d="M112,92 A26,18 0 0,1 156,82" fill="none" stroke="${ACC}" stroke-width="2" stroke-dasharray="3 3" opacity="0.85"/>
+    `,
+
+    shoulder_press: () => `
+      <!-- Polea baja -->
+      <rect x="74" y="106" width="8" height="60" rx="3" fill="${EQUIP}"/>
+      <circle cx="86" cy="150" r="6" fill="${EQUIP_DARK}" stroke="${EQUIP}" stroke-width="2"/>
+      <!-- Persona -->
+      <circle cx="160" cy="68" r="10" fill="${EQUIP_DARK}" stroke="${BODY}" stroke-width="2.5"/>
+      <path d="M160,80 L160,122 L146,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M160,122 L174,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round"/>
+      <!-- Brazos empujando sobre cabeza -->
+      <g class="anim-move" style="${GLOW}">
+        <line x1="92" y1="150" x2="140" y2="70" stroke="${ACC}" stroke-width="1.3" stroke-dasharray="3 2" opacity="0.45"/>
+        <path d="M160,88 L138,88 L138,66" fill="none" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M160,88 L182,88 L182,66" fill="none" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="138" cy="64" r="4" fill="${ACC}"/>
+        <circle cx="182" cy="64" r="4" fill="${ACC}"/>
+        <animateTransform attributeName="transform" type="translate" values="0,8;0,-26;0,8" dur="2.9s" repeatCount="indefinite"/>
+      </g>
+      ${arrowUp(216, 86, 40)}
+    `,
+
+    rdl: () => `
+      <!-- Polea baja -->
+      <rect x="64" y="106" width="8" height="60" rx="3" fill="${EQUIP}"/>
+      <circle cx="76" cy="148" r="6" fill="${EQUIP_DARK}" stroke="${EQUIP}" stroke-width="2"/>
+      <!-- Piernas semiflexionadas fijas -->
+      <path d="M174,116 L180,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M174,116 L160,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round" opacity="0.75"/>
+      <!-- Bisagra cadera -->
+      <g class="anim-move" style="${GLOW}">
+        <line x1="174" y1="116" x2="154" y2="68" stroke="${ACC}" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="148" cy="56" r="10" fill="${EQUIP_DARK}" stroke="${ACC}" stroke-width="2.5"/>
+        <path d="M158,76 L134,118" fill="none" stroke="${BODY}" stroke-width="4" stroke-linecap="round"/>
+        <line x1="82" y1="148" x2="134" y2="118" stroke="${ACC}" stroke-width="1.6" stroke-dasharray="3 2" opacity="0.7"/>
+        <animateTransform attributeName="transform" type="rotate" values="0 174 116;-48 174 116;0 174 116" dur="3.2s" repeatCount="indefinite"/>
+      </g>
+      ${arrowLeft(142, 100, 44)}
+    `,
+
+    plank: () => `
+      <!-- Colchoneta -->
+      <rect x="54" y="156" width="212" height="7" rx="3.5" fill="${EQUIP}"/>
+      <!-- Línea de alineación -->
+      <line x1="90" y1="110" x2="236" y2="144" stroke="${ACC}" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.5"/>
+      <!-- Cuerpo en plancha -->
+      <g class="anim-move" style="${GLOW}">
+        <circle cx="84" cy="108" r="9.5" fill="${EQUIP_DARK}" stroke="${BODY}" stroke-width="2.5"/>
+        <path d="M94,116 L100,152 L124,152" fill="none" stroke="${BODY}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="96" y1="116" x2="226" y2="140" stroke="${ACC}" stroke-width="6" stroke-linecap="round"/>
+        <line x1="226" y1="140" x2="232" y2="154" stroke="${BODY}" stroke-width="4.5" stroke-linecap="round"/>
+        <animateTransform attributeName="transform" type="translate" values="0,0;0,-2;0,0" dur="2.6s" repeatCount="indefinite"/>
+      </g>
+      <!-- Pulso de core -->
+      <circle cx="158" cy="128" r="8" fill="none" stroke="${ACC}" stroke-width="1.5" opacity="0.7">
+        <animate attributeName="r" values="6;15;6" dur="2.6s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.75;0.1;0.75" dur="2.6s" repeatCount="indefinite"/>
+      </circle>
+    `
+  };
+
+  function getPreview(exId, fallbackName) {
+    if (exId && Object.prototype.hasOwnProperty.call(PREVIEWS, exId)) {
+      return clonePreview(PREVIEWS[exId]);
+    }
+
+    const norm = normalizeText(fallbackName || exId);
+    for (let i = 0; i < KEYWORD_RULES.length; i++) {
+      if (KEYWORD_RULES[i].re.test(norm)) {
+        return clonePreview(PREVIEWS[KEYWORD_RULES[i].ref]);
+      }
+    }
+
+    return clonePreview(GENERIC_FALLBACK);
+  }
+
+  function renderPreviewHTML(preview, title) {
+    const p = preview || GENERIC_FALLBACK;
+    const svgBuilder = SVG_BUILDERS[p.svgType] || SVG_BUILDERS.chest_press;
+    const safeTitle = escapeHTML(title || p.primary || "Vista previa del ejercicio");
+    const svgMarkup = svgShell(safeTitle, svgBuilder(), p.tempo);
+
+    const secondaryChips = (Array.isArray(p.secondary) ? p.secondary : [])
+      .map(
+        (m) =>
+          `<span class="preview-chip" style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11.5px;color:var(--text-secondary,#cbd5e1);background:var(--bg-input,rgba(255,255,255,0.05));border:1px solid var(--border,rgba(148,163,184,0.18));">${escapeHTML(m)}</span>`
+      )
+      .join("");
+
+    const stepsHTML = (Array.isArray(p.steps) ? p.steps : [])
+      .map(
+        (step, idx) =>
+          `<li style="display:flex;gap:10px;align-items:flex-start;margin:0;padding:8px 10px;border-radius:10px;background:var(--bg-input,rgba(255,255,255,0.03));border:1px solid var(--border,rgba(148,163,184,0.12));">
+             <span style="flex:0 0 22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;color:#0b0e14;background:var(--accent,#4ade80);">${idx + 1}</span>
+             <span style="font-size:13px;line-height:1.42;color:var(--text-primary,#f1f5f9);">${escapeHTML(step)}</span>
+           </li>`
+      )
+      .join("");
+
+    const avoidHTML = p.avoid
+      ? `<div class="preview-avoid" style="margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(251,113,133,0.08);border:1px solid rgba(251,113,133,0.28);font-size:12.5px;line-height:1.4;color:#fecdd3;">
+           <strong style="color:#fb7185;margin-right:6px;">Evita:</strong>${escapeHTML(p.avoid)}
+         </div>`
+      : "";
+
+    return `
+      <div class="buff-preview" style="display:flex;flex-direction:column;gap:12px;color:var(--text-primary,#f1f5f9);">
+        <div class="preview-stage" style="width:100%;overflow:hidden;border-radius:12px;">
+          ${svgMarkup}
+        </div>
+        <div class="preview-meta" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+          <span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:600;color:var(--accent,#4ade80);background:rgba(74,222,128,0.12);border:1px solid rgba(74,222,128,0.32);">
+            ${escapeHTML(p.primary)}
+          </span>
+          <span style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11.5px;color:var(--text-muted,#94a3b8);background:var(--bg-input,rgba(255,255,255,0.04));border:1px solid var(--border,rgba(148,163,184,0.16));">
+            Tempo: ${escapeHTML(p.tempo || "3-1-1")}
+          </span>
+          ${secondaryChips}
+        </div>
+        <ol class="preview-steps" style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;">
+          ${stepsHTML}
+        </ol>
+        ${avoidHTML}
+      </div>
+    `.trim();
+  }
+
+  global.BuffPreviews = {
+    getPreview,
+    renderPreviewHTML
+  };
+})(window);

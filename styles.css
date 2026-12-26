@@ -1659,3 +1659,219 @@ canvas#weightChart {
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
+/* Hydration Tracker */
+.hydration-box {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  background: rgba(11, 14, 20, 0.65);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+}
+
+/* Exercise Preview Button & Modal */
+.ex-actions-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.btn-preview {
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(11, 14, 20, 0.72);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.btn-preview:hover {
+  border-color: var(--accent-border);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.modal.modal-wide {
+  max-width: 500px;
+}
+
+.ex-preview-svg-wrap {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #0b0e14;
+  margin-bottom: 12px;
+  display: grid;
+  place-items: center;
+}
+
+.ex-preview-svg-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.anim-move {
+  animation: buffPulseMove 2.2s ease-in-out infinite alternate;
+}
+
+@keyframes buffPulseMove {
+  from { transform: translateY(0); }
+  to { transform: translateY(-3px); }
+}
+
+/* Streak & Weekly Summary Strip */
+.streak-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+@media (max-width: 520px) {
+  .streak-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.streak-item {
+  padding: 10px 11px;
+  border-radius: 12px;
+  background: rgba(11, 14, 20, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.045);
+}
+
+.streak-label {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.streak-val {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-top: 2px;
+  line-height: 1.15;
+}
+
+.streak-val.accent {
+  color: var(--accent);
+}
+
+/* Vital Signs Extras inside Watch Card */
+.vitals-section {
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px solid rgba(255, 255, 255, 0.055);
+}
+
+.vitals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.vitals-trends {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+@media (max-width: 480px) {
+  .vitals-trends {
+    grid-template-columns: 1fr;
+  }
+}
+
+.vitals-trend-box {
+  padding: 8px 10px;
+  border-radius: 11px;
+  background: rgba(11, 14, 20, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.045);
+}
+
+.vitals-trend-label {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.watch-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 11px;
+}
+
+/* Personal Records (PRs) */
+.pr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 8px;
+}
+
+.pr-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: rgba(11, 14, 20, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.045);
+}
+
+.pr-name {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.25;
+}
+
+.pr-val {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* Weekly Shopping List */
+.shopping-list {
+  display: grid;
+  gap: 7px;
+  max-height: 290px;
+  overflow-y: auto;
+}
+
+.shopping-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: rgba(11, 14, 20, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.045);
+  font-size: 12.5px;
+}
+
+.shopping-item label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: var(--text-primary);
+}
+
+

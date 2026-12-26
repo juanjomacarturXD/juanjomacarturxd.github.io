@@ -443,9 +443,15 @@
                 ${resolved.unavailable ? `<span class="badge badge-amber">Equipo no disponible</span>` : ""}
               </div>
             </div>
-            <button type="button" class="check-circle ${isDone ? "checked" : ""}" data-action="toggle-done" data-ex-id="${ex.id}" aria-label="Marcar ejercicio completado">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            </button>
+            <div class="ex-actions-top">
+              <button type="button" class="btn-preview" data-action="open-preview" data-ex-id="${ex.id}" data-ex-name="${escapeHtml(resolved.name)}" aria-label="Ver guía visual del ejercicio">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                Guía
+              </button>
+              <button type="button" class="check-circle ${isDone ? "checked" : ""}" data-action="toggle-done" data-ex-id="${ex.id}" aria-label="Marcar ejercicio completado">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+            </div>
           </div>
 
           ${unavailBanner}
@@ -524,6 +530,32 @@
         startRestTimer(parseInt(btn.dataset.seconds, 10) || 90, btn.dataset.label || "Descanso");
       });
     });
+
+    list.querySelectorAll('[data-action="open-preview"]').forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openExercisePreview(btn.dataset.exId, btn.dataset.exName);
+      });
+    });
+  }
+
+  /* Modal de Preview Visual del Ejercicio */
+  const previewModal = document.getElementById("preview-modal");
+  function openExercisePreview(exId, title) {
+    if (!window.BuffPreviews || !previewModal) return;
+    const preview = window.BuffPreviews.getPreview(exId, title);
+    document.getElementById("preview-modal-title").textContent = title || "Guía del ejercicio";
+    document.getElementById("preview-modal-body").innerHTML = window.BuffPreviews.renderPreviewHTML(preview, title);
+    previewModal.classList.add("open");
+  }
+  function closePreviewModal() {
+    if (previewModal) previewModal.classList.remove("open");
+  }
+  const btnClosePreview = document.getElementById("btn-close-preview");
+  if (btnClosePreview) btnClosePreview.addEventListener("click", closePreviewModal);
+  if (previewModal) {
+    previewModal.addEventListener("click", (e) => {
+      if (e.target === previewModal) closePreviewModal();
+    });
   }
 
   document.getElementById("btn-reset-today-checks").addEventListener("click", () => {
@@ -540,6 +572,8 @@
     if (!day) return;
     const dayChecks = rutinasLog.completedByDay[day.id] || {};
     const recordedWeights = [];
+    let newPRs = 0;
+    if (!rutinasLog.prs || typeof rutinasLog.prs !== "object") rutinasLog.prs = {};
 
     day.exercises.forEach((ex) => {
       const resolved = resolveExercise(ex);
@@ -547,6 +581,19 @@
       if (draft !== undefined && draft !== "") {
         rutinasLog.previousWeights[resolved.resolvedKey] = draft;
         recordedWeights.push({ name: resolved.name, kg: draft });
+
+        const numKg = parseFloat(String(draft).replace(",", "."));
+        if (Number.isFinite(numKg) && numKg > 0) {
+          const prevPR = rutinasLog.prs[resolved.resolvedKey];
+          if (!prevPR || numKg > Number(prevPR.kg)) {
+            rutinasLog.prs[resolved.resolvedKey] = {
+              name: resolved.name,
+              kg: numKg,
+              date: todayKey()
+            };
+            newPRs++;
+          }
+        }
         delete rutinasLog.draftWeights[resolved.resolvedKey];
       }
     });
@@ -571,7 +618,11 @@
     rutinasLog.completedByDay[day.id] = {};
     saveRutinas();
     renderWorkoutExercises();
-    showToast(`Sesión ${day.short} guardada (${recordedWeights.length} pesos actualizados)`);
+    showToast(
+      newPRs > 0
+        ? `¡${newPRs} nuevo${newPRs > 1 ? "s PRs" : " PR"} en ${day.short}! Sesión guardada`
+        : `Sesión ${day.short} guardada (${recordedWeights.length} pesos actualizados)`
+    );
   });
 
   function renderWorkoutModule() {
@@ -808,6 +859,15 @@
     sBadge.textContent = `Salmón esta semana: ${salmonCount}/3`;
     sBadge.className = "badge tabular " + (salmonCount > 3 ? "badge-danger" : "badge-amber");
 
+    // Tracker de hidratación (agua)
+    const aguaMl = Math.max(0, Number(dayLog.aguaMl) || 0);
+    const waterGoalMl = 3000;
+    const waterPct = Math.min(100, Math.round((aguaMl / waterGoalMl) * 100));
+    const hText = document.getElementById("hydration-text");
+    const hBar = document.getElementById("hydration-bar");
+    if (hText) hText.textContent = `${(aguaMl / 1000).toFixed(2)} / ${(waterGoalMl / 1000).toFixed(1)} L`;
+    if (hBar) hBar.style.width = `${waterPct}%`;
+
     document.querySelectorAll('[data-action="toggle-meal"]').forEach((btn) => {
       btn.addEventListener("click", () => {
         const slotId = btn.dataset.slotId;
@@ -842,6 +902,72 @@
     currentMealDate = toDateKey(d);
     renderMealsModule();
   });
+
+  /* Hidratación (+250 ml / −250 ml) */
+  function adjustWater(deltaMl) {
+    const dayLog = ensureMealDay(currentMealDate);
+    const current = Math.max(0, Number(dayLog.aguaMl) || 0);
+    dayLog.aguaMl = Math.max(0, Math.min(8000, current + deltaMl));
+    saveComidas();
+    renderMealsModule();
+  }
+  const btnWaterPlus = document.getElementById("btn-water-plus");
+  const btnWaterMinus = document.getElementById("btn-water-minus");
+  if (btnWaterPlus) btnWaterPlus.addEventListener("click", () => adjustWater(250));
+  if (btnWaterMinus) btnWaterMinus.addEventListener("click", () => adjustWater(-250));
+
+  /* Lista de compras semanal (7 días) */
+  const shoppingModal = document.getElementById("shopping-modal");
+  function buildWeeklyShoppingItems() {
+    const dayLog = ensureMealDay(currentMealDate);
+    const counts = new Map();
+    MEAL_SLOTS.forEach((slot) => {
+      const optIdx = (dayLog.options[slot.id] ?? 0) % slot.options.length;
+      const opt = slot.options[optIdx];
+      (opt.ingredients || []).forEach((ing) => {
+        counts.set(ing, (counts.get(ing) || 0) + 7);
+      });
+    });
+    return Array.from(counts.entries()).map(([name, times]) => ({ name, times }));
+  }
+
+  function openShoppingModal() {
+    if (!shoppingModal) return;
+    const items = buildWeeklyShoppingItems();
+    const listEl = document.getElementById("shopping-list");
+    listEl.innerHTML = items.map((it) => `
+      <div class="shopping-item">
+        <label>
+          <input type="checkbox" style="accent-color:var(--accent);width:15px;height:15px;" />
+          <span>${escapeHtml(it.name)}</span>
+        </label>
+        <span class="badge tabular">${it.times}× / sem</span>
+      </div>
+    `).join("");
+    shoppingModal.classList.add("open");
+  }
+  const btnOpenShopping = document.getElementById("btn-open-shopping");
+  const btnCloseShopping = document.getElementById("btn-close-shopping");
+  const btnCopyShopping = document.getElementById("btn-copy-shopping");
+  if (btnOpenShopping) btnOpenShopping.addEventListener("click", openShoppingModal);
+  if (btnCloseShopping) btnCloseShopping.addEventListener("click", () => shoppingModal.classList.remove("open"));
+  if (shoppingModal) {
+    shoppingModal.addEventListener("click", (e) => {
+      if (e.target === shoppingModal) shoppingModal.classList.remove("open");
+    });
+  }
+  if (btnCopyShopping) {
+    btnCopyShopping.addEventListener("click", async () => {
+      const text = "Lista de compras semanal (BuffApp):\n" +
+        buildWeeklyShoppingItems().map((it) => `- ${it.name} (${it.times}x)`).join("\n");
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("Lista copiada al portapapeles");
+      } catch (_) {
+        showToast("No se pudo copiar automáticamente", "error");
+      }
+    });
+  }
 
   /* Integración opcional con Ollama local */
   async function initOllamaFeature() {
@@ -951,9 +1077,78 @@
       ? `Inicio ${startW.toFixed(1)} kg → Meta ${targetW.toFixed(1)} kg`
       : "Registra tu peso inicial para activar la barra de progreso.";
 
-    // Tarjeta Apple Watch SE 3
+    // Racha y resumen semanal (js/calendar.js)
+    const streakCard = document.getElementById("streak-card");
+    const watchMap = safeReadJSON(KEYS.WATCH, {});
+    if (streakCard && window.BuffCalendar) {
+      const streak = window.BuffCalendar.computeStreak(rutinasLog.history, comidasHoy, watchMap);
+      const week = window.BuffCalendar.getWeeklySummary(rutinasLog.history, comidasHoy, watchMap);
+      streakCard.innerHTML = `
+        <div class="streak-strip">
+          <div class="streak-item">
+            <div class="streak-label">Racha actual</div>
+            <div class="streak-val accent tabular">${streak.current} ${streak.current === 1 ? "día" : "días"}</div>
+          </div>
+          <div class="streak-item">
+            <div class="streak-label">Mejor racha</div>
+            <div class="streak-val tabular">${streak.best} d</div>
+          </div>
+          <div class="streak-item">
+            <div class="streak-label">Entrenos (sem)</div>
+            <div class="streak-val tabular">${week.workouts}/4</div>
+          </div>
+          <div class="streak-item">
+            <div class="streak-label">Días activos</div>
+            <div class="streak-val tabular">${week.activeDays}/7</div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Tarjeta Apple Watch SE 3 + Signos Vitales
     if (window.BuffBridge) {
-      window.BuffBridge.renderWatchCard(document.getElementById("watch-card"), config.targets.kcal);
+      const watchCardEl = document.getElementById("watch-card");
+      window.BuffBridge.renderWatchCard(watchCardEl, config.targets.kcal);
+      const openVitBtn = watchCardEl.querySelector('[data-action="open-vitals-modal"]');
+      if (openVitBtn) openVitBtn.addEventListener("click", openVitalsModal);
+      const copyShortcutBtn = watchCardEl.querySelector('[data-action="copy-shortcut-url"]');
+      if (copyShortcutBtn) copyShortcutBtn.addEventListener("click", copyShortcutUrl);
+    }
+
+    // Calendario mensual interactivo (js/calendar.js)
+    if (window.BuffCalendar) {
+      window.BuffCalendar.renderCalendar(
+        document.getElementById("calendar-container"),
+        document.getElementById("calendar-detail"),
+        {
+          rutinasHistory: rutinasLog.history,
+          comidasMap: comidasHoy,
+          pesoHistorial,
+          watchMap,
+          mealSlots: MEAL_SLOTS
+        }
+      );
+    }
+
+    // Récords Personales (PRs)
+    const prList = document.getElementById("pr-list");
+    const prBadge = document.getElementById("pr-count-badge");
+    const prEntries = Object.values(rutinasLog.prs || {}).sort((a, b) => Number(b.kg) - Number(a.kg));
+    if (prBadge) prBadge.textContent = `${prEntries.length} ${prEntries.length === 1 ? "PR" : "PRs"}`;
+    if (prList) {
+      if (!prEntries.length) {
+        prList.innerHTML = `<div class="empty-state" style="grid-column:1/-1;padding:12px;">Guarda una sesión con pesos en Rutina para registrar tus PRs automáticamente.</div>`;
+      } else {
+        prList.innerHTML = prEntries.map((pr) => `
+          <div class="pr-item">
+            <div style="min-width:0;">
+              <div class="pr-name">${escapeHtml(pr.name)}</div>
+              <div style="font-size:10.5px;color:var(--text-muted);">${escapeHtml(formatHumanDate(pr.date))}</div>
+            </div>
+            <div class="pr-val tabular">${Number(pr.kg)} kg</div>
+          </div>
+        `).join("");
+      }
     }
 
     const dateInput = document.getElementById("input-weight-date");
@@ -1447,6 +1642,64 @@
     closeModal();
     showToast("Datos restablecidos");
   });
+
+  /* Modal de registro manual de Signos Vitales / Apple Watch */
+  const vitalsModal = document.getElementById("vitals-modal");
+  function openVitalsModal() {
+    if (!vitalsModal || !window.BuffBridge) return;
+    const today = window.BuffBridge.getTodayWatchMetrics();
+    document.getElementById("vit-kcal").value = today.kcal || "";
+    document.getElementById("vit-min").value = today.min || "";
+    document.getElementById("vit-fc").value = today.fc ?? "";
+    document.getElementById("vit-hrv").value = today.hrv ?? "";
+    document.getElementById("vit-spo2").value = today.spo2 ?? "";
+    document.getElementById("vit-sueno").value = today.sueno ?? "";
+    document.getElementById("vit-pasos").value = today.pasos ?? "";
+    vitalsModal.classList.add("open");
+  }
+  function closeVitalsModal() {
+    if (vitalsModal) vitalsModal.classList.remove("open");
+  }
+  const btnCloseVitals = document.getElementById("btn-close-vitals");
+  if (btnCloseVitals) btnCloseVitals.addEventListener("click", closeVitalsModal);
+  if (vitalsModal) {
+    vitalsModal.addEventListener("click", (e) => {
+      if (e.target === vitalsModal) closeVitalsModal();
+    });
+  }
+
+  const vitalsForm = document.getElementById("vitals-form");
+  if (vitalsForm) {
+    vitalsForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!window.BuffBridge) return;
+      window.BuffBridge.saveManualVitals(todayKey(), {
+        kcal: document.getElementById("vit-kcal").value,
+        min: document.getElementById("vit-min").value,
+        fc: document.getElementById("vit-fc").value,
+        hrv: document.getElementById("vit-hrv").value,
+        spo2: document.getElementById("vit-spo2").value,
+        sueno: document.getElementById("vit-sueno").value,
+        pasos: document.getElementById("vit-pasos").value
+      });
+      if (window.BuffSync) window.BuffSync.schedulePush();
+      closeVitalsModal();
+      renderProgressModule();
+      renderMealsModule();
+      showToast("Signos vitales guardados");
+    });
+  }
+
+  async function copyShortcutUrl() {
+    const base = window.location.origin + window.location.pathname;
+    const url = `${base}?kcal=450&peso=62.4&min=45&fc=62&hrv=58&spo2=98&sueno=7.5&pasos=8200`;
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast("URL de Atajo iOS copiada");
+    } catch (_) {
+      showToast("No se pudo copiar la URL", "error");
+    }
+  }
 
   /* ========================================================================
      10. SINCRONIZACIÓN NUBE (GITHUB GIST PRIVADO)

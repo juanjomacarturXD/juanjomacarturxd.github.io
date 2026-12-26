@@ -1,12 +1,14 @@
 /* BuffApp Service Worker - 100% Offline App Shell */
-const CACHE_NAME = "buffapp-v2.1.0";
+const CACHE_NAME = "buffapp-v2.2.0";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./styles.css",
   "./manifest.json",
   "./js/data.js",
+  "./js/previews.js",
   "./js/bridge.js",
+  "./js/calendar.js",
   "./js/sync.js",
   "./js/app.js",
   "./icons/icon.svg"
