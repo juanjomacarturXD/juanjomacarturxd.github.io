@@ -661,13 +661,77 @@
     });
   }
 
-  /* Modal de Preview Visual del Ejercicio */
+  /* Modal de Preview Visual del Ejercicio (con Pausar / 0.5× Lento) */
   const previewModal = document.getElementById("preview-modal");
+  function applyPreviewSpeed(svgEl, slowMode) {
+    if (!svgEl) return;
+    const anims = svgEl.querySelectorAll("animate, animateTransform, animateMotion");
+    anims.forEach((el) => {
+      if (!el.dataset.baseDur) {
+        const rawDur = el.getAttribute("dur") || "3s";
+        el.dataset.baseDur = rawDur;
+      }
+      const baseNum = parseFloat(el.dataset.baseDur);
+      if (Number.isFinite(baseNum) && baseNum > 0) {
+        const nextDur = slowMode ? baseNum * 2 : baseNum;
+        el.setAttribute("dur", `${nextDur.toFixed(2).replace(/\.00$/, "")}s`);
+      }
+    });
+  }
+
+  function setPreviewPaused(svgEl, paused) {
+    if (!svgEl) return;
+    svgEl.classList.toggle("is-paused", paused);
+    try {
+      if (paused && typeof svgEl.pauseAnimations === "function") svgEl.pauseAnimations();
+      else if (!paused && typeof svgEl.unpauseAnimations === "function") svgEl.unpauseAnimations();
+    } catch (_) { /* noop */ }
+  }
+
   function openExercisePreview(exId, title) {
     if (!window.BuffPreviews || !previewModal) return;
     const preview = window.BuffPreviews.getPreview(exId, title);
+    const bodyEl = document.getElementById("preview-modal-body");
     document.getElementById("preview-modal-title").textContent = title || "Guía del ejercicio";
-    document.getElementById("preview-modal-body").innerHTML = window.BuffPreviews.renderPreviewHTML(preview, title);
+    bodyEl.innerHTML = window.BuffPreviews.renderPreviewHTML(preview, title);
+
+    const svgEl = bodyEl.querySelector(".buff-preview-svg");
+    const playBtn = bodyEl.querySelector('[data-action="toggle-preview-play"]');
+    const speedBtn = bodyEl.querySelector('[data-action="toggle-preview-speed"]');
+
+    const prefersReduced = typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let isPaused = prefersReduced;
+    let isSlow = false;
+
+    if (prefersReduced && svgEl) {
+      setPreviewPaused(svgEl, true);
+    }
+
+    if (playBtn) {
+      playBtn.setAttribute("aria-pressed", String(isPaused));
+      playBtn.classList.toggle("active", isPaused);
+      playBtn.textContent = isPaused ? "Reanudar" : "Pausar";
+      playBtn.addEventListener("click", () => {
+        isPaused = !isPaused;
+        setPreviewPaused(svgEl, isPaused);
+        playBtn.setAttribute("aria-pressed", String(isPaused));
+        playBtn.classList.toggle("active", isPaused);
+        playBtn.textContent = isPaused ? "Reanudar" : "Pausar";
+      });
+    }
+
+    if (speedBtn) {
+      speedBtn.setAttribute("aria-pressed", "false");
+      speedBtn.addEventListener("click", () => {
+        isSlow = !isSlow;
+        applyPreviewSpeed(svgEl, isSlow);
+        speedBtn.setAttribute("aria-pressed", String(isSlow));
+        speedBtn.classList.toggle("active", isSlow);
+        speedBtn.textContent = isSlow ? "1× Normal" : "0.5× Lento";
+      });
+    }
+
     previewModal.classList.add("open");
   }
   function closePreviewModal() {

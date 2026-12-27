@@ -1,6 +1,8 @@
 /* ==========================================================================
    BuffApp · Previsualizaciones visuales offline de ejercicios (js/previews.js)
-   100% offline · Sin dependencias externas · SVG inline con animación sutil
+   100% offline · Sin dependencias externas · SVG biomecánico animado
+   Gimnasio real: Multigimnasio Athletic Advanced 300M + Barra Z curva +
+   Mancuernas ajustables + Banco Scott + Ab riel curvo + Barra puerta + Caminadora
    ========================================================================== */
 
 (function (global) {
@@ -13,7 +15,7 @@
       secondary: ["Bíceps", "Romboides", "Deltoide posterior"],
       tempo: "3-1-1",
       steps: [
-        "Fija muslos bajo el rodillo y sujeta la barra más ancho que los hombros.",
+        "Fija muslos bajo el rodillo de la 300M y sujeta la barra más ancho que los hombros.",
         "Desciende escápulas primero y tira la barra hacia la parte alta del pecho.",
         "Haz pausa de 1 s abajo y sube controlando el estiramiento en 3 s."
       ],
@@ -37,11 +39,11 @@
       secondary: ["Deltoide anterior", "Tríceps"],
       tempo: "3-0-1",
       steps: [
-        "Afirma pies en el suelo, activa el core y retrae ligeramente escápulas.",
-        "Empuja al frente juntando suavemente los brazos sin bloquear codos.",
-        "Controla el regreso hasta sentir un estiramiento cómodo en el pecho."
+        "Siéntate con espalda firme en el respaldo de la 300M y retracción escapular ligera.",
+        "Empuja las palancas al frente en línea horizontal con el pecho sin bloquear codos.",
+        "Controla el regreso hasta sentir un estiramiento cómodo en el pectoral."
       ],
-      avoid: "Encoger los hombros hacia las orejas durante el empuje.",
+      avoid: "Encoger los hombros hacia las orejas o despegar la espalda del respaldo.",
       svgType: "chest_press"
     },
     d1_ext_triceps: {
@@ -61,8 +63,8 @@
       secondary: ["Oblicuos", "Flexores de cadera"],
       tempo: "2-1-2",
       steps: [
-        "Apoya rodillas y antebrazos relajando el cuello sobre el soporte.",
-        "Exhala mientras enroscas la pelvis llevando rodillas hacia el pecho.",
+        "Apoya rodillas en el carro y antebrazos relajando el cuello sobre el soporte.",
+        "Exhala mientras enroscas la pelvis llevando rodillas hacia el pecho por el riel curvo.",
         "Baja en 2 s sin soltar la tensión abdominal al final del riel."
       ],
       avoid: "Tirar con el cuello o usar rebote rápido en el riel.",
@@ -87,11 +89,11 @@
       secondary: ["Glúteos", "Gemelos"],
       tempo: "3-1-1",
       steps: [
-        "Ajusta la tobillera firme y mantén la cadera estable durante la serie.",
-        "Flexiona la rodilla acercando el talón al glúteo de forma fluida.",
+        "De pie en el módulo inferior de la 300M, apoya el muslo firme contra el rodillo.",
+        "Flexiona la rodilla llevando el talón hacia atrás y arriba sin mover la cadera.",
         "Sostén 1 s en contracción y extiende la pierna lentamente en 3 s."
       ],
-      avoid: "Despegar la pelvis o acelerar la bajada perdiendo control.",
+      avoid: "Balancear la cadera hacia adelante o acelerar la bajada perdiendo control.",
       svgType: "leg_curl"
     },
     d2_gluteo_polea: {
@@ -99,8 +101,8 @@
       secondary: ["Isquiotibiales", "Estabilizadores de cadera"],
       tempo: "2-2-1",
       steps: [
-        "Inclina suavemente el torso con apoyo firme y el abdomen activo.",
-        "Lleva la pierna hacia atrás o afuera contrayendo el glúteo con fuerza.",
+        "Inclina suavemente el torso con apoyo firme en la 300M y el abdomen activo.",
+        "Lleva la pierna hacia atrás contrayendo el glúteo con fuerza.",
         "Pausa de 2 s arriba y vuelve lento sin balancear la cadera."
       ],
       avoid: "Arquear la zona lumbar para ganar recorrido extra.",
@@ -111,7 +113,7 @@
       secondary: ["Recto abdominal", "Agarre", "Flexores de cadera"],
       tempo: "2-1-2",
       steps: [
-        "Cuelga con hombros activos (sin hundir el cuello) y piernas juntas.",
+        "Cuelga de la barra de puerta con hombros activos y piernas juntas.",
         "Eleva las rodillas enroscando suavemente la pelvis hacia las costillas.",
         "Desciende despacio frenando por completo cualquier balanceo."
       ],
@@ -137,7 +139,7 @@
       secondary: ["Bíceps", "Core", "Trapecio inferior"],
       tempo: "3-0-1",
       steps: [
-        "Agarra la barra firme y activa escápulas antes de iniciar el tirón.",
+        "Agarra la barra de puerta firme y activa escápulas antes de iniciar el tirón.",
         "Lleva el pecho hacia la barra manteniendo el cuerpo compacto.",
         "Baja en 3 s hasta extender por completo los brazos."
       ],
@@ -149,7 +151,7 @@
       secondary: ["Trapecio medio", "Manguito rotador"],
       tempo: "2-2-1",
       steps: [
-        "Sujeta el agarre alto y da un paso atrás para tensar el cable.",
+        "Sujeta el agarre alto de la 300M y da un paso atrás para tensar el cable.",
         "Tira hacia la frente con codos altos realizando rotación externa.",
         "Mantén 2 s atrás apretando escápulas y vuelve despacio."
       ],
@@ -177,7 +179,7 @@
         "Eleva ambos brazos hacia los lados guiando con el codo hasta la altura del hombro.",
         "Pausa breve arriba y desciende en 3 s sin golpear los muslos ni usar impulso."
       ],
-      avoid: "Encoger los trapecios o balancear la espalda para subir las mancuernas.",
+      avoid: "Encoger los trapecios o subir más arriba de la línea del hombro.",
       svgType: "lateral_raise"
     },
     d3_oblicuos_riel: {
@@ -185,8 +187,8 @@
       secondary: ["Recto abdominal", "Transverso"],
       tempo: "2-1-2",
       steps: [
-        "Coloca las rodillas en diagonal sobre el cojín manteniendo torso estable.",
-        "Gira suavemente la pelvis subiendo en el riel con exhalación controlada.",
+        "Coloca las rodillas en diagonal sobre el cojín del riel manteniendo torso estable.",
+        "Gira suavemente la pelvis subiendo en el riel curvo con exhalación controlada.",
         "Vuelve al punto inicial en 2 s y alterna ambos lados con igual rango."
       ],
       avoid: "Rotar violentamente los hombros o usar inercia lateral.",
@@ -223,11 +225,11 @@
       secondary: ["Tríceps", "Trapecio superior", "Core"],
       tempo: "3-0-1",
       steps: [
-        "Siéntate con espalda firme y lleva las mancuernas ajustables a la altura de las orejas.",
-        "Empuja verticalmente alineando muñecas sobre los codos sin bloquear de golpe.",
+        "Siéntate con espalda firme en el respaldo y lleva las mancuernas ajustables a la altura de las orejas.",
+        "Empuja verticalmente manteniendo antebrazos perpendiculares al suelo sin bloquear de golpe.",
         "Desciende en 3 s manteniendo el abdomen activo y sin arquear la lumbar."
       ],
-      avoid: "Hiperextender la espalda baja o abrir demasiado los codos hacia atrás.",
+      avoid: "Hiperextender la espalda baja o dejar caer los codos demasiado abajo.",
       svgType: "shoulder_press"
     },
     d4_pmr: {
@@ -237,7 +239,7 @@
       steps: [
         "Sujeta la Barra Z curva pegada a los muslos con pies al ancho de cadera.",
         "Con rodillas semiflexionadas, empuja la cadera atrás (bisagra) manteniendo espalda neutra.",
-        "Siente el estiramiento en isquios y empuja el suelo contrayendo glúteos al subir."
+        "Deja bajar la Barra Z vertical rozando muslos y espinillas; sube contrayendo glúteos."
       ],
       avoid: "Redondear la columna lumbar o alejar la Barra Z de las piernas.",
       svgType: "rdl"
@@ -320,12 +322,14 @@
 
   /* ---------- Personaje: Mapache Coach (Dynamicoon Notch) · #78B043 ---------- */
   const ACC = "var(--accent, #78B043)";
-  const GLOW = "filter:drop-shadow(0 0 3px rgba(120,176,67,0.32))";
+  const GLOW = "filter:drop-shadow(0 0 3px rgba(120,176,67,0.34))";
   const FUR = "#737d8c";
   const FUR_DARK = "#1a1f28";
   const CREAM = "#dde4ec";
   const BODY = "#8c96a6";
+  const BODY_DIM = "#667080";
   const EQUIP = "#475569";
+  const EQUIP_LIGHT = "#64748b";
   const EQUIP_DARK = "#1a202c";
 
   function raccoonHead(cx, cy, r = 11.5, facing = "front") {
@@ -333,54 +337,41 @@
     if (facing === "right" || facing === "left") {
       const dir = facing === "left" ? -1 : 1;
       return `<g transform="translate(${cx},${cy}) scale(${dir * s},${s})">
-        <!-- Orejas -->
         <polygon points="-8,-6 -10,-16 -1,-9" fill="${FUR_DARK}" stroke="${FUR}" stroke-width="1"/>
         <polygon points="-7,-7 -8.5,-13 -3,-9" fill="${CREAM}"/>
         <polygon points="1,-8 4,-16 8,-6" fill="${FUR_DARK}" stroke="${FUR}" stroke-width="1"/>
         <polygon points="2.5,-8.5 4.2,-13 6.6,-7.5" fill="${CREAM}"/>
-        <!-- Cabeza base + hocico -->
         <ellipse cx="0" cy="0" rx="11" ry="9.5" fill="${FUR}"/>
         <path d="M5,-1 Q14,0 13.5,3 Q11,6.5 4,5.5 Z" fill="${CREAM}"/>
-        <!-- Antifaz clásico de mapache -->
         <path d="M-4,-3 Q3,-5 9,-1 Q8,4 2,3.5 Q-4,3 -4,-3 Z" fill="${FUR_DARK}"/>
-        <!-- Ojo expresivo -->
         <circle cx="4.5" cy="-0.2" r="2.1" fill="#f8fafc"/>
         <circle cx="5.2" cy="-0.2" r="1.1" fill="#0b0d12"/>
         <circle cx="5.6" cy="-0.7" r="0.45" fill="#ffffff"/>
-        <!-- Nariz -->
         <circle cx="13" cy="2.2" r="1.8" fill="${FUR_DARK}"/>
-        <!-- Banda deportiva verde hoja -->
         <path d="M-10.6,-4.2 Q0,-7.8 10.6,-4.2 L10.2,-2.2 Q0,-5.4 -10.2,-2.2 Z" fill="${ACC}"/>
         <path d="M-10.5,-3.2 L-16,-1.2 M-10.5,-3.2 L-15.5,1.2" stroke="${ACC}" stroke-width="1.6" stroke-linecap="round"/>
       </g>`;
     }
 
-    // Vista frontal icónica (Dynamicoon raccoon)
     return `<g transform="translate(${cx},${cy}) scale(${s})">
-      <!-- Orejas puntiagudas -->
       <polygon points="-10,-4 -12,-16 -2,-9" fill="${FUR_DARK}" stroke="${FUR}" stroke-width="1"/>
       <polygon points="-9,-5.5 -10.2,-13 -4,-9" fill="${CREAM}"/>
       <polygon points="10,-4 12,-16 2,-9" fill="${FUR_DARK}" stroke="${FUR}" stroke-width="1"/>
       <polygon points="9,-5.5 10.2,-13 4,-9" fill="${CREAM}"/>
-      <!-- Cabeza y mejillas crema -->
       <ellipse cx="0" cy="0" rx="12" ry="9.8" fill="${FUR}"/>
       <ellipse cx="-6.8" cy="3.6" rx="4.2" ry="3.2" fill="${CREAM}"/>
       <ellipse cx="6.8" cy="3.6" rx="4.2" ry="3.2" fill="${CREAM}"/>
-      <!-- Antifaz oscuro -->
       <ellipse cx="-5" cy="0" rx="4.4" ry="3.3" fill="${FUR_DARK}"/>
       <ellipse cx="5" cy="0" rx="4.4" ry="3.3" fill="${FUR_DARK}"/>
       <rect x="-3" y="-1.6" width="6" height="3.2" fill="${FUR_DARK}"/>
-      <!-- Ojos con brillo -->
       <circle cx="-4.6" cy="-0.2" r="1.9" fill="#f8fafc"/>
       <circle cx="-4.6" cy="-0.2" r="1.05" fill="#0b0d12"/>
       <circle cx="-4.1" cy="-0.7" r="0.45" fill="#ffffff"/>
       <circle cx="4.6" cy="-0.2" r="1.9" fill="#f8fafc"/>
       <circle cx="4.6" cy="-0.2" r="1.05" fill="#0b0d12"/>
       <circle cx="5.1" cy="-0.7" r="0.45" fill="#ffffff"/>
-      <!-- Hocico crema + nariz -->
       <ellipse cx="0" cy="4.2" rx="4.4" ry="3.1" fill="${CREAM}"/>
       <ellipse cx="0" cy="2.9" rx="2.1" ry="1.4" fill="${FUR_DARK}"/>
-      <!-- Banda deportiva #78B043 -->
       <path d="M-11.4,-4.4 Q0,-8 11.4,-4.4 L10.9,-2.2 Q0,-5.6 -10.9,-2.2 Z" fill="${ACC}"/>
     </g>`;
   }
@@ -390,6 +381,46 @@
       <path d="M0,0 C12,-4 20,-14 26,-16 C30,-17 31,-11 26,-5 C19,3 9,8 0,5 Z" fill="${FUR}"/>
       <path d="M7,-2 L10,5 M14,-7 L18,1 M21,-13 L25,-7" stroke="${FUR_DARK}" stroke-width="3.2" stroke-linecap="round"/>
       <circle cx="27" cy="-12" r="3" fill="${FUR_DARK}"/>
+    </g>`;
+  }
+
+  function musclePulse(cx, cy, r = 9, dur = "3s", kt = "0;0.45;0.55;1") {
+    return `<g>
+      <circle cx="${cx}" cy="${cy}" r="${r * 0.7}" fill="${ACC}" fill-opacity="0.16" stroke="${ACC}" stroke-width="1.2" opacity="0.2">
+        <animate attributeName="r" values="${r * 0.6};${r * 1.15};${r * 1.15};${r * 0.6}" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.18;0.72;0.72;0.18" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+      </circle>
+    </g>`;
+  }
+
+  function weightStack(x, y, w = 22, plates = 5, liftPx = 14, dur = "3s", kt = "0;0.42;0.58;1") {
+    const rows = [];
+    for (let i = 0; i < plates; i++) {
+      rows.push(`<rect x="${x}" y="${y + i * 7}" width="${w}" height="5" rx="1.5" fill="${i === 0 ? EQUIP_LIGHT : EQUIP}" stroke="${EQUIP_DARK}" stroke-width="0.8"/>`);
+    }
+    return `<g>
+      <rect x="${x - 3}" y="${y - 24}" width="${w + 6}" height="${plates * 7 + 30}" rx="3" fill="rgba(15,23,42,0.55)" stroke="${EQUIP}" stroke-width="1"/>
+      <line x1="${x + w / 2}" y1="${y - 22}" x2="${x + w / 2}" y2="${y + plates * 7 + 4}" stroke="${EQUIP_DARK}" stroke-width="2"/>
+      <g>
+        ${rows.join("")}
+        <animateTransform attributeName="transform" type="translate" values="0,0;0,-${liftPx};0,-${liftPx};0,0" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+      </g>
+    </g>`;
+  }
+
+  function dumbbell(x, y, angle = 0) {
+    return `<g transform="translate(${x},${y}) rotate(${angle})">
+      <line x1="-9" y1="0" x2="9" y2="0" stroke="${CREAM}" stroke-width="2.6" stroke-linecap="round"/>
+      <rect x="-11" y="-5" width="4.5" height="10" rx="1.5" fill="${EQUIP_DARK}" stroke="${ACC}" stroke-width="1.3"/>
+      <rect x="6.5" y="-5" width="4.5" height="10" rx="1.5" fill="${EQUIP_DARK}" stroke="${ACC}" stroke-width="1.3"/>
+    </g>`;
+  }
+
+  function ezBarEnd(x, y) {
+    return `<g transform="translate(${x},${y})">
+      <path d="M-12,-2 L-6,2 L0,-2 L6,2 L12,-2" fill="none" stroke="${CREAM}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="0" r="8.5" fill="${EQUIP_DARK}" stroke="${ACC}" stroke-width="2.1"/>
+      <circle cx="0" cy="0" r="2.6" fill="${ACC}"/>
     </g>`;
   }
 
@@ -417,8 +448,8 @@
         <line x1="160" y1="0" x2="160" y2="190"/>
         <line x1="240" y1="0" x2="240" y2="190"/>
       </g>
-      <ellipse cx="160" cy="112" rx="95" ry="50" fill="${ACC}" fill-opacity="0.045"/>
-      <line x1="24" y1="166" x2="296" y2="166" stroke="rgba(148,163,184,0.22)" stroke-width="1.5" stroke-linecap="round"/>
+      <ellipse cx="160" cy="112" rx="98" ry="52" fill="${ACC}" fill-opacity="0.042"/>
+      <line x1="22" y1="166" x2="298" y2="166" stroke="rgba(148,163,184,0.22)" stroke-width="1.5" stroke-linecap="round"/>
       ${mascotBadge}
       ${tag}
       ${inner}
@@ -426,393 +457,689 @@
   }
 
   function arrowDown(x, y1, y2) {
-    return `<g stroke="${ACC}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
+    return `<g stroke="${ACC}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.78">
       <line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke-dasharray="3 3"/>
-      <polyline points="${x - 4},${y2 - 5} ${x},${y2} ${x + 4},${y2 - 5}" fill="none"/>
+      <polyline points="${x - 3.5},${y2 - 4.5} ${x},${y2} ${x + 3.5},${y2 - 4.5}" fill="none"/>
     </g>`;
   }
 
   function arrowUp(x, y1, y2) {
-    return `<g stroke="${ACC}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
+    return `<g stroke="${ACC}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.78">
       <line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke-dasharray="3 3"/>
-      <polyline points="${x - 4},${y2 + 5} ${x},${y2} ${x + 4},${y2 + 5}" fill="none"/>
+      <polyline points="${x - 3.5},${y2 + 4.5} ${x},${y2} ${x + 3.5},${y2 + 4.5}" fill="none"/>
     </g>`;
   }
 
   function arrowRight(x1, x2, y) {
-    return `<g stroke="${ACC}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
+    return `<g stroke="${ACC}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.78">
       <line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke-dasharray="3 3"/>
-      <polyline points="${x2 - 5},${y - 4} ${x2},${y} ${x2 - 5},${y + 4}" fill="none"/>
+      <polyline points="${x2 - 4.5},${y - 3.5} ${x2},${y} ${x2 - 4.5},${y + 3.5}" fill="none"/>
     </g>`;
   }
 
   function arrowLeft(x1, x2, y) {
-    return `<g stroke="${ACC}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
+    return `<g stroke="${ACC}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.78">
       <line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke-dasharray="3 3"/>
-      <polyline points="${x2 + 5},${y - 4} ${x2},${y} ${x2 + 5},${y + 4}" fill="none"/>
+      <polyline points="${x2 + 4.5},${y - 3.5} ${x2},${y} ${x2 + 4.5},${y + 3.5}" fill="none"/>
     </g>`;
   }
 
+  /* ==========================================================================
+     18 BUILDERS SVG BIOMECÁNICOS (Athletic 300M + Accesorios reales)
+     ========================================================================== */
   const SVG_BUILDERS = {
-    lat_pulldown: () => `
-      <!-- Torre polea alta -->
-      <rect x="64" y="18" width="8" height="148" rx="3" fill="${EQUIP}"/>
-      <rect x="64" y="18" width="110" height="7" rx="3" fill="${EQUIP}"/>
-      <circle cx="164" cy="28" r="6" fill="${EQUIP_DARK}" stroke="${EQUIP}" stroke-width="2"/>
-      <!-- Banco y rodillos -->
-      <rect x="132" y="124" width="60" height="9" rx="4" fill="${EQUIP}"/>
-      <rect x="156" y="133" width="8" height="33" fill="${EQUIP}"/>
-      <rect x="122" y="108" width="20" height="7" rx="3.5" fill="${EQUIP}"/>
-      <!-- Mapache sentado -->
-      ${raccoonTail(172, 122, -8, 1)}
-      <path d="M164,82 L162,123 L136,123 L136,160" fill="none" stroke="${BODY}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-      ${raccoonHead(164, 68, 12, "front")}
-      <!-- Movimiento barra + brazos -->
-      <g class="anim-move" style="${GLOW}">
-        <line x1="164" y1="34" x2="164" y2="52" stroke="${ACC}" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.7"/>
-        <line x1="126" y1="52" x2="202" y2="52" stroke="${ACC}" stroke-width="4" stroke-linecap="round"/>
-        <path d="M134,52 L144,82 L164,88 L184,82 L194,52" fill="none" stroke="${ACC}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-        <animateTransform attributeName="transform" type="translate" values="0,0;0,28;0,0" dur="3s" repeatCount="indefinite"/>
-      </g>
-      ${arrowDown(222, 54, 96)}
-    `,
-
-    seated_row: () => `
-      <!-- Athletic Advanced 300M: Respaldo vertical y asiento (usuario sentado al revés) -->
-      <rect x="86" y="48" width="12" height="90" rx="4" fill="${EQUIP}"/>
-      <rect x="86" y="132" width="64" height="10" rx="4" fill="${EQUIP}"/>
-      <rect x="108" y="142" width="8" height="24" fill="${EQUIP}"/>
-      <!-- Brazos pivote del Pec-Deck / Press -->
-      <rect x="52" y="34" width="10" height="132" rx="3" fill="${EQUIP_DARK}" stroke="${EQUIP}" stroke-width="1.8"/>
-      <!-- Mapache con el pecho apoyado contra el respaldo -->
-      ${raccoonTail(118, 128, 14, 1)}
-      <path d="M110,66 L108,128 L142,130 L152,162" fill="none" stroke="${BODY}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-      ${raccoonHead(112, 52, 11.5, "left")}
-      <!-- Brazo del Pec-Deck y tirón horizontal hacia atrás -->
-      <g class="anim-move" style="${GLOW}">
-        <line x1="60" y1="62" x2="108" y2="82" stroke="${ACC}" stroke-width="3" stroke-linecap="round"/>
-        <line x1="108" y1="73" x2="108" y2="91" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round"/>
-        <path d="M112,78 L144,86 L166,82" fill="none" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <animateTransform attributeName="transform" type="translate" values="-16,0;20,0;-16,0" dur="2.9s" repeatCount="indefinite"/>
-      </g>
-      ${arrowRight(140, 206, 62)}
-    `,
-
-    chest_press: () => `
-      <!-- Marco polea -->
-      <rect x="64" y="24" width="9" height="142" rx="3" fill="${EQUIP}"/>
-      <circle cx="77" cy="90" r="6" fill="${EQUIP_DARK}" stroke="${EQUIP}" stroke-width="2"/>
-      <!-- Mapache de pie / leve zancada -->
-      ${raccoonTail(128, 114, 24, -1)}
-      <path d="M142,66 L136,114 L118,162" fill="none" stroke="${BODY}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M136,114 L158,162" fill="none" stroke="${BODY}" stroke-width="6.5" stroke-linecap="round"/>
-      ${raccoonHead(144, 52, 11.5, "right")}
-      <!-- Brazo empujando -->
-      <g class="anim-move" style="${GLOW}">
-        <line x1="83" y1="90" x2="176" y2="90" stroke="${ACC}" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.6"/>
-        <path d="M140,78 L164,86 L186,86" fill="none" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="188" cy="86" r="4.5" fill="${ACC}"/>
-        <animateTransform attributeName="transform" type="translate" values="-18,0;22,0;-18,0" dur="2.8s" repeatCount="indefinite"/>
-      </g>
-      ${arrowRight(166, 226, 62)}
-    `,
-
-    tricep_pushdown: () => `
-      <!-- Torre polea alta -->
-      <rect x="86" y="18" width="9" height="148" rx="3" fill="${EQUIP}"/>
-      <rect x="86" y="18" width="70" height="7" rx="3" fill="${EQUIP}"/>
-      <circle cx="146" cy="28" r="6" fill="${EQUIP_DARK}" stroke="${EQUIP}" stroke-width="2"/>
-      <!-- Mapache -->
-      ${raccoonTail(186, 116, 10, 1)}
-      <path d="M174,68 L178,116 L172,162" fill="none" stroke="${BODY}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M178,116 L192,162" fill="none" stroke="${BODY}" stroke-width="6.5" stroke-linecap="round"/>
-      ${raccoonHead(176, 54, 11.5, "left")}
-      <!-- Brazo superior fijo -->
-      <line x1="172" y1="78" x2="162" y2="108" stroke="${BODY}" stroke-width="4.5" stroke-linecap="round"/>
-      <!-- Antebrazo + cuerda -->
-      <g class="anim-move" style="${GLOW}">
-        <line x1="146" y1="34" x2="144" y2="96" stroke="${ACC}" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.7"/>
-        <path d="M162,108 L142,98" fill="none" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round"/>
-        <circle cx="142" cy="98" r="4" fill="${ACC}"/>
-        <animateTransform attributeName="transform" type="rotate" values="0 162 108;-52 162 108;0 162 108" dur="2.5s" repeatCount="indefinite"/>
-      </g>
-      ${arrowDown(118, 86, 134)}
-    `,
-
-    ab_crunch: () => `
-      <!-- Riel curvo -->
-      <path d="M74,152 Q165,164 246,72" fill="none" stroke="${EQUIP}" stroke-width="6" stroke-linecap="round"/>
-      <line x1="232" y1="88" x2="232" y2="164" stroke="${EQUIP}" stroke-width="5" stroke-linecap="round"/>
-      <line x1="112" y1="156" x2="112" y2="164" stroke="${EQUIP}" stroke-width="5"/>
-      <!-- Manillar -->
-      <line x1="232" y1="74" x2="210" y2="68" stroke="${EQUIP}" stroke-width="4" stroke-linecap="round"/>
-      <!-- Torso mapache apoyado -->
-      <path d="M196,68 L210,70" stroke="${BODY}" stroke-width="5" stroke-linecap="round"/>
-      ${raccoonHead(194, 56, 11, "left")}
-      <!-- Cojín rodillas + core animado -->
-      <g class="anim-move" style="${GLOW}">
-        <path d="M188,74 Q152,96 130,126 L104,132" fill="none" stroke="${ACC}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-        <rect x="118" y="128" width="24" height="8" rx="4" fill="${EQUIP}" stroke="${ACC}" stroke-width="1.2"/>
-        <animateTransform attributeName="transform" type="translate" values="0,0;26,-22;0,0" dur="2.8s" repeatCount="indefinite"/>
-      </g>
-      ${arrowUp(112, 118, 88)}
-    `,
-
-    bulgarian_split: () => `
-      <!-- Banco trasero -->
-      <rect x="74" y="122" width="44" height="9" rx="4" fill="${EQUIP}"/>
-      <rect x="82" y="131" width="6" height="35" fill="${EQUIP}"/>
-      <rect x="106" y="131" width="6" height="35" fill="${EQUIP}"/>
-      <!-- Mapache en búlgara -->
-      <g class="anim-move">
-        ${raccoonTail(148, 102, 18, -1)}
-        <path d="M164,60 L156,102" stroke="${BODY}" stroke-width="6.5" stroke-linecap="round"/>
-        <!-- Pierna trasera -->
-        <path d="M156,102 L126,124 L98,118" fill="none" stroke="${BODY}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.82"/>
-        <!-- Pierna delantera destacada -->
-        <path d="M156,102 L192,116 L192,162" fill="none" stroke="${ACC}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" style="${GLOW}"/>
-        ${raccoonHead(164, 46, 11.5, "right")}
-        <animateTransform attributeName="transform" type="translate" values="0,-6;0,18;0,-6" dur="3.1s" repeatCount="indefinite"/>
-      </g>
-      ${arrowDown(226, 62, 112)}
-    `,
-
-    leg_curl: () => `
-      <!-- Polea baja -->
-      <rect x="44" y="114" width="8" height="52" rx="3" fill="${EQUIP}"/>
-      <circle cx="56" cy="146" r="6" fill="${EQUIP_DARK}" stroke="${EQUIP}" stroke-width="2"/>
-      <!-- Colchoneta / banco -->
-      <rect x="106" y="126" width="136" height="9" rx="4" fill="${EQUIP}"/>
-      <rect x="122" y="135" width="7" height="31" fill="${EQUIP}"/>
-      <rect x="218" y="135" width="7" height="31" fill="${EQUIP}"/>
-      <!-- Torso mapache acostado -->
-      ${raccoonTail(162, 114, -22, -1)}
-      <path d="M222,118 L156,120" stroke="${BODY}" stroke-width="6.5" stroke-linecap="round"/>
-      ${raccoonHead(232, 110, 11, "left")}
-      <!-- Pierna femoral animada -->
-      <g class="anim-move" style="${GLOW}">
-        <line x1="62" y1="146" x2="102" y2="118" stroke="${ACC}" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.7"/>
-        <path d="M156,120 L102,118" fill="none" stroke="${ACC}" stroke-width="5" stroke-linecap="round"/>
-        <circle cx="102" cy="118" r="4" fill="${ACC}"/>
-        <animateTransform attributeName="transform" type="rotate" values="0 156 120;68 156 120;0 156 120" dur="2.9s" repeatCount="indefinite"/>
-      </g>
-      ${arrowUp(98, 108, 66)}
-    `,
-
-    glute_kickback: () => `
-      <!-- Polea baja -->
-      <rect x="64" y="102" width="8" height="64" rx="3" fill="${EQUIP}"/>
-      <circle cx="76" cy="150" r="6" fill="${EQUIP_DARK}" stroke="${EQUIP}" stroke-width="2"/>
-      <!-- Mapache apoyado -->
-      ${raccoonTail(146, 108, -14, -1)}
-      <path d="M138,68 L112,86 L72,96" fill="none" stroke="${BODY}" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M138,68 L154,108 L152,162" fill="none" stroke="${BODY}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-      ${raccoonHead(144, 56, 11.5, "left")}
-      <!-- Patada glúteo -->
-      <g class="anim-move" style="${GLOW}">
-        <line x1="82" y1="150" x2="162" y2="152" stroke="${ACC}" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.65"/>
-        <path d="M154,108 L178,148" fill="none" stroke="${ACC}" stroke-width="5" stroke-linecap="round"/>
-        <circle cx="178" cy="148" r="4" fill="${ACC}"/>
-        <animateTransform attributeName="transform" type="rotate" values="0 154 108;-48 154 108;0 154 108" dur="2.7s" repeatCount="indefinite"/>
-      </g>
-      ${arrowUp(216, 134, 92)}
-    `,
-
-    hanging_knee: () => `
-      <!-- Barra de puerta -->
-      <rect x="74" y="20" width="172" height="7" rx="3.5" fill="${EQUIP}"/>
-      <rect x="74" y="20" width="7" height="146" fill="${EQUIP}" opacity="0.5"/>
-      <rect x="239" y="20" width="7" height="146" fill="${EQUIP}" opacity="0.5"/>
-      <!-- Brazos y torso mapache -->
-      ${raccoonTail(168, 102, 16, 1)}
-      <path d="M134,26 L142,58 L160,64 L178,58 L186,26" fill="none" stroke="${BODY}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-      <line x1="160" y1="64" x2="160" y2="104" stroke="${BODY}" stroke-width="6.5" stroke-linecap="round"/>
-      ${raccoonHead(160, 52, 11.5, "front")}
-      <!-- Rodillas elevándose -->
-      <g class="anim-move" style="${GLOW}">
-        <path d="M160,104 L164,132 L158,154" fill="none" stroke="${ACC}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-        <animateTransform attributeName="transform" type="rotate" values="0 160 104;-74 160 104;0 160 104" dur="2.8s" repeatCount="indefinite"/>
-      </g>
-      ${arrowUp(214, 132, 82)}
-    `,
-
-    treadmill: () => `
-      <!-- Caminadora -->
-      <path d="M74,148 L226,148 L236,162 L64,162 Z" fill="${EQUIP_DARK}" stroke="${EQUIP}" stroke-width="2"/>
-      <line x1="214" y1="148" x2="226" y2="70" stroke="${EQUIP}" stroke-width="6" stroke-linecap="round"/>
-      <line x1="200" y1="70" x2="234" y2="66" stroke="${EQUIP}" stroke-width="5" stroke-linecap="round"/>
-      <!-- Cinta animada -->
-      <line x1="86" y1="155" x2="212" y2="155" stroke="${ACC}" stroke-width="2" stroke-dasharray="10 12" opacity="0.8">
-        <animate attributeName="stroke-dashoffset" values="0;44" dur="1.6s" repeatCount="indefinite"/>
+    /* 1. Jalón al pecho 300M: muslos trabados bajo rodillo, pesas suben, barra al pecho */
+    lat_pulldown: () => {
+      const dur = "3.2s";
+      const kt = "0;0.42;0.58;1";
+      return `
+      <!-- Torre polea alta Athletic 300M + pila de pesas -->
+      <rect x="64" y="20" width="8" height="146" rx="3" fill="${EQUIP}"/>
+      <rect x="64" y="20" width="110" height="7" rx="3" fill="${EQUIP}"/>
+      ${weightStack(46, 122, 22, 5, 18, dur, kt)}
+      <circle cx="164" cy="30" r="6" fill="${EQUIP_DARK}" stroke="${EQUIP_LIGHT}" stroke-width="1.8"/>
+      <!-- Banco y rodillo bloqueador de muslos -->
+      <rect x="130" y="130" width="68" height="9" rx="4" fill="${EQUIP}"/>
+      <rect x="160" y="139" width="8" height="27" fill="${EQUIP}"/>
+      <rect x="122" y="114" width="6" height="52" rx="2" fill="${EQUIP_DARK}" stroke="${EQUIP}" stroke-width="1"/>
+      <!-- Pulso dorsal -->
+      ${musclePulse(149, 98, 9, dur, kt)}
+      ${musclePulse(179, 98, 9, dur, kt)}
+      <!-- Guía fantasma destino barra -->
+      <line x1="120" y1="80" x2="208" y2="80" stroke="${ACC}" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.28"/>
+      <!-- Mapache sentado frontal -->
+      ${raccoonTail(172, 126, -8, 1)}
+      <path d="M148,130 L146,162 M180,130 L182,162" stroke="${BODY}" stroke-width="6" stroke-linecap="round"/>
+      <rect x="150" y="84" width="28" height="44" rx="10" fill="${BODY}"/>
+      <!-- Rodillos de muslo por delante bloqueando las piernas -->
+      <rect x="132" y="119" width="24" height="8" rx="4" fill="${EQUIP_LIGHT}"/>
+      <rect x="172" y="119" width="24" height="8" rx="4" fill="${EQUIP_LIGHT}"/>
+      ${raccoonHead(164, 67, 11.5, "front")}
+      <!-- Cable vertical conectado al centro de la barra -->
+      <line x1="164" y1="36" x2="164" y2="44" stroke="${ACC}" stroke-width="1.8" opacity="0.8">
+        <animate attributeName="y2" values="44;80;80;44" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
       </line>
-      <!-- Mapache caminando suave -->
-      <g class="anim-move">
-        ${raccoonTail(140, 104, 18, -1)}
-        <path d="M152,64 L148,104" stroke="${BODY}" stroke-width="6.5" stroke-linecap="round"/>
-        <path d="M150,74 L168,92 L182,86" fill="none" stroke="${BODY}" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M148,104 L126,144" fill="none" stroke="${ACC}" stroke-width="5.5" stroke-linecap="round" style="${GLOW}"/>
-        <path d="M148,104 L172,144" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round"/>
-        ${raccoonHead(152, 50, 11.5, "right")}
-        <animateTransform attributeName="transform" type="translate" values="0,0;0,-4;0,0" dur="1.1s" repeatCount="indefinite"/>
+      <!-- Brazos articulados (hombro -> codo -> mano en barra) -->
+      <g style="${GLOW}" fill="none" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M150,86 L138,68 L128,44">
+          <animate attributeName="d" values="M150,86 L138,68 L128,44;M150,86 L134,106 L128,80;M150,86 L134,106 L128,80;M150,86 L138,68 L128,44" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+        </path>
+        <path d="M178,86 L190,68 L200,44">
+          <animate attributeName="d" values="M178,86 L190,68 L200,44;M178,86 L194,106 L200,80;M178,86 L194,106 L200,80;M178,86 L190,68 L200,44" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+        </path>
       </g>
-      ${arrowRight(96, 146, 86)}
-    `,
+      <!-- Barra jalón -->
+      <line x1="120" y1="44" x2="208" y2="44" stroke="${CREAM}" stroke-width="4" stroke-linecap="round">
+        <animate attributeName="y1" values="44;80;80;44" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+        <animate attributeName="y2" values="44;80;80;44" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+      </line>
+      <circle cx="128" cy="44" r="3" fill="${ACC}">
+        <animate attributeName="cy" values="44;80;80;44" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="200" cy="44" r="3" fill="${ACC}">
+        <animate attributeName="cy" values="44;80;80;44" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+      </circle>
+      ${arrowDown(224, 46, 84)}`;
+    },
 
-    pullup: () => `
+    /* 2. Remo pecho apoyado — Pec-Deck al revés 300M */
+    seated_row: () => {
+      const dur = "3.0s";
+      const kt = "0;0.42;0.58;1";
+      return `
+      <!-- Torre y pila de pesas 300M -->
+      <rect x="58" y="28" width="9" height="138" rx="3" fill="${EQUIP}"/>
+      <rect x="58" y="28" width="44" height="7" rx="3" fill="${EQUIP}"/>
+      ${weightStack(34, 122, 20, 5, 16, dur, kt)}
+      <!-- Respaldo vertical (apoyo de pecho) y asiento -->
+      <rect x="94" y="64" width="10" height="66" rx="4" fill="${EQUIP_LIGHT}"/>
+      <rect x="94" y="128" width="58" height="10" rx="4" fill="${EQUIP}"/>
+      <rect x="120" y="138" width="8" height="28" fill="${EQUIP}"/>
+      <!-- Guía fantasma de codo atrás -->
+      <circle cx="152" cy="84" r="5" fill="none" stroke="${ACC}" stroke-width="1.2" stroke-dasharray="3 2" opacity="0.4"/>
+      <!-- Pulso romboides / espalda media -->
+      ${musclePulse(132, 82, 10, dur, kt)}
+      <!-- Mapache sentado al revés con pecho apoyado contra el respaldo -->
+      ${raccoonTail(140, 128, 12, 1)}
+      <path d="M128,128 L152,130 L156,162" fill="none" stroke="${BODY}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M114,76 L126,128" stroke="${BODY}" stroke-width="10" stroke-linecap="round"/>
+      ${raccoonHead(112, 56, 11.5, "left")}
+      <!-- Pivote superior de palanca Pec-Deck al revés -->
+      <circle cx="62" cy="36" r="5" fill="${EQUIP_DARK}" stroke="${EQUIP_LIGHT}" stroke-width="1.8"/>
+      <!-- Brazo pivote rígido conectado al agarre -->
+      <line x1="62" y1="36" x2="76" y2="82" stroke="${EQUIP_LIGHT}" stroke-width="4" stroke-linecap="round">
+        <animate attributeName="x2" values="76;112;112;76" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+        <animate attributeName="y2" values="82;86;86;82" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+      </line>
+      <!-- Manija vertical -->
+      <line x1="76" y1="74" x2="76" y2="90" stroke="${ACC}" stroke-width="4" stroke-linecap="round">
+        <animate attributeName="x1" values="76;112;112;76" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+        <animate attributeName="x2" values="76;112;112;76" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+        <animate attributeName="y1" values="74;78;78;74" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+        <animate attributeName="y2" values="90;94;94;90" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+      </line>
+      <!-- Brazo del mapache: hombro (116,78) -> codo atrás -> mano en manija -->
+      <path style="${GLOW}" d="M116,78 L96,81 L76,82" fill="none" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+        <animate attributeName="d" values="M116,78 L96,81 L76,82;M116,78 L152,84 L112,86;M116,78 L152,84 L112,86;M116,78 L96,81 L76,82" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+      </path>
+      ${arrowRight(142, 198, 62)}`;
+    },
+
+    /* 3. Press pecho sentado / Pec-Deck 300M (reemplaza cable de pie) */
+    chest_press: () => {
+      const dur = "3.0s";
+      const kt = "0;0.42;0.58;1";
+      return `
+      <!-- Torre y pila de pesas 300M -->
+      <rect x="64" y="24" width="9" height="142" rx="3" fill="${EQUIP}"/>
+      <rect x="64" y="24" width="60" height="7" rx="3" fill="${EQUIP}"/>
+      ${weightStack(40, 122, 20, 5, 16, dur, kt)}
+      <!-- Respaldo y asiento sentado 300M -->
+      <rect x="86" y="58" width="10" height="72" rx="4" fill="${EQUIP_LIGHT}"/>
+      <rect x="86" y="128" width="60" height="10" rx="4" fill="${EQUIP}"/>
+      <rect x="110" y="138" width="8" height="28" fill="${EQUIP}"/>
+      <!-- Guía fantasma empuje horizontal -->
+      <line x1="126" y1="84" x2="176" y2="84" stroke="${ACC}" stroke-width="1.3" stroke-dasharray="4 3" opacity="0.35"/>
+      <!-- Pulso pectoral -->
+      ${musclePulse(118, 82, 10, dur, kt)}
+      <!-- Mapache sentado mirando derecha -->
+      ${raccoonTail(98, 126, 20, -1)}
+      <path d="M114,128 L146,130 L152,162" fill="none" stroke="${BODY}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M106,76 L112,128" stroke="${BODY}" stroke-width="10" stroke-linecap="round"/>
+      ${raccoonHead(108, 57, 11.5, "right")}
+      <!-- Pivote superior palanca de press -->
+      <circle cx="116" cy="32" r="5" fill="${EQUIP_DARK}" stroke="${EQUIP_LIGHT}" stroke-width="1.8"/>
+      <!-- Palanca frontal vertical oscilante -->
+      <line x1="116" y1="32" x2="128" y2="84" stroke="${EQUIP_LIGHT}" stroke-width="4" stroke-linecap="round">
+        <animate attributeName="x2" values="128;176;176;128" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+        <animate attributeName="y2" values="84;82;82;84" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+      </line>
+      <line x1="128" y1="76" x2="128" y2="92" stroke="${ACC}" stroke-width="4" stroke-linecap="round">
+        <animate attributeName="x1" values="128;176;176;128" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+        <animate attributeName="x2" values="128;176;176;128" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+        <animate attributeName="y1" values="76;74;74;76" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+        <animate attributeName="y2" values="92;90;90;92" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+      </line>
+      <!-- Brazo empujando horizontalmente: hombro (108,78) -> codo -> mano -->
+      <path style="${GLOW}" d="M108,78 L96,86 L128,84" fill="none" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+        <animate attributeName="d" values="M108,78 L96,86 L128,84;M108,78 L142,82 L176,82;M108,78 L142,82 L176,82;M108,78 L96,86 L128,84" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+      </path>
+      ${arrowRight(146, 206, 60)}`;
+    },
+
+    /* 4. Extensión tríceps polea alta: brazo superior fijo vertical, antebrazo baja de 90° a ~180° */
+    tricep_pushdown: () => {
+      const dur = "2.7s";
+      const kt = "0;0.42;0.58;1";
+      return `
+      <!-- Torre polea alta Athletic 300M + pila de pesas -->
+      <rect x="86" y="20" width="9" height="146" rx="3" fill="${EQUIP}"/>
+      <rect x="86" y="20" width="70" height="7" rx="3" fill="${EQUIP}"/>
+      ${weightStack(60, 122, 22, 5, 16, dur, kt)}
+      <circle cx="146" cy="30" r="6" fill="${EQUIP_DARK}" stroke="${EQUIP_LIGHT}" stroke-width="1.8"/>
+      <!-- Arco fantasma de extensión hacia abajo -->
+      <path d="M140,86 A34,34 0 0,0 156,140" fill="none" stroke="${ACC}" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.35"/>
+      <!-- Pulso tríceps -->
+      ${musclePulse(174, 92, 8.5, dur, kt)}
+      <!-- Mapache de pie -->
+      ${raccoonTail(188, 118, 10, 1)}
+      <path d="M174,72 L180,118 L174,162 M180,118 L194,162" fill="none" stroke="${BODY}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      ${raccoonHead(173, 55, 11.5, "left")}
+      <!-- Brazo superior vertical FIJO pegado al costado -->
+      <line x1="170" y1="76" x2="168" y2="108" stroke="${BODY}" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="168" cy="108" r="2.6" fill="${CREAM}" opacity="0.7"/>
+      <!-- Cable conectado verticalmente a la mano -->
+      <line x1="146" y1="36" x2="140" y2="86" stroke="${ACC}" stroke-width="1.7" opacity="0.82">
+        <animate attributeName="x2" values="140;158;158;140" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+        <animate attributeName="y2" values="86;140;140;86" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+      </line>
+      <!-- Antebrazo + cuerda extendiendo hacia ABAJO -->
+      <path style="${GLOW}" d="M168,108 L140,86" fill="none" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round">
+        <animate attributeName="d" values="M168,108 L140,86;M168,108 L158,140;M168,108 L158,140;M168,108 L140,86" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+      </path>
+      <circle cx="140" cy="86" r="4" fill="${ACC}">
+        <animate attributeName="cx" values="140;158;158;140" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+        <animate attributeName="cy" values="86;140;140;86" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+      </circle>
+      ${arrowDown(118, 92, 138)}`;
+    },
+
+    /* 5. Ab riel curvo: el carro de rodillas recorre EXACTAMENTE la curva del riel */
+    ab_crunch: () => {
+      const dur = "3.0s";
+      const kt = "0;0.42;0.58;1";
+      const railPath = "M 78,150 Q 168,154 242,74";
+      const motionPath = "M 117,148 Q 160,141 196,115";
+      return `
+      <!-- Estructura ab riel curvo -->
+      <line x1="232" y1="84" x2="232" y2="166" stroke="${EQUIP}" stroke-width="5.5" stroke-linecap="round"/>
+      <line x1="108" y1="154" x2="108" y2="166" stroke="${EQUIP}" stroke-width="5" stroke-linecap="round"/>
+      <path d="${railPath}" fill="none" stroke="${EQUIP_DARK}" stroke-width="10" stroke-linecap="round"/>
+      <path d="${railPath}" fill="none" stroke="${EQUIP_LIGHT}" stroke-width="5" stroke-linecap="round"/>
+      <!-- Guía fantasma de recorrido sobre el riel -->
+      <path d="${motionPath}" fill="none" stroke="${ACC}" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.48"/>
+      <!-- Pulso recto abdominal -->
+      ${musclePulse(168, 92, 10, dur, kt)}
+      <!-- Soporte superior + manillar fijo -->
+      <line x1="232" y1="74" x2="206" y2="66" stroke="${EQUIP_LIGHT}" stroke-width="4.5" stroke-linecap="round"/>
+      <!-- Antebrazos/manos anclados al manillar -->
+      <path d="M192,68 L206,70 L216,65" fill="none" stroke="${BODY}" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+      ${raccoonHead(188, 53, 11, "left")}
+      <!-- Carro de rodillas deslizándose sobre la curva EXACTA del riel -->
+      <g>
+        <rect x="-12" y="-6" width="24" height="7" rx="3.5" fill="${EQUIP_LIGHT}" stroke="${ACC}" stroke-width="1.3"/>
+        <circle cx="-6" cy="3" r="2.8" fill="${ACC}"/>
+        <circle cx="6" cy="3" r="2.8" fill="${ACC}"/>
+        <animateMotion path="${motionPath}" keyPoints="0;1;1;0" keyTimes="${kt}" calcMode="linear" rotate="auto" dur="${dur}" repeatCount="indefinite"/>
+      </g>
+      <!-- Torso y piernas sincronizadas: manos fijas, rodillas sobre el carro -->
+      <path style="${GLOW}" d="M192,68 Q154,84 140,108 L117,140 L94,148" fill="none" stroke="${ACC}" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
+        <animate attributeName="d" values="M192,68 Q154,84 140,108 L117,140 L94,148;M192,68 Q162,76 156,102 L156,129 L136,142;M192,68 Q174,72 178,94 L196,107 L178,128;M192,68 Q174,72 178,94 L196,107 L178,128;M192,68 Q162,76 156,102 L156,129 L136,142;M192,68 Q154,84 140,108 L117,140 L94,148" keyTimes="0;0.21;0.42;0.58;0.79;1" dur="${dur}" repeatCount="indefinite"/>
+      </path>
+      ${arrowUp(104, 126, 94)}`;
+    },
+
+    /* 6. Sentadilla búlgara con mancuernas ajustables */
+    bulgarian_split: () => {
+      const dur = "3.2s";
+      const kt = "0;0.42;0.58;1";
+      return `
+      <!-- Banco trasero firme -->
+      <rect x="70" y="122" width="46" height="9" rx="4" fill="${EQUIP_LIGHT}"/>
+      <rect x="78" y="131" width="6" height="35" fill="${EQUIP}"/>
+      <rect x="104" y="131" width="6" height="35" fill="${EQUIP}"/>
+      <!-- Guía vertical de profundidad -->
+      <line x1="156" y1="96" x2="156" y2="124" stroke="${ACC}" stroke-width="1.3" stroke-dasharray="3 3" opacity="0.38"/>
+      <!-- Pulso cuádriceps / glúteo -->
+      ${musclePulse(174, 114, 10, dur, kt)}
+      <!-- Pierna delantera (rodilla sobre tobillo) -->
+      <path style="${GLOW}" d="M156,96 L188,118 L190,162" fill="none" stroke="${ACC}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+        <animate attributeName="d" values="M156,96 L188,118 L190,162;M156,120 L192,126 L190,162;M156,120 L192,126 L190,162;M156,96 L188,118 L190,162" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+      </path>
+      <!-- Pierna trasera apoyada en banco -->
+      <path d="M156,96 L124,124 L98,118" fill="none" stroke="${BODY_DIM}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <animate attributeName="d" values="M156,96 L124,124 L98,118;M156,120 L124,140 L98,118;M156,120 L124,140 L98,118;M156,96 L124,124 L98,118" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+      </path>
+      <!-- Torso y cabeza -->
+      <g>
+        ${raccoonTail(144, 96, 18, -1)}
+        <path d="M162,56 L156,96" stroke="${BODY}" stroke-width="7" stroke-linecap="round"/>
+        <line x1="160" y1="68" x2="162" y2="102" stroke="${BODY}" stroke-width="4.5" stroke-linecap="round"/>
+        ${dumbbell(162, 106, 0)}
+        ${raccoonHead(162, 42, 11.5, "right")}
+        <animateTransform attributeName="transform" type="translate" values="0,0;0,24;0,24;0,0" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+      </g>
+      ${arrowDown(226, 62, 116)}`;
+    },
+
+    /* 7. Módulo inferior 300M: curl femoral de pie (muslo apoyado, pierna pivota atrás/arriba) */
+    leg_curl: () => {
+      const dur = "3.0s";
+      const kt = "0;0.42;0.58;1";
+      return `
+      <!-- Torre y pila de pesas 300M -->
+      <rect x="74" y="28" width="9" height="138" rx="3" fill="${EQUIP}"/>
+      ${weightStack(48, 122, 22, 5, 16, dur, kt)}
+      <!-- Agarre frontal + rodillo de apoyo del muslo -->
+      <line x1="83" y1="84" x2="112" y2="80" stroke="${EQUIP_LIGHT}" stroke-width="4.5" stroke-linecap="round"/>
+      <rect x="130" y="114" width="12" height="18" rx="5" fill="${EQUIP_LIGHT}"/>
+      <line x1="83" y1="122" x2="130" y2="122" stroke="${EQUIP}" stroke-width="4"/>
+      <!-- Polea baja -->
+      <circle cx="88" cy="148" r="5" fill="${EQUIP_DARK}" stroke="${EQUIP_LIGHT}" stroke-width="1.8"/>
+      <!-- Arco fantasma de recorrido del tobillo -->
+      <path d="M148,162 A34,34 0 0,0 182,124" fill="none" stroke="${ACC}" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.38"/>
+      <!-- Pulso isquiotibiales -->
+      ${musclePulse(157, 114, 9.5, dur, kt)}
+      <!-- Mapache de pie mirando izquierda -->
+      ${raccoonTail(162, 100, -14, 1)}
+      <!-- Pierna de apoyo firme -->
+      <path d="M146,100 L146,162" stroke="${BODY_DIM}" stroke-width="5.5" stroke-linecap="round"/>
+      <!-- Torso y brazos sujetos al agarre -->
+      <path d="M140,66 L146,100" stroke="${BODY}" stroke-width="8.5" stroke-linecap="round"/>
+      <path d="M138,74 L112,80" stroke="${BODY}" stroke-width="4.5" stroke-linecap="round"/>
+      ${raccoonHead(138, 49, 11.5, "left")}
+      <!-- Muslo trabajando FIJO apoyado en el rodillo -->
+      <line x1="146" y1="100" x2="146" y2="128" stroke="${BODY}" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="146" cy="128" r="2.6" fill="${CREAM}" opacity="0.75"/>
+      <!-- Cable conectado al rodillo/tobillera -->
+      <line x1="88" y1="148" x2="148" y2="162" stroke="${ACC}" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.72">
+        <animate attributeName="x2" values="148;182;182;148" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+        <animate attributeName="y2" values="162;124;124;162" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+      </line>
+      <!-- Pantorrilla pivotando atrás/arriba desde la rodilla (146,128) -->
+      <path style="${GLOW}" d="M146,128 L148,162" fill="none" stroke="${ACC}" stroke-width="5.5" stroke-linecap="round">
+        <animate attributeName="d" values="M146,128 L148,162;M146,128 L172,152;M146,128 L182,124;M146,128 L182,124;M146,128 L172,152;M146,128 L148,162" keyTimes="0;0.21;0.42;0.58;0.79;1" dur="${dur}" repeatCount="indefinite"/>
+      </path>
+      <circle cx="148" cy="162" r="4.5" fill="${EQUIP_DARK}" stroke="${ACC}" stroke-width="2">
+        <animate attributeName="cx" values="148;172;182;182;172;148" keyTimes="0;0.21;0.42;0.58;0.79;1" dur="${dur}" repeatCount="indefinite"/>
+        <animate attributeName="cy" values="162;152;124;124;152;162" keyTimes="0;0.21;0.42;0.58;0.79;1" dur="${dur}" repeatCount="indefinite"/>
+      </circle>
+      ${arrowUp(204, 152, 114)}`;
+    },
+
+    /* 8. Patada de glúteo polea baja 300M */
+    glute_kickback: () => {
+      const dur = "2.9s";
+      const kt = "0;0.42;0.58;1";
+      return `
+      <!-- Torre y polea baja 300M -->
+      <rect x="64" y="34" width="9" height="132" rx="3" fill="${EQUIP}"/>
+      ${weightStack(38, 122, 22, 5, 16, dur, kt)}
+      <circle cx="77" cy="150" r="5.5" fill="${EQUIP_DARK}" stroke="${EQUIP_LIGHT}" stroke-width="1.8"/>
+      <!-- Arco fantasma de patada atrás -->
+      <path d="M158,158 A48,48 0 0,0 202,130" fill="none" stroke="${ACC}" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.38"/>
+      <!-- Pulso glúteo -->
+      ${musclePulse(160, 108, 10, dur, kt)}
+      <!-- Mapache inclinado sujeto al poste -->
+      ${raccoonTail(166, 104, -18, -1)}
+      <path d="M138,70 L110,84 L73,94" fill="none" stroke="${BODY}" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M138,70 L154,108 L150,162" fill="none" stroke="${BODY}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      ${raccoonHead(142, 54, 11.5, "left")}
+      <!-- Cable siempre conectado a la tobillera -->
+      <line x1="82" y1="150" x2="158" y2="158" stroke="${ACC}" stroke-width="1.6" stroke-dasharray="3 2" opacity="0.78">
+        <animate attributeName="x2" values="158;202;202;158" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+        <animate attributeName="y2" values="158;130;130;158" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+      </line>
+      <!-- Pierna ejecutando patada atrás -->
+      <path style="${GLOW}" d="M154,108 L158,158" fill="none" stroke="${ACC}" stroke-width="5.5" stroke-linecap="round">
+        <animate attributeName="d" values="M154,108 L158,158;M154,108 L202,130;M154,108 L202,130;M154,108 L158,158" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+      </path>
+      <circle cx="158" cy="158" r="4.2" fill="${ACC}">
+        <animate attributeName="cx" values="158;202;202;158" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+        <animate attributeName="cy" values="158;130;130;158" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+      </circle>
+      ${arrowUp(224, 146, 108)}`;
+    },
+
+    /* 9. Elevación de rodillas en barra de puerta */
+    hanging_knee: () => {
+      const dur = "2.9s";
+      const kt = "0;0.42;0.58;1";
+      return `
       <!-- Barra de puerta -->
-      <rect x="74" y="20" width="172" height="7" rx="3.5" fill="${EQUIP}"/>
+      <rect x="74" y="20" width="172" height="7" rx="3.5" fill="${EQUIP_LIGHT}"/>
       <rect x="74" y="20" width="7" height="146" fill="${EQUIP}" opacity="0.45"/>
       <rect x="239" y="20" width="7" height="146" fill="${EQUIP}" opacity="0.45"/>
-      <!-- Mapache subiendo en dominada -->
-      <g class="anim-move" style="${GLOW}">
-        ${raccoonTail(168, 124, 18, 1)}
-        <path d="M132,26 L138,62 L160,80 L182,62 L188,26" fill="none" stroke="${ACC}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M160,80 L160,126 L154,158" fill="none" stroke="${BODY}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-        ${raccoonHead(160, 66, 12, "front")}
-        <animateTransform attributeName="transform" type="translate" values="0,10;0,-20;0,10" dur="3.1s" repeatCount="indefinite"/>
-      </g>
-      ${arrowUp(216, 106, 56)}
-    `,
+      <!-- Guía fantasma arco rodillas -->
+      <path d="M160,136 A26,26 0 0,0 160,94" fill="none" stroke="${ACC}" stroke-width="1.3" stroke-dasharray="3 3" opacity="0.35"/>
+      <!-- Pulso abdomen inferior -->
+      ${musclePulse(160, 96, 10, dur, kt)}
+      <!-- Mapache colgado con escápulas activas -->
+      ${raccoonTail(168, 104, 16, 1)}
+      <path d="M138,26 L142,60 L160,66 L178,60 L182,26" fill="none" stroke="${BODY}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="160" y1="66" x2="160" y2="104" stroke="${BODY}" stroke-width="7.5" stroke-linecap="round"/>
+      ${raccoonHead(160, 52, 11.5, "front")}
+      <!-- Piernas/rodillas elevándose con retroversión pélvica -->
+      <path style="${GLOW}" d="M160,104 L160,132 L160,156" fill="none" stroke="${ACC}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+        <animate attributeName="d" values="M160,104 L160,132 L160,156;M160,104 L160,92 L160,118;M160,104 L160,92 L160,118;M160,104 L160,132 L160,156" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+      </path>
+      ${arrowUp(210, 134, 86)}`;
+    },
 
-    facepull: () => `
-      <!-- Polea alta -->
-      <rect x="64" y="18" width="9" height="148" rx="3" fill="${EQUIP}"/>
-      <circle cx="78" cy="52" r="6" fill="${EQUIP_DARK}" stroke="${EQUIP}" stroke-width="2"/>
-      <!-- Mapache de pie -->
-      ${raccoonTail(192, 116, 10, 1)}
-      <path d="M182,70 L180,116 L168,162" fill="none" stroke="${BODY}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M180,116 L196,162" fill="none" stroke="${BODY}" stroke-width="6.5" stroke-linecap="round"/>
-      ${raccoonHead(182, 56, 11.5, "left")}
-      <!-- Tirón hacia rostro -->
-      <g class="anim-move" style="${GLOW}">
-        <line x1="84" y1="52" x2="142" y2="56" stroke="${ACC}" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.7"/>
-        <path d="M182,78 L162,64 L142,56" fill="none" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="142" cy="56" r="4" fill="${ACC}"/>
-        <animateTransform attributeName="transform" type="translate" values="-16,0;18,0;-16,0" dur="2.6s" repeatCount="indefinite"/>
+    /* 10. Caminadora: paso alternado suave con ambas piernas y brazos */
+    treadmill: () => {
+      const dur = "1.4s";
+      return `
+      <!-- Caminadora -->
+      <path d="M70,148 L228,148 L238,162 L60,162 Z" fill="${EQUIP_DARK}" stroke="${EQUIP_LIGHT}" stroke-width="1.8"/>
+      <line x1="214" y1="148" x2="226" y2="70" stroke="${EQUIP_LIGHT}" stroke-width="6" stroke-linecap="round"/>
+      <line x1="196" y1="70" x2="236" y2="65" stroke="${EQUIP}" stroke-width="5" stroke-linecap="round"/>
+      <rect x="206" y="59" width="22" height="8" rx="2" fill="${EQUIP_DARK}" stroke="${ACC}" stroke-width="1.1"/>
+      <!-- Cinta animada -->
+      <line x1="84" y1="155" x2="214" y2="155" stroke="${ACC}" stroke-width="2" stroke-dasharray="10 12" opacity="0.82">
+        <animate attributeName="stroke-dashoffset" values="0;44" dur="1.4s" repeatCount="indefinite"/>
+      </line>
+      <!-- Mapache caminando -->
+      <g>
+        ${raccoonTail(140, 102, 16, -1)}
+        <path d="M150,64 L148,104" stroke="${BODY}" stroke-width="7.5" stroke-linecap="round"/>
+        <!-- Pierna trasera/izquierda -->
+        <path d="M148,104 L132,144" fill="none" stroke="${BODY_DIM}" stroke-width="5.2" stroke-linecap="round">
+          <animate attributeName="d" values="M148,104 L130,144;M148,104 L168,144;M148,104 L130,144" dur="${dur}" repeatCount="indefinite"/>
+        </path>
+        <!-- Pierna delantera/derecha -->
+        <path style="${GLOW}" d="M148,104 L168,144" fill="none" stroke="${ACC}" stroke-width="5.5" stroke-linecap="round">
+          <animate attributeName="d" values="M148,104 L168,144;M148,104 L130,144;M148,104 L168,144" dur="${dur}" repeatCount="indefinite"/>
+        </path>
+        <!-- Brazada natural -->
+        <path d="M150,74 L164,96" fill="none" stroke="${BODY}" stroke-width="4.5" stroke-linecap="round">
+          <animate attributeName="d" values="M150,74 L166,94;M150,74 L136,94;M150,74 L166,94" dur="${dur}" repeatCount="indefinite"/>
+        </path>
+        ${raccoonHead(152, 49, 11.5, "right")}
+        <animateTransform attributeName="transform" type="translate" values="0,0;0,-3;0,0;0,-3;0,0" dur="${dur}" repeatCount="indefinite"/>
       </g>
-      ${arrowRight(114, 158, 38)}
-    `,
+      ${arrowRight(96, 146, 86)}`;
+    },
 
-    bicep_curl: () => `
+    /* 11. Dominadas en barra de puerta: manos fijas en barra, cuerpo sube y baja */
+    pullup: () => {
+      const dur = "3.2s";
+      const kt = "0;0.42;0.58;1";
+      return `
+      <!-- Barra de puerta -->
+      <rect x="74" y="22" width="172" height="7" rx="3.5" fill="${EQUIP_LIGHT}"/>
+      <rect x="74" y="22" width="7" height="144" fill="${EQUIP}" opacity="0.45"/>
+      <rect x="239" y="22" width="7" height="144" fill="${EQUIP}" opacity="0.45"/>
+      <!-- Pulso dorsal -->
+      ${musclePulse(146, 98, 9, dur, kt)}
+      ${musclePulse(174, 98, 9, dur, kt)}
+      <!-- Manos fijas en barra -->
+      <circle cx="132" cy="26" r="3.2" fill="${ACC}"/>
+      <circle cx="188" cy="26" r="3.2" fill="${ACC}"/>
+      <!-- Brazos articulados (manos clavadas en barra) -->
+      <g style="${GLOW}" fill="none" stroke="${ACC}" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M132,26 L138,60 L146,84">
+          <animate attributeName="d" values="M132,26 L138,60 L146,84;M132,26 L124,62 L146,52;M132,26 L124,62 L146,52;M132,26 L138,60 L146,84" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+        </path>
+        <path d="M188,26 L182,60 L174,84">
+          <animate attributeName="d" values="M188,26 L182,60 L174,84;M188,26 L196,62 L174,52;M188,26 L196,62 L174,52;M188,26 L182,60 L174,84" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+        </path>
+      </g>
+      <!-- Cuerpo subiendo -->
+      <g>
+        ${raccoonTail(168, 126, 16, 1)}
+        <rect x="147" y="84" width="26" height="40" rx="10" fill="${BODY}"/>
+        <path d="M154,124 L152,154 M166,124 L168,154" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round"/>
+        ${raccoonHead(160, 68, 11.5, "front")}
+        <animateTransform attributeName="transform" type="translate" values="0,0;0,-32;0,-32;0,0" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+      </g>
+      ${arrowUp(216, 104, 52)}`;
+    },
+
+    /* 12. Facepull polea alta 300M: codos altos tirando hacia la frente */
+    facepull: () => {
+      const dur = "2.9s";
+      const kt = "0;0.42;0.58;1";
+      return `
+      <!-- Torre y pila de pesas 300M -->
+      <rect x="64" y="20" width="9" height="146" rx="3" fill="${EQUIP}"/>
+      ${weightStack(38, 122, 22, 5, 16, dur, kt)}
+      <circle cx="77" cy="52" r="5.5" fill="${EQUIP_DARK}" stroke="${EQUIP_LIGHT}" stroke-width="1.8"/>
+      <!-- Pulso deltoide posterior -->
+      ${musclePulse(178, 72, 9.5, dur, kt)}
+      <!-- Mapache de pie mirando izquierda -->
+      ${raccoonTail(192, 118, 10, 1)}
+      <path d="M180,72 L180,118 L168,162 M180,118 L196,162" fill="none" stroke="${BODY}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      ${raccoonHead(180, 54, 11.5, "left")}
+      <!-- Cable conectado al agarre -->
+      <line x1="82" y1="52" x2="122" y2="62" stroke="${ACC}" stroke-width="1.7" opacity="0.82">
+        <animate attributeName="x2" values="122;160;160;122" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+        <animate attributeName="y2" values="62;54;54;62" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+      </line>
+      <!-- Brazo tirando con codo alto hacia la frente -->
+      <path style="${GLOW}" d="M178,74 L152,68 L122,62" fill="none" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+        <animate attributeName="d" values="M178,74 L152,68 L122,62;M178,74 L196,60 L160,54;M178,74 L196,60 L160,54;M178,74 L152,68 L122,62" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+      </path>
+      <circle cx="122" cy="62" r="4" fill="${ACC}">
+        <animate attributeName="cx" values="122;160;160;122" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+        <animate attributeName="cy" values="62;54;54;62" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+      </circle>
+      ${arrowRight(114, 158, 36)}`;
+    },
+
+    /* 13. Predicador Banco Scott 300M + Barra Z curva */
+    bicep_curl: () => {
+      const dur = "3.2s";
+      const kt = "0;0.42;0.58;1";
+      return `
       <!-- Banco Scott / Predicador 300M -->
-      <rect x="82" y="130" width="46" height="9" rx="4" fill="${EQUIP}"/>
-      <rect x="102" y="139" width="7" height="27" fill="${EQUIP}"/>
-      <path d="M138,166 L138,108 L166,86" fill="none" stroke="${EQUIP}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-      <!-- Mapache sentado en banco Scott -->
-      ${raccoonTail(106, 126, 22, -1)}
-      <path d="M116,68 L112,128 L138,132 L144,162" fill="none" stroke="${BODY}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-      ${raccoonHead(116, 54, 11.5, "right")}
-      <!-- Brazo superior apoyado en cojín Scott -->
-      <line x1="120" y1="78" x2="156" y2="108" stroke="${BODY}" stroke-width="4.8" stroke-linecap="round"/>
-      <!-- Antebrazo + Barra Z curling -->
-      <g class="anim-move" style="${GLOW}">
-        <line x1="156" y1="108" x2="194" y2="112" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round"/>
-        <path d="M190,104 L196,108 L192,116 L198,120" fill="none" stroke="${ACC}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="196" cy="112" r="5" fill="${EQUIP_DARK}" stroke="${ACC}" stroke-width="2"/>
-        <animateTransform attributeName="transform" type="rotate" values="0 156 108;-74 156 108;0 156 108" dur="2.8s" repeatCount="indefinite"/>
+      <rect x="74" y="130" width="48" height="9" rx="4" fill="${EQUIP}"/>
+      <rect x="94" y="139" width="7" height="27" fill="${EQUIP}"/>
+      <!-- Estructura soporte + cojín inclinado Scott -->
+      <line x1="146" y1="98" x2="146" y2="166" stroke="${EQUIP}" stroke-width="6.5" stroke-linecap="round"/>
+      <line x1="132" y1="84" x2="164" y2="112" stroke="${EQUIP_LIGHT}" stroke-width="10" stroke-linecap="round"/>
+      <!-- Arco fantasma de recorrido de la Barra Z -->
+      <path d="M192,122 A36,36 0 0,0 160,74" fill="none" stroke="${ACC}" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.38"/>
+      <!-- Pulso bíceps -->
+      ${musclePulse(144, 92, 9.5, dur, kt)}
+      <!-- Mapache sentado mirando derecha -->
+      ${raccoonTail(98, 126, 20, -1)}
+      <path d="M104,128 L130,130 L134,162" fill="none" stroke="${BODY}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M124,78 L104,128" stroke="${BODY}" stroke-width="9.5" stroke-linecap="round"/>
+      ${raccoonHead(124, 59, 11.5, "right")}
+      <!-- Brazo superior pegado PLANO al cojín Scott (FIJO) -->
+      <line x1="128" y1="80" x2="158" y2="110" stroke="${BODY}" stroke-width="5.2" stroke-linecap="round"/>
+      <circle cx="158" cy="110" r="2.6" fill="${CREAM}" opacity="0.75"/>
+      <!-- Antebrazo + Barra Z rotando suavemente alrededor del codo (158,110) -->
+      <g style="${GLOW}">
+        <line x1="158" y1="110" x2="194" y2="110" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round"/>
+        ${ezBarEnd(194, 110)}
+        <animateTransform attributeName="transform" type="rotate" values="18 158 110;-84 158 110;-84 158 110;18 158 110" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
       </g>
-      ${arrowUp(216, 108, 62)}
-    `,
+      ${arrowUp(216, 112, 62)}`;
+    },
 
-    lateral_raise: () => `
-      <!-- Vista frontal mapache con mancuernas ajustables -->
+    /* 14. Elevaciones laterales con mancuernas ajustables (máx 90° altura hombro) */
+    lateral_raise: () => {
+      const dur = "3.0s";
+      const kt = "0;0.42;0.58;1";
+      return `
+      <!-- Vista frontal mapache -->
+      <!-- Guía fantasma horizontal hasta 90° (altura hombro) -->
+      <line x1="92" y1="74" x2="132" y2="74" stroke="${ACC}" stroke-width="1.3" stroke-dasharray="3 3" opacity="0.32"/>
+      <line x1="188" y1="74" x2="228" y2="74" stroke="${ACC}" stroke-width="1.3" stroke-dasharray="3 3" opacity="0.32"/>
+      <path d="M126,116 A44,44 0 0,1 96,74" fill="none" stroke="${ACC}" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.3"/>
+      <path d="M194,116 A44,44 0 0,0 224,74" fill="none" stroke="${ACC}" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.3"/>
+      <!-- Pulso deltoides laterales -->
+      ${musclePulse(140, 74, 9, dur, kt)}
+      ${musclePulse(180, 74, 9, dur, kt)}
       ${raccoonTail(168, 112, 16, 1)}
-      <path d="M160,60 L160,112" stroke="${BODY}" stroke-width="7" stroke-linecap="round"/>
-      <path d="M144,72 L176,72" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round"/>
-      <path d="M160,112 L146,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round"/>
-      <path d="M160,112 L174,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round"/>
-      ${raccoonHead(160, 46, 12, "front")}
-      <!-- Brazo izquierdo + mancuerna -->
-      <g class="anim-move" style="${GLOW}">
-        <path d="M144,72 L124,116" fill="none" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round"/>
-        <rect x="116" y="114" width="14" height="6" rx="2.5" fill="${ACC}"/>
-        <animateTransform attributeName="transform" type="rotate" values="0 144 72;70 144 72;0 144 72" dur="2.9s" repeatCount="indefinite"/>
+      <rect x="147" y="66" width="26" height="46" rx="10" fill="${BODY}"/>
+      <path d="M152,112 L146,162 M168,112 L174,162" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round"/>
+      ${raccoonHead(160, 48, 12, "front")}
+      <!-- Brazo izquierdo + mancuerna (tope 90° altura hombro) -->
+      <g style="${GLOW}">
+        <line x1="142" y1="74" x2="132" y2="116" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round"/>
+        ${dumbbell(132, 116, 0)}
+        <animateTransform attributeName="transform" type="rotate" values="0 142 74;77 142 74;77 142 74;0 142 74" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
       </g>
-      <!-- Brazo derecho + mancuerna -->
-      <g class="anim-move" style="${GLOW}">
-        <path d="M176,72 L196,116" fill="none" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round"/>
-        <rect x="190" y="114" width="14" height="6" rx="2.5" fill="${ACC}"/>
-        <animateTransform attributeName="transform" type="rotate" values="0 176 72;-70 176 72;0 176 72" dur="2.9s" repeatCount="indefinite"/>
+      <!-- Brazo derecho + mancuerna (tope 90° altura hombro) -->
+      <g style="${GLOW}">
+        <line x1="178" y1="74" x2="188" y2="116" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round"/>
+        ${dumbbell(188, 116, 0)}
+        <animateTransform attributeName="transform" type="rotate" values="0 178 74;-77 178 74;-77 178 74;0 178 74" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
       </g>
-      ${arrowUp(86, 114, 68)}
-      ${arrowUp(234, 114, 68)}
-    `,
+      ${arrowUp(80, 114, 72)}
+      ${arrowUp(240, 114, 72)}`;
+    },
 
-    oblique_twist: () => `
-      <!-- Riel curvo -->
-      <path d="M84,148 Q162,162 238,76" fill="none" stroke="${EQUIP}" stroke-width="6" stroke-linecap="round"/>
-      <line x1="226" y1="90" x2="226" y2="164" stroke="${EQUIP}" stroke-width="5" stroke-linecap="round"/>
-      <!-- Torso mapache rotando -->
-      <line x1="192" y1="64" x2="210" y2="72" stroke="${BODY}" stroke-width="4.5" stroke-linecap="round"/>
-      ${raccoonHead(188, 52, 11, "left")}
-      <!-- Oblicuos animados -->
-      <g class="anim-move" style="${GLOW}">
-        <path d="M186,70 C158,92 146,118 122,130" fill="none" stroke="${ACC}" stroke-width="5" stroke-linecap="round"/>
-        <ellipse cx="122" cy="130" rx="14" ry="7" fill="${EQUIP_DARK}" stroke="${ACC}" stroke-width="1.6"/>
-        <animateTransform attributeName="transform" type="translate" values="-8,6;28,-22;-8,6" dur="2.8s" repeatCount="indefinite"/>
+    /* 15. Oblicuos en Ab riel curvo (mismo recorrido curvo exacto) */
+    oblique_twist: () => {
+      const dur = "3.0s";
+      const kt = "0;0.42;0.58;1";
+      const railPath = "M 78,150 Q 168,154 242,74";
+      const motionPath = "M 117,148 Q 160,141 196,115";
+      return `
+      <!-- Estructura ab riel curvo -->
+      <line x1="232" y1="84" x2="232" y2="166" stroke="${EQUIP}" stroke-width="5.5" stroke-linecap="round"/>
+      <line x1="108" y1="154" x2="108" y2="166" stroke="${EQUIP}" stroke-width="5" stroke-linecap="round"/>
+      <path d="${railPath}" fill="none" stroke="${EQUIP_DARK}" stroke-width="10" stroke-linecap="round"/>
+      <path d="${railPath}" fill="none" stroke="${EQUIP_LIGHT}" stroke-width="5" stroke-linecap="round"/>
+      <path d="${motionPath}" fill="none" stroke="${ACC}" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.45"/>
+      <!-- Indicador de rotación diagonal de oblicuos -->
+      <path d="M126,100 A24,14 0 0,1 168,92" fill="none" stroke="${ACC}" stroke-width="1.7" stroke-dasharray="3 3" opacity="0.72"/>
+      ${musclePulse(164, 96, 10, dur, kt)}
+      <!-- Soporte superior + manillar fijo -->
+      <line x1="232" y1="74" x2="206" y2="66" stroke="${EQUIP_LIGHT}" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M192,68 L206,70 L216,65" fill="none" stroke="${BODY}" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+      ${raccoonHead(188, 53, 11, "left")}
+      <!-- Carro de rodillas con inclinación sobre la curva EXACTA -->
+      <g>
+        <ellipse cx="0" cy="-2" rx="13" ry="6" fill="${EQUIP_LIGHT}" stroke="${ACC}" stroke-width="1.4"/>
+        <circle cx="-6" cy="4" r="2.6" fill="${ACC}"/>
+        <circle cx="6" cy="4" r="2.6" fill="${ACC}"/>
+        <animateMotion path="${motionPath}" keyPoints="0;1;1;0" keyTimes="${kt}" calcMode="linear" rotate="auto" dur="${dur}" repeatCount="indefinite"/>
       </g>
-      <path d="M112,92 A26,18 0 0,1 156,82" fill="none" stroke="${ACC}" stroke-width="2" stroke-dasharray="3 3" opacity="0.85"/>
-    `,
+      <!-- Torso rotado en diagonal + piernas sobre el carro -->
+      <path style="${GLOW}" d="M192,68 C162,82 146,106 117,140 L98,149" fill="none" stroke="${ACC}" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
+        <animate attributeName="d" values="M192,68 C162,82 146,106 117,140 L98,149;M192,68 C168,78 160,104 156,129 L136,142;M192,68 C176,74 182,94 196,107 L176,128;M192,68 C176,74 182,94 196,107 L176,128;M192,68 C168,78 160,104 156,129 L136,142;M192,68 C162,82 146,106 117,140 L98,149" keyTimes="0;0.21;0.42;0.58;0.79;1" dur="${dur}" repeatCount="indefinite"/>
+      </path>`;
+    },
 
-    shoulder_press: () => `
-      <!-- Asiento / banco estable -->
-      <rect x="132" y="130" width="56" height="9" rx="4" fill="${EQUIP}"/>
+    /* 16. Press de hombro sentado con respaldo: antebrazos VERTICALES bajo mancuernas */
+    shoulder_press: () => {
+      const dur = "3.0s";
+      const kt = "0;0.42;0.58;1";
+      return `
+      <!-- Respaldo y asiento -->
+      <rect x="144" y="64" width="32" height="68" rx="6" fill="${EQUIP_DARK}" stroke="${EQUIP}" stroke-width="1.5"/>
+      <rect x="130" y="130" width="60" height="9" rx="4" fill="${EQUIP_LIGHT}"/>
       <rect x="156" y="139" width="8" height="27" fill="${EQUIP}"/>
+      <!-- Guía fantasma tope superior -->
+      <line x1="118" y1="34" x2="202" y2="34" stroke="${ACC}" stroke-width="1.3" stroke-dasharray="4 3" opacity="0.32"/>
+      <!-- Pulso deltoide anterior/medio -->
+      ${musclePulse(144, 80, 9, dur, kt)}
+      ${musclePulse(176, 80, 9, dur, kt)}
       <!-- Mapache sentado -->
       ${raccoonTail(168, 126, 14, 1)}
-      <path d="M160,82 L160,128" stroke="${BODY}" stroke-width="7" stroke-linecap="round"/>
-      <path d="M148,130 L140,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round"/>
-      <path d="M172,130 L180,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round"/>
-      ${raccoonHead(160, 68, 12, "front")}
-      <!-- Brazos empujando mancuernas ajustables sobre la cabeza -->
-      <g class="anim-move" style="${GLOW}">
-        <path d="M160,88 L134,88 L134,68" fill="none" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M160,88 L186,88 L186,68" fill="none" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <rect x="125" y="61" width="18" height="7" rx="3" fill="${ACC}"/>
-        <rect x="177" y="61" width="18" height="7" rx="3" fill="${ACC}"/>
-        <animateTransform attributeName="transform" type="translate" values="0,8;0,-26;0,8" dur="2.9s" repeatCount="indefinite"/>
+      <rect x="147" y="78" width="26" height="50" rx="10" fill="${BODY}"/>
+      <path d="M148,130 L140,162 M172,130 L180,162" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round"/>
+      ${raccoonHead(160, 64, 11.5, "front")}
+      <!-- Brazo izquierdo: antebrazo SIEMPRE vertical (x_codo == x_muñeca) -->
+      <path style="${GLOW}" d="M147,80 L126,90 L126,64" fill="none" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+        <animate attributeName="d" values="M147,80 L126,90 L126,64;M147,80 L134,58 L134,34;M147,80 L134,58 L134,34;M147,80 L126,90 L126,64" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+      </path>
+      <!-- Brazo derecho: antebrazo SIEMPRE vertical -->
+      <path style="${GLOW}" d="M173,80 L194,90 L194,64" fill="none" stroke="${ACC}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+        <animate attributeName="d" values="M173,80 L194,90 L194,64;M173,80 L186,58 L186,34;M173,80 L186,58 L186,34;M173,80 L194,90 L194,64" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+      </path>
+      <!-- Mancuernas ajustables alineadas sobre los antebrazos -->
+      <g>
+        ${dumbbell(126, 64, 0)}
+        <animateTransform attributeName="transform" type="translate" values="0,0;8,-30;8,-30;0,0" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
       </g>
-      ${arrowUp(218, 86, 40)}
-    `,
-
-    rdl: () => `
-      <!-- Piernas semiflexionadas fijas -->
-      <path d="M170,116 L176,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round"/>
-      <path d="M170,116 L156,162" fill="none" stroke="${BODY}" stroke-width="5.5" stroke-linecap="round" opacity="0.75"/>
-      <!-- Bisagra cadera mapache con Barra Z (curva) pegada a los muslos -->
-      <g class="anim-move" style="${GLOW}">
-        ${raccoonTail(178, 114, 16, 1)}
-        <line x1="170" y1="116" x2="152" y2="68" stroke="${ACC}" stroke-width="6.5" stroke-linecap="round"/>
-        <path d="M156,76 L142,120" fill="none" stroke="${BODY}" stroke-width="5" stroke-linecap="round"/>
-        ${raccoonHead(146, 54, 11.5, "left")}
-        <!-- Discos Barra Z -->
-        <circle cx="142" cy="122" r="9" fill="${EQUIP_DARK}" stroke="${ACC}" stroke-width="2.4"/>
-        <circle cx="142" cy="122" r="3" fill="${ACC}"/>
-        <animateTransform attributeName="transform" type="rotate" values="0 170 116;-48 170 116;0 170 116" dur="3.2s" repeatCount="indefinite"/>
+      <g>
+        ${dumbbell(194, 64, 0)}
+        <animateTransform attributeName="transform" type="translate" values="0,0;-8,-30;-8,-30;0,0" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
       </g>
-      ${arrowLeft(140, 96, 44)}
-    `,
+      ${arrowUp(224, 84, 34)}`;
+    },
 
-    plank: () => `
+    /* 17. Peso muerto rumano (PMR) con Barra Z: cadera atrás, columna neutra, barra VERTICAL */
+    rdl: () => {
+      const dur = "3.2s";
+      const kt = "0;0.42;0.58;1";
+      return `
+      <!-- Guía vertical de trayectoria de la Barra Z -->
+      <line x1="146" y1="98" x2="146" y2="152" stroke="${ACC}" stroke-width="1.3" stroke-dasharray="3 3" opacity="0.38"/>
+      <!-- Pulso isquiotibiales / glúteo -->
+      ${musclePulse(170, 118, 10, dur, kt)}
+      <!-- Piernas: pie fijo en x=158, rodilla semiflexionada, cadera se empuja ATRÁS -->
+      <path d="M160,104 L158,134 L158,162" fill="none" stroke="${BODY}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+        <animate attributeName="d" values="M160,104 L158,134 L158,162;M186,106 L162,136 L158,162;M186,106 L162,136 L158,162;M160,104 L158,134 L158,162" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+      </path>
+      <!-- Cola -->
+      <g>
+        ${raccoonTail(166, 104, 16, 1)}
+        <animateTransform attributeName="transform" type="translate" values="0,0;26,2;26,2;0,0" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+      </g>
+      <!-- Columna rígida neutra (bisagra cadera) -->
+      <line style="${GLOW}" x1="160" y1="104" x2="158" y2="62" stroke="${ACC}" stroke-width="7" stroke-linecap="round">
+        <animate attributeName="x1" values="160;186;186;160" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+        <animate attributeName="y1" values="104;106;106;104" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+        <animate attributeName="x2" values="158;148;148;158" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+        <animate attributeName="y2" values="62;88;88;62" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+      </line>
+      <!-- Cabeza neutra acompañando la columna -->
+      <g>
+        ${raccoonHead(156, 46, 11.5, "left")}
+        <animateTransform attributeName="transform" type="translate" values="0,0;-16,28;-16,28;0,0" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+      </g>
+      <!-- Brazos cayendo VERTICALES rozando muslos y espinillas -->
+      <line x1="158" y1="68" x2="146" y2="108" stroke="${BODY}" stroke-width="4.5" stroke-linecap="round">
+        <animate attributeName="x1" values="158;148;148;158" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+        <animate attributeName="y1" values="68;88;88;68" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+        <animate attributeName="x2" values="146;146;146;146" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+        <animate attributeName="y2" values="108;138;138;108" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+      </line>
+      <!-- Barra Z bajando estrictamente VERTICAL (x=146 constante) -->
+      <g style="${GLOW}">
+        ${ezBarEnd(146, 108)}
+        <animateTransform attributeName="transform" type="translate" values="0,0;0,30;0,30;0,0" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+      </g>
+      ${arrowRight(188, 224, 104)}`;
+    },
+
+    /* 18. Plancha abdominal isométrica */
+    plank: () => {
+      const dur = "2.8s";
+      return `
       <!-- Colchoneta -->
       <rect x="54" y="156" width="212" height="7" rx="3.5" fill="${EQUIP}"/>
-      <!-- Línea de alineación -->
-      <line x1="90" y1="110" x2="236" y2="144" stroke="${ACC}" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.5"/>
+      <!-- Línea neutra de alineación -->
+      <line x1="88" y1="112" x2="236" y2="144" stroke="${ACC}" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.48"/>
+      <!-- Pulso core profundo -->
+      ${musclePulse(160, 128, 12, dur, "0;0.5;0.5;1")}
       <!-- Mapache en plancha -->
-      <g class="anim-move" style="${GLOW}">
+      <g style="${GLOW}">
         ${raccoonTail(226, 138, 12, 1)}
-        <path d="M94,116 L100,152 L124,152" fill="none" stroke="${BODY}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-        <line x1="96" y1="116" x2="226" y2="140" stroke="${ACC}" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M94,116 L100,152 L126,152" fill="none" stroke="${BODY}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="96" y1="116" x2="226" y2="140" stroke="${ACC}" stroke-width="6.8" stroke-linecap="round"/>
         <line x1="226" y1="140" x2="232" y2="154" stroke="${BODY}" stroke-width="5" stroke-linecap="round"/>
         ${raccoonHead(82, 106, 11, "left")}
-        <animateTransform attributeName="transform" type="translate" values="0,0;0,-2;0,0" dur="2.6s" repeatCount="indefinite"/>
-      </g>
-      <!-- Pulso de core -->
-      <circle cx="158" cy="128" r="8" fill="none" stroke="${ACC}" stroke-width="1.5" opacity="0.7">
-        <animate attributeName="r" values="6;15;6" dur="2.6s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0.75;0.1;0.75" dur="2.6s" repeatCount="indefinite"/>
-      </circle>
-    `
+        <animateTransform attributeName="transform" type="translate" values="0,0;0,-2;0,0" dur="${dur}" repeatCount="indefinite"/>
+      </g>`;
+    }
   };
 
   function getPreview(exId, fallbackName) {
@@ -863,6 +1190,10 @@
       <div class="buff-preview" style="display:flex;flex-direction:column;gap:12px;color:var(--text-primary,#f1f5f9);">
         <div class="preview-stage" style="width:100%;overflow:hidden;border-radius:12px;">
           ${svgMarkup}
+        </div>
+        <div class="preview-controls">
+          <button type="button" class="preview-ctrl-btn" data-action="toggle-preview-play" aria-pressed="false">Pausar / Reanudar</button>
+          <button type="button" class="preview-ctrl-btn" data-action="toggle-preview-speed" aria-pressed="false">0.5× Lento / 1×</button>
         </div>
         <div class="preview-meta" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
           <span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:600;color:var(--accent,#78B043);background:rgba(120,176,67,0.14);border:1px solid rgba(120,176,67,0.34);">

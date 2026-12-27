@@ -675,7 +675,15 @@ label.field-label {
   display: flex;
   flex-direction: column;
   gap: 11px;
-  transition: border-color 0.2s ease, opacity 0.2s ease;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, opacity 0.2s ease;
+}
+
+.exercise-card:hover {
+  border-color: var(--border-strong);
+}
+
+.exercise-card:focus-within {
+  border-color: var(--accent-border);
 }
 
 .exercise-card.done {
@@ -1513,6 +1521,7 @@ canvas#weightChart {
 
 .modal-backdrop.open {
   display: flex;
+  animation: modalBackdropFade 0.18s ease;
 }
 
 .modal {
@@ -1525,7 +1534,17 @@ canvas#weightChart {
   border-radius: 20px;
   padding: 18px;
   box-shadow: var(--shadow-float);
-  animation: fadeSlide 0.2s ease;
+  animation: modalEnter 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes modalBackdropFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalEnter {
+  from { opacity: 0; transform: translateY(8px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 /* Toast */
@@ -1708,15 +1727,65 @@ canvas#weightChart {
   overflow: hidden;
   border: 1px solid var(--border);
   background: #0b0d12;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   display: grid;
   place-items: center;
 }
 
-.ex-preview-svg-wrap svg {
+.ex-preview-svg-wrap svg,
+.buff-preview-svg {
   width: 100%;
   height: auto;
   display: block;
+}
+
+.buff-preview-svg.is-paused * {
+  animation-play-state: paused !important;
+}
+
+.preview-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.preview-ctrl-btn {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(11, 13, 18, 0.85);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.preview-ctrl-btn:hover {
+  background: rgba(255, 255, 255, 0.055);
+  border-color: var(--accent-border);
+  color: var(--text-primary);
+}
+
+.preview-ctrl-btn:active {
+  transform: scale(0.96);
+}
+
+.preview-ctrl-btn.active,
+.preview-ctrl-btn[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
 }
 
 .anim-move {
@@ -2030,6 +2099,60 @@ canvas#weightChart {
   background: var(--amber-soft);
   border-color: var(--amber-border);
   color: #fde68a;
+}
+
+/* Keyboard / PC Navigation Focus-Visible Polish */
+.btn:focus-visible,
+.icon-btn:focus-visible,
+.day-pill:focus-visible,
+.nav-btn:focus-visible,
+.check-circle:focus-visible,
+.btn-preview:focus-visible,
+.preview-ctrl-btn:focus-visible,
+.rest-chip:focus-visible,
+.plate-stepper:focus-visible,
+.store-tab:focus-visible,
+.feeling-pill:focus-visible,
+.collapse-toggle:focus-visible,
+.delete-btn:focus-visible,
+.accent-swatch:focus-visible,
+.seg-toggle button:focus-visible,
+.eq-chip input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--accent-border);
+  outline-offset: 2px;
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .anim-move,
+  .tab-panel,
+  .modal,
+  .modal-backdrop.open {
+    animation: none !important;
+  }
+
+  .exercise-card,
+  .modal,
+  .rest-timer-bar,
+  .toast,
+  .progress-fill,
+  .preview-ctrl-btn,
+  .btn,
+  .icon-btn,
+  .btn-preview,
+  .rest-chip,
+  .plate-stepper,
+  .day-pill,
+  .nav-btn,
+  .check-circle,
+  .chevron,
+  .store-tab {
+    transition-duration: 0.01ms !important;
+  }
+
+  .buff-preview-svg * {
+    animation-play-state: paused !important;
+  }
 }
 
 
