@@ -17,7 +17,7 @@
     stations: [
       { id: "multifuerza_alta", label: "Polea alta (jalones al pecho, cerrados, tríceps, face pulls)" },
       { id: "multifuerza_pecdeck", label: "Press pecho / mariposa (pec-deck) — también remo pecho apoyado sentándose al revés" },
-      { id: "multifuerza_baja", label: "Polea baja fija a ras de suelo (patada glúteo, abducción, curl bíceps o remo auxiliar)" },
+      { id: "multifuerza_baja", label: "Polea baja fija a ras de suelo (sin sujetador de pie — solo curl de pie, remo unilateral bajo o core)" },
       { id: "multifuerza_pierna", label: "Módulo piernas (extensión cuádriceps / curl femoral) + predicador Scott" }
     ]
   };
@@ -65,6 +65,23 @@
     { id: "sky", name: "Azul Cielo", color: "#38bdf8" },
     { id: "amber", name: "Ámbar", color: "#fbbf24" }
   ];
+
+  /* Circuito de calistenia militar clásico "Cindy" (estilo Tom Holland), escalado a hipertrofia */
+  const CINDY_WOD = {
+    id: "cindy",
+    name: "Circuito Cindy · Calistenia Militar",
+    style: "Tom Holland",
+    format: "5 Dominadas · 10 Flexiones · 15 Sentadillas",
+    recommendedRounds: "4–6 rondas",
+    recommendedDuration: "10–15 min controlados",
+    goal: "Hipertrofia y ganancia de masa (+15 kg) sin agotamiento metabólico excesivo",
+    note: "Ejecuta 5 dominadas, 10 flexiones y 15 sentadillas por ronda a ritmo controlado (10–15 min máx, sin agotarte).",
+    movements: [
+      { id: "dominadas", reps: 5, name: "Dominadas" },
+      { id: "flexiones", reps: 10, name: "Flexiones" },
+      { id: "sentadillas", reps: 15, name: "Sentadillas" }
+    ]
+  };
 
   /* Rutina de 4 días: hipertrofia controlada y ganancia de masa */
   const ROUTINES = [
@@ -180,25 +197,25 @@
           sets: 3,
           reps: "12–15",
           rest: 90,
-          note: "Módulo inferior 300M: alterna curl femoral de pie y extensión de cuádriceps sentado.",
+          note: "Módulo inferior 300M con rodillos integrados: alterna curl femoral de pie y extensión de cuádriceps sentado.",
           alternatives: [
-            { name: "Curl femoral en polea baja (tobillera)", eq: ["multifuerza_baja"], note: "Controla la fase excéntrica en 3 s." },
+            { name: "Curl nórdico asistido / Deslizamiento femoral en suelo", eq: [], note: "Controla la fase excéntrica en 3 s con toalla o talones apoyados." },
             { name: "Puente de glúteo unilateral (isquios)", eq: [], note: "Talón ligeramente adelantado para enfatizar femoral." }
           ]
         },
         {
           id: "d2_gluteo_polea",
-          name: "Abducción/patada glúteo polea baja",
-          eq: ["multifuerza_baja"],
-          isMultifuerza: true,
-          isIsolation: true,
-          sets: 3,
-          reps: "12–15 c/pierna",
-          rest: 60,
-          note: "Contrae el glúteo arriba sin arquear la zona lumbar.",
+          name: "Hip Thrust / Puente de glúteo (Barra Z o mancuerna)",
+          eq: ["barra_z"],
+          isMultifuerza: false,
+          isIsolation: false,
+          sets: 4,
+          reps: "10–12",
+          rest: 90,
+          note: "Espalda alta apoyada o en suelo, pies firmes y barra Z sobre la cadera. Pausa de 1–2 s arriba contrayendo glúteo sin arquear lumbar.",
           alternatives: [
-            { name: "Puente de glúteo con disco o barra Z", eq: ["barra_z"], note: "Pausa de 2 s arriba en máxima contracción." },
-            { name: "Patada de glúteo y abducción lateral en suelo", eq: [], note: "Pausa de 2 s en máxima contracción." }
+            { name: "Puente de glúteo con mancuernas ajustables", eq: ["mancuernas_ajustables"], note: "Apoya las mancuernas sobre la cadera y controla la bajada." },
+            { name: "Puente de glúteo unilateral en suelo", eq: [], note: "Pausa de 2 s en máxima contracción sin equipo." }
           ]
         },
         {
@@ -320,9 +337,24 @@
       id: "dia_4",
       kicker: "Día 4",
       short: "Full Body",
-      title: "Full Body · Hipertrofia Ligera",
-      focus: "Estímulo global de baja fatiga para cerrar la semana creciendo",
+      title: "Full Body · Calistenia Militar (Cindy)",
+      focus: "Calistenia militar escalada y estímulo global de hipertrofia para cerrar la semana creciendo",
       exercises: [
+        {
+          id: "d4_cindy_wod",
+          name: "Circuito Cindy · Calistenia Militar (Tom Holland)",
+          eq: ["barra_puerta"],
+          isMultifuerza: false,
+          isIsolation: false,
+          sets: 5,
+          reps: "5 Dom · 10 Flex · 15 Sent",
+          rest: 60,
+          note: "Estilo Cindy escalado a hipertrofia (+15 kg): 5 dominadas, 10 flexiones y 15 sentadillas por ronda (10–15 min máx, sin agotarte).",
+          alternatives: [
+            { name: "Jalón cerrado polea alta + Flexiones + Sentadillas", eq: ["multifuerza_alta"], note: "Sustituye las dominadas por jalón cerrado 300M (5–8 reps) + 10 flexiones + 15 sentadillas." },
+            { name: "Remo con Barra Z + Flexiones + Sentadillas", eq: ["barra_z"], note: "Sustituye las dominadas por remo con Barra Z (8 reps) + 10 flexiones + 15 sentadillas." }
+          ]
+        },
         {
           id: "d4_calentamiento",
           name: "Calentamiento caminadora 5 min",
@@ -581,6 +613,7 @@
     EQUIPMENT_IDS,
     EQUIPMENT_LIST,
     ACCENT_THEMES,
+    CINDY_WOD,
     ROUTINES,
     ALLOWED_FOODS,
     INGREDIENT_STORE_MAP,

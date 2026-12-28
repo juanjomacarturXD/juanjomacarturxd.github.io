@@ -403,14 +403,29 @@
     });
   }
 
+  /* Rotación automática según la última sesión guardada en rutinas_log */
+  function getSuggestedNextDayId() {
+    const last = Array.isArray(rutinasLog.history) && rutinasLog.history.length
+      ? rutinasLog.history[0]
+      : null;
+    if (!last || !last.dayId) return ROUTINES[0].id;
+    const idx = ROUTINES.findIndex((d) => d.id === last.dayId);
+    if (idx < 0) return ROUTINES[0].id;
+    return ROUTINES[(idx + 1) % ROUTINES.length].id;
+  }
+
   function renderDayPills() {
     const container = document.getElementById("day-pills");
-    container.innerHTML = ROUTINES.map((day) => `
-      <button type="button" class="day-pill ${config.selectedDayId === day.id ? "active" : ""}" data-day-id="${day.id}">
-        <span class="dp-kicker">${escapeHtml(day.kicker)}</span>
+    const nextDayId = getSuggestedNextDayId();
+    container.innerHTML = ROUTINES.map((day) => {
+      const isNext = day.id === nextDayId;
+      return `
+      <button type="button" class="day-pill ${config.selectedDayId === day.id ? "active" : ""} ${isNext ? "suggested" : ""}" data-day-id="${day.id}">
+        <span class="dp-kicker">${escapeHtml(day.kicker)}${isNext ? ` · <span class="dp-next">Siguiente</span>` : ""}</span>
         <span class="dp-name">${escapeHtml(day.short)}</span>
       </button>
-    `).join("");
+    `;
+    }).join("");
 
     container.querySelectorAll(".day-pill").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -803,12 +818,19 @@
 
     if (rutinasLog.history.length > 150) rutinasLog.history.length = 150;
     rutinasLog.completedByDay[day.id] = {};
+    // Avanzar automáticamente al siguiente día de la rotación
+    const nextDayId = getSuggestedNextDayId();
+    const nextDay = ROUTINES.find((d) => d.id === nextDayId);
+    config.selectedDayId = nextDayId;
+    saveConfig();
     saveRutinas();
+    renderDayPills();
     renderWorkoutExercises();
+    const nextLabel = nextDay ? ` · Próximo: ${nextDay.short}` : "";
     showToast(
       newPRs > 0
-        ? `¡${newPRs} nuevo${newPRs > 1 ? "s PRs" : " PR"} en ${day.short}! Sesión guardada`
-        : `Sesión ${day.short} guardada (${recordedWeights.length} pesos actualizados)`
+        ? `¡${newPRs} nuevo${newPRs > 1 ? "s PRs" : " PR"} en ${day.short}!${nextLabel}`
+        : `Sesión ${day.short} guardada (${recordedWeights.length} pesos)${nextLabel}`
     );
   });
 
@@ -1993,6 +2015,11 @@
     const freshWeights = safeReadJSON(KEYS.PESO, []);
     pesoHistorial = Array.isArray(freshWeights) ? freshWeights : [];
 
+    // Sincronizar día sugerido si llegó un historial más reciente desde la nube
+    if (rutinasLog.history.length > 0) {
+      config.selectedDayId = getSuggestedNextDayId();
+    }
+
     applyAccent(config.accent);
     renderWorkoutModule();
     renderMealsModule();
@@ -2122,6 +2149,11 @@
       reloadPesosFromStorage();
       setTimeout(() => showToast(syncRes.message || "Sincronizado con Apple Watch SE 3"), 250);
     }
+  }
+
+  // Seleccionar automáticamente el día que toca según el último registro guardado
+  if (Array.isArray(rutinasLog.history) && rutinasLog.history.length > 0) {
+    config.selectedDayId = getSuggestedNextDayId();
   }
 
   document.getElementById("input-weight-date").value = todayKey();

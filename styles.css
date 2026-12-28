@@ -624,6 +624,15 @@ label.field-label {
   color: var(--accent);
 }
 
+.dp-next {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.day-pill.suggested:not(.active) {
+  border-color: var(--accent-border);
+}
+
 /* Banner Note */
 .info-banner {
   display: flex;
