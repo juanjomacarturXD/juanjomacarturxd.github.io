@@ -85,15 +85,15 @@
       svgType: "bulgarian_split"
     },
     d2_curl_femoral: {
-      primary: "Isquiotibiales",
-      secondary: ["Glúteos", "Gemelos"],
+      primary: "Cuádriceps",
+      secondary: ["Estabilizadores de rodilla", "Core"],
       tempo: "3-1-1",
       steps: [
-        "De pie en el módulo inferior de la 300M, apoya el muslo firme contra el rodillo.",
-        "Flexiona la rodilla llevando el talón hacia atrás y arriba sin mover la cadera.",
-        "Sostén 1 s en contracción y extiende la pierna lentamente en 3 s."
+        "Siéntate firme en la 300M con la espalda apoyada y los tobillos detrás de los rodillos frontales (sin correa).",
+        "Extiende ambas rodillas de forma controlada hasta casi bloquearlas arriba.",
+        "Sostén 1 s en contracción de cuádriceps y baja en 3 s sin soltar la tensión."
       ],
-      avoid: "Balancear la cadera hacia adelante o acelerar la bajada perdiendo control.",
+      avoid: "Dar tirones con la cadera o dejar caer las placas de golpe al bajar.",
       svgType: "leg_curl"
     },
     d2_gluteo_polea: {
@@ -746,49 +746,40 @@
       ${arrowDown(226, 62, 116)}`;
     },
 
-    /* 7. Módulo inferior 300M: curl femoral de pie (muslo apoyado, pierna pivota atrás/arriba) */
+    /* 7. Módulo inferior 300M: Extensión de cuádriceps sentado (rodillos frontales, SIN tobillera ni correa) */
     leg_curl: () => {
       const dur = "3.0s";
       const kt = "0;0.42;0.58;1";
       return `
       <!-- Torre y pila de pesas 300M -->
-      <rect x="74" y="28" width="9" height="138" rx="3" fill="${EQUIP}"/>
-      ${weightStack(48, 122, 22, 5, 16, dur, kt)}
-      <!-- Agarre frontal + rodillo de apoyo del muslo -->
-      <line x1="83" y1="84" x2="112" y2="80" stroke="${EQUIP_LIGHT}" stroke-width="4.5" stroke-linecap="round"/>
-      <rect x="130" y="114" width="12" height="18" rx="5" fill="${EQUIP_LIGHT}"/>
-      <line x1="83" y1="122" x2="130" y2="122" stroke="${EQUIP}" stroke-width="4"/>
-      <!-- Polea baja -->
-      <circle cx="88" cy="148" r="5" fill="${EQUIP_DARK}" stroke="${EQUIP_LIGHT}" stroke-width="1.8"/>
-      <!-- Arco fantasma de recorrido del tobillo -->
-      <path d="M148,162 A34,34 0 0,0 182,124" fill="none" stroke="${ACC}" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.38"/>
-      <!-- Pulso isquiotibiales -->
-      ${musclePulse(157, 114, 9.5, dur, kt)}
-      <!-- Mapache de pie mirando izquierda -->
-      ${raccoonTail(146, 100, -10, 1)}
-      <!-- Pierna de apoyo firme -->
-      <path d="M146,100 L146,162" stroke="${BODY_DIM}" stroke-width="5.5" stroke-linecap="round"/>
-      <!-- Torso y brazos sujetos al agarre -->
-      <path d="M140,66 L146,100" stroke="${BODY}" stroke-width="8.5" stroke-linecap="round"/>
-      <path d="M138,74 L112,80" stroke="${BODY}" stroke-width="4.5" stroke-linecap="round"/>
-      ${raccoonHead(138, 49, 11.5, "left")}
-      <!-- Muslo trabajando FIJO apoyado en el rodillo -->
-      <line x1="146" y1="100" x2="146" y2="128" stroke="${BODY}" stroke-width="6" stroke-linecap="round"/>
-      <circle cx="146" cy="128" r="2.6" fill="${CREAM}" opacity="0.75"/>
-      <!-- Cable conectado al rodillo/tobillera -->
-      <line x1="88" y1="148" x2="148" y2="162" stroke="${ACC}" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.72">
-        <animate attributeName="x2" values="148;182;182;148" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
-        <animate attributeName="y2" values="162;124;124;162" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
-      </line>
-      <!-- Pantorrilla pivotando atrás/arriba desde la rodilla (146,128) -->
-      <path style="${GLOW}" d="M146,128 L148,162" fill="none" stroke="${ACC}" stroke-width="5.5" stroke-linecap="round">
-        <animate attributeName="d" values="M146,128 L148,162;M146,128 L172,152;M146,128 L182,124;M146,128 L182,124;M146,128 L172,152;M146,128 L148,162" keyTimes="0;0.21;0.42;0.58;0.79;1" dur="${dur}" repeatCount="indefinite"/>
-      </path>
-      <circle cx="148" cy="162" r="4.5" fill="${EQUIP_DARK}" stroke="${ACC}" stroke-width="2">
-        <animate attributeName="cx" values="148;172;182;182;172;148" keyTimes="0;0.21;0.42;0.58;0.79;1" dur="${dur}" repeatCount="indefinite"/>
-        <animate attributeName="cy" values="162;152;124;124;152;162" keyTimes="0;0.21;0.42;0.58;0.79;1" dur="${dur}" repeatCount="indefinite"/>
-      </circle>
-      ${arrowUp(204, 152, 114)}`;
+      <rect x="64" y="28" width="9" height="138" rx="3" fill="${EQUIP}"/>
+      ${weightStack(38, 122, 22, 5, 16, dur, kt)}
+      <!-- Respaldo y asiento 300M -->
+      <rect x="108" y="66" width="10" height="62" rx="4" fill="${EQUIP_LIGHT}"/>
+      <rect x="108" y="122" width="56" height="10" rx="4" fill="${EQUIP_LIGHT}"/>
+      <rect x="128" y="132" width="8" height="34" fill="${EQUIP}"/>
+      <!-- Agarres laterales bajo asiento -->
+      <line x1="128" y1="128" x2="146" y2="128" stroke="${EQUIP}" stroke-width="4" stroke-linecap="round"/>
+      <!-- Arco fantasma de extensión de rodilla -->
+      <path d="M168,158 A36,36 0 0,0 198,124" fill="none" stroke="${ACC}" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.4"/>
+      <!-- Pulso cuádriceps -->
+      ${musclePulse(144, 115, 10, dur, kt)}
+      <!-- Mapache sentado mirando derecha -->
+      ${raccoonTail(108, 116, 16, -1)}
+      <path d="M124,74 L124,118" stroke="${BODY}" stroke-width="8.5" stroke-linecap="round"/>
+      <path d="M126,90 L138,124" stroke="${BODY}" stroke-width="4.5" stroke-linecap="round"/>
+      ${raccoonHead(128, 56, 11.5, "right")}
+      <!-- Muslos firmes apoyados en el asiento hasta la rodilla (162,122) -->
+      <line x1="124" y1="120" x2="162" y2="122" stroke="${BODY}" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="162" cy="122" r="3" fill="${CREAM}" opacity="0.8"/>
+      <!-- Brazo mecánico y rodillo acolchado frontal pivoteando desde (162,122) -->
+      <g>
+        <line x1="162" y1="122" x2="166" y2="158" stroke="${EQUIP}" stroke-width="4.5" stroke-linecap="round"/>
+        <path style="${GLOW}" d="M162,122 L166,158" fill="none" stroke="${ACC}" stroke-width="6" stroke-linecap="round"/>
+        <rect x="158" y="150" width="16" height="8" rx="4" fill="${EQUIP_DARK}" stroke="${ACC}" stroke-width="1.8"/>
+        <animateTransform attributeName="transform" type="rotate" values="0 162 122;-78 162 122;-78 162 122;0 162 122" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>
+      </g>
+      ${arrowUp(212, 150, 112)}`;
     },
 
     /* 8. Hip Thrust / Puente de glúteo con Barra Z (sin sujetador de pie) */

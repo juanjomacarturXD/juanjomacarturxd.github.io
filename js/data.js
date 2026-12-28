@@ -190,16 +190,17 @@
         },
         {
           id: "d2_curl_femoral",
-          name: "Curl femoral de pie / Extensión cuádriceps (300M)",
+          name: "Extensión de cuádriceps sentado (Módulo piernas 300M)",
           eq: ["multifuerza_pierna"],
           isMultifuerza: true,
           isIsolation: true,
-          sets: 3,
+          sets: 4,
           reps: "12–15",
           rest: 90,
-          note: "Módulo inferior 300M con rodillos integrados: alterna curl femoral de pie y extensión de cuádriceps sentado.",
+          note: "Usa los rodillos acolchados frontales de la 300M sentado (sin correa ni tobillera). Extiende rodillas con pausa de 1 s arriba.",
           alternatives: [
-            { name: "Curl nórdico asistido / Deslizamiento femoral en suelo", eq: [], note: "Controla la fase excéntrica en 3 s con toalla o talones apoyados." },
+            { name: "Sentadilla copa (Goblet) con mancuerna ajustable", eq: ["mancuernas_ajustables"], note: "Sujeta la mancuerna al pecho y baja en 3 s." },
+            { name: "Curl nórdico asistido / Deslizamiento femoral en suelo", eq: [], note: "Ideal para isquiotibiales sin polea ni correa." },
             { name: "Puente de glúteo unilateral (isquios)", eq: [], note: "Talón ligeramente adelantado para enfatizar femoral." }
           ]
         },
@@ -408,7 +409,6 @@
           note: "Bisagra de cadera profunda manteniendo la Barra Z pegada a los muslos, espalda neutra y empuje de glúteo.",
           alternatives: [
             { name: "Peso muerto rumano con mancuernas ajustables", eq: ["mancuernas_ajustables"], note: "Recorrido natural pegado a las piernas." },
-            { name: "Peso muerto rumano en polea baja", eq: ["multifuerza_baja"], note: "Tensión horizontal constante en glúteo e isquios." },
             { name: "Buenos días tempo lento (peso corporal)", eq: [], note: "Enfoca estiramiento en isquiotibiales." }
           ]
         },

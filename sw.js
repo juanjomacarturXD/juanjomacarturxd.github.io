@@ -1,5 +1,5 @@
 /* BuffApp Service Worker - Offline-First with Network-First Code Updates */
-const CACHE_NAME = "buffapp-v3.3.0";
+const CACHE_NAME = "buffapp-v3.4.0";
 const APP_SHELL = [
   "./",
   "./index.html",
